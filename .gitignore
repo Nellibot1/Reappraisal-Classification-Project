@@ -24,6 +24,7 @@ Screenshot*.png
 *.pt
 *.safetensors
 **/pytorch_model.bin
+Code/multitask/outputs/
 
 # Row-level predictions reproduce raw situation and reappraisal text
 *_test_predictions.csv

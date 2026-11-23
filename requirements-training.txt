@@ -1,0 +1,12 @@
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+iterative-stratification>=0.1.9
+transformers>=4.40
+sentencepiece>=0.2
+matplotlib>=3.8
+jupyter>=1.0
+nbconvert>=7.16
+
+# Install PyTorch separately using the command recommended for the server's
+# CUDA version: https://pytorch.org/get-started/locally/

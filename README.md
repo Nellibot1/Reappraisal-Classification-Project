@@ -33,8 +33,8 @@ Code/
     TFIDF_Ridge_Baseline.ipynb       Fast classical baseline
     outputs/                          Aggregate metrics and tuning results
   BERT_models/
-    notebooks/training/               Training and tuning entry points
-    notebooks/analysis/               Result summaries and visualizations
+    notebooks/training/               Training, tuning, CV, and long-run entry points
+    notebooks/analysis/               Result summaries, ensembling tools, and visualizations
     experiments/baseline/             BERT, BERT Large, and ModernBERT runs
     experiments/lr_epoch_tuning/      Learning-rate and scheduler experiments
     experiments/augmentation/         Original vs. augmented paired runs
@@ -48,6 +48,7 @@ Code/
     outputs/                          Cached prompting results
   multitask/
     high_roi_multitask_heads_evaluation.ipynb
+    run_long_training.sh               Resumable multi-seed long-run launcher
   paraphrasing/
     Paraphrase_Augmentation_Experiment.ipynb
     Final_AH_One_Per_Source_Augmentation.ipynb
@@ -60,6 +61,7 @@ data/
   README.md                           Data requirements and sharing policy
 EXPERIMENTS.md                        Experiment inventory and chronology
 MODEL_ARTIFACTS.md                    Model-weight storage notes
+requirements-training.txt            Shared analysis/training dependencies
 ```
 
 In general, `notebooks/` contains executable research code and `experiments/` or `outputs/` contains generated metrics, histories, manifests, and figures. The public result artifacts are intentionally small enough to inspect without downloading model checkpoints.
@@ -110,8 +112,10 @@ The main entry points are:
 - [Rare-label paraphrase augmentation](Code/paraphrasing/Final_AH_One_Per_Source_Augmentation.ipynb) and [paired RoBERTa comparison](Code/BERT_models/notebooks/training/run_roberta_augmentation_comparison.py)
 - [Fixed-split seed and ensemble analysis](Code/BERT_models/notebooks/analysis/Fixed_Split_Seed_Error_Correlation_and_Ensembling.ipynb)
 - [Five-fold cross-validation](Code/BERT_models/notebooks/training/BERT_Large_Original_vs_Augmented_5Fold_CV.ipynb), [leave-one-situation-out validation](Code/BERT_models/notebooks/training/BERT_Large_Original_vs_Augmented_LOSO.ipynb), and [validation-method comparison](Code/BERT_models/notebooks/analysis/Validation_Methods_Comparison.ipynb)
+- [Validation and ensemble protocol](Code/BERT_models/notebooks/analysis/ENSEMBLING_ANALYSIS.md) and [reusable analysis utilities](Code/BERT_models/notebooks/analysis/ensemble_validation_analysis.py)
+- [Long-run RoBERTa experiment](Code/BERT_models/notebooks/training/run_roberta_grokking.py)
 - [LLM prompting comparison](Code/LLM/llm_model_comparison_baseline.ipynb)
-- [Multitask prototype](Code/multitask/high_roi_multitask_heads_evaluation.ipynb)
+- [Multitask prototype](Code/multitask/high_roi_multitask_heads_evaluation.ipynb) and [resumable launcher](Code/multitask/run_long_training.sh)
 - [Annotation reliability analysis](Data_exploration/IRR-reapp-annotations.ipynb)
 
 ### What the hyperparameter experiment tested
