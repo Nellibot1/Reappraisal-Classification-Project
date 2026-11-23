@@ -1,0 +1,54 @@
+{
+  "design": "multilabel_5fold",
+  "settings": {
+    "protocol": "multilabel_5fold",
+    "fold_seed": 42,
+    "training_seeds": [
+      7
+    ],
+    "n_splits": 5,
+    "inner_validation_fraction": 0.1875,
+    "epochs": 12,
+    "patience": 3,
+    "smoke_test": true,
+    "allow_cpu": false,
+    "rerun_completed": false,
+    "max_folds": 1
+  },
+  "dataset_rows": 606,
+  "dataset_situations": 6,
+  "selected_synthetics_available": 23,
+  "fold_fingerprint_sha256": "255b27ba1190ae2d51a934a299b145d6bee25661120be1b7c6cfbb0e72dcea1f",
+  "fold_assignments": "/data/nfs/projects/reappraisal_class/Code/BERT_models/experiments/cross_validation/multilabel_5fold/smoke_test/fold_assignments.csv",
+  "configs": {
+    "original": {
+      "experiment_name": "bert_large_cv_original",
+      "model_name": "google-bert/bert-large-uncased",
+      "batch_size": 4,
+      "learning_rate": 5e-06,
+      "weight_decay": 0.01,
+      "dropout": 0.5,
+      "max_length": 256,
+      "num_epochs": 1,
+      "patience": 1,
+      "scheduler_type": "linear",
+      "local_files_only": false,
+      "pooling": "auto"
+    },
+    "augmented_ah": {
+      "experiment_name": "bert_large_cv_augmented_ah",
+      "model_name": "google-bert/bert-large-uncased",
+      "batch_size": 4,
+      "learning_rate": 5e-06,
+      "weight_decay": 0.01,
+      "dropout": 0.5,
+      "max_length": 256,
+      "num_epochs": 1,
+      "patience": 1,
+      "scheduler_type": "linear",
+      "local_files_only": false,
+      "pooling": "auto"
+    }
+  },
+  "augmentation_rule": "Use a selected synthetic row only when source_key belongs to the current inner-training split; never validation or outer test."
+}

@@ -1,0 +1,13 @@
+experiment_name,model_name,run_id,learning_rate,scheduler_type,num_epochs_planned,epoch,train_loss,val_loss
+modernbert_base,answerdotai/ModernBERT-base,fixedsplit42_trainseed13,1e-05,linear,12,1,0.6156766521480849,0.46804192662239075
+modernbert_base,answerdotai/ModernBERT-base,fixedsplit42_trainseed13,1e-05,linear,12,2,0.5044096151612839,0.46693500876426697
+modernbert_base,answerdotai/ModernBERT-base,fixedsplit42_trainseed13,1e-05,linear,12,3,0.49036741088021474,0.45143554856379825
+modernbert_base,answerdotai/ModernBERT-base,fixedsplit42_trainseed13,1e-05,linear,12,4,0.47599930470844487,0.46037906408309937
+modernbert_base,answerdotai/ModernBERT-base,fixedsplit42_trainseed13,1e-05,linear,12,5,0.467605969815884,0.4438353404402733
+modernbert_base,answerdotai/ModernBERT-base,fixedsplit42_trainseed13,1e-05,linear,12,6,0.45389880380540526,0.4368029832839966
+modernbert_base,answerdotai/ModernBERT-base,fixedsplit42_trainseed13,1e-05,linear,12,7,0.43751015247039077,0.43703194459279376
+modernbert_base,answerdotai/ModernBERT-base,fixedsplit42_trainseed13,1e-05,linear,12,8,0.4247444699395378,0.43313629428545636
+modernbert_base,answerdotai/ModernBERT-base,fixedsplit42_trainseed13,1e-05,linear,12,9,0.41081389447428146,0.43504715214173
+modernbert_base,answerdotai/ModernBERT-base,fixedsplit42_trainseed13,1e-05,linear,12,10,0.40008494764004116,0.43167011191447574
+modernbert_base,answerdotai/ModernBERT-base,fixedsplit42_trainseed13,1e-05,linear,12,11,0.3893499475605083,0.43558042744795483
+modernbert_base,answerdotai/ModernBERT-base,fixedsplit42_trainseed13,1e-05,linear,12,12,0.3837449123274605,0.435831959048907

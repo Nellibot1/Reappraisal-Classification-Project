@@ -1,0 +1,13 @@
+experiment_name,model_name,run_id,learning_rate,scheduler_type,num_epochs_planned,epoch,train_loss,val_loss
+bert_base_uncased,bert-base-uncased,fixedsplit42_trainseed13,1e-05,linear,12,1,0.7115916103686927,0.6206323107083639
+bert_base_uncased,bert-base-uncased,fixedsplit42_trainseed13,1e-05,linear,12,2,0.5470686628008788,0.479574387272199
+bert_base_uncased,bert-base-uncased,fixedsplit42_trainseed13,1e-05,linear,12,3,0.4830634908856086,0.4640838106473287
+bert_base_uncased,bert-base-uncased,fixedsplit42_trainseed13,1e-05,linear,12,4,0.4729876591349548,0.4591866731643677
+bert_base_uncased,bert-base-uncased,fixedsplit42_trainseed13,1e-05,linear,12,5,0.46447210941674577,0.4527604977289836
+bert_base_uncased,bert-base-uncased,fixedsplit42_trainseed13,1e-05,linear,12,6,0.4533696562614081,0.44530510157346725
+bert_base_uncased,bert-base-uncased,fixedsplit42_trainseed13,1e-05,linear,12,7,0.44438790150408475,0.44246725738048553
+bert_base_uncased,bert-base-uncased,fixedsplit42_trainseed13,1e-05,linear,12,8,0.4373911990309661,0.43553944180409115
+bert_base_uncased,bert-base-uncased,fixedsplit42_trainseed13,1e-05,linear,12,9,0.4321979284286499,0.4345595563451449
+bert_base_uncased,bert-base-uncased,fixedsplit42_trainseed13,1e-05,linear,12,10,0.42774208199303104,0.4323301489154498
+bert_base_uncased,bert-base-uncased,fixedsplit42_trainseed13,1e-05,linear,12,11,0.423224409796157,0.431110883752505
+bert_base_uncased,bert-base-uncased,fixedsplit42_trainseed13,1e-05,linear,12,12,0.4233245517847673,0.4307129854957263

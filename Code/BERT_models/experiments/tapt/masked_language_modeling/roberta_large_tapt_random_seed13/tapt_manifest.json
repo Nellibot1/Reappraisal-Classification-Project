@@ -21,5 +21,5 @@
   "downstream_train_items": 424,
   "mlm_train_items": 382,
   "mlm_validation_items": 42,
-  "adapted_encoder_directory": "Code/BERT_models/experiments/tapt/masked_language_modeling/roberta_large_tapt_random_seed13"
+  "adapted_encoder_directory": "/Users/janniella/Desktop/Reappraisal Classification/Code/BERT_models/experiments/tapt/masked_language_modeling/roberta_large_tapt_random_seed13"
 }

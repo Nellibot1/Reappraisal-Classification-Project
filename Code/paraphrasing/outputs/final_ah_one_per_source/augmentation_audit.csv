@@ -1,0 +1,8 @@
+,value
+original_training_rows,424.0
+eligible_sources,23.0
+selected_synthetic_rows,23.0
+final_training_rows,447.0
+synthetic_fraction,0.05145413870246085
+validation_rows_unchanged,91.0
+test_rows_unchanged,91.0

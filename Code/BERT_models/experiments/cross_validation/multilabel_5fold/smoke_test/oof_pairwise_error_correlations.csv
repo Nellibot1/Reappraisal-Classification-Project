@@ -1,0 +1,2 @@
+condition_a,seed_a,condition_b,seed_b,error_phi,double_fault,prediction_disagreement
+augmented_ah,7,original,7,0.805600002268304,0.6967213114754098,0.07684426229508197

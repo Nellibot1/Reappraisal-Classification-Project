@@ -10,7 +10,7 @@
   },
   "best_epoch": 6,
   "best_val_loss": 0.4008333546959836,
-  "checkpoint_path": "Code/BERT_models/experiments/tapt/downstream_comparison/roberta_large_cls_lr_1e_05_random_seed13_best_model.pt",
+  "checkpoint_path": "/Users/janniella/Desktop/Reappraisal Classification/Code/BERT_models/experiments/tapt/downstream_comparison/roberta_large_cls_lr_1e_05_random_seed13_best_model.pt",
   "config": {
     "experiment_name": "roberta_large_cls_lr_1e_05",
     "model_name": "FacebookAI/roberta-large",

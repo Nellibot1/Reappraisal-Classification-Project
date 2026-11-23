@@ -1,0 +1,12 @@
+experiment_name,model_name,run_id,learning_rate,scheduler_type,num_epochs_planned,epoch,train_loss,val_loss
+roberta_large_augmented_ah_lr_1e_05,FacebookAI/roberta-large,paired_seed13,1e-05,linear,30,1,0.6065163282411439,0.48987436553706293
+roberta_large_augmented_ah_lr_1e_05,FacebookAI/roberta-large,paired_seed13,1e-05,linear,30,2,0.5093300906675202,0.45713982763497724
+roberta_large_augmented_ah_lr_1e_05,FacebookAI/roberta-large,paired_seed13,1e-05,linear,30,3,0.46838235828493324,0.4115556646948275
+roberta_large_augmented_ah_lr_1e_05,FacebookAI/roberta-large,paired_seed13,1e-05,linear,30,4,0.4214168433099985,0.40326868839885877
+roberta_large_augmented_ah_lr_1e_05,FacebookAI/roberta-large,paired_seed13,1e-05,linear,30,5,0.3950570156531675,0.3968894054060397
+roberta_large_augmented_ah_lr_1e_05,FacebookAI/roberta-large,paired_seed13,1e-05,linear,30,6,0.3723336024475949,0.40109695947688556
+roberta_large_augmented_ah_lr_1e_05,FacebookAI/roberta-large,paired_seed13,1e-05,linear,30,7,0.35503602187548366,0.40197028543638147
+roberta_large_augmented_ah_lr_1e_05,FacebookAI/roberta-large,paired_seed13,1e-05,linear,30,8,0.3450878672301769,0.3978712649449058
+roberta_large_augmented_ah_lr_1e_05,FacebookAI/roberta-large,paired_seed13,1e-05,linear,30,9,0.3333798340920891,0.4124769723933676
+roberta_large_augmented_ah_lr_1e_05,FacebookAI/roberta-large,paired_seed13,1e-05,linear,30,10,0.3270658640457051,0.40494040302608325
+roberta_large_augmented_ah_lr_1e_05,FacebookAI/roberta-large,paired_seed13,1e-05,linear,30,11,0.3212328631696956,0.408427559811136

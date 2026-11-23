@@ -10,7 +10,7 @@
   },
   "best_epoch": 7,
   "best_val_loss": 0.4289786194761594,
-  "checkpoint_path": "Code/BERT_models/experiments/baseline/modernbert_base/seed42/modernbert_base_random_seed42_best_model.pt",
+  "checkpoint_path": "/Users/janniella/Desktop/Reappraisal Classification/Code/BERT_models/experiments/baseline/modernbert_base/seed42/modernbert_base_random_seed42_best_model.pt",
   "config": {
     "experiment_name": "modernbert_base",
     "model_name": "answerdotai/ModernBERT-base",

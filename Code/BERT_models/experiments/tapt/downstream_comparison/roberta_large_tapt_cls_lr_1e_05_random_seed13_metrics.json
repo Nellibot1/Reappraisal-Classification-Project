@@ -1,6 +1,6 @@
 {
   "experiment_name": "roberta_large_tapt_cls_lr_1e_05",
-  "model_name": "Code/BERT_models/experiments/tapt/masked_language_modeling/roberta_large_tapt_random_seed13",
+  "model_name": "/Users/janniella/Desktop/Reappraisal Classification/Code/BERT_models/experiments/tapt/masked_language_modeling/roberta_large_tapt_random_seed13",
   "run_id": "random_seed13",
   "loss_mode": "binomial_nll",
   "binary_target_schemes": {
@@ -10,10 +10,10 @@
   },
   "best_epoch": 8,
   "best_val_loss": 0.39787872718728107,
-  "checkpoint_path": "Code/BERT_models/experiments/tapt/downstream_comparison/roberta_large_tapt_cls_lr_1e_05_random_seed13_best_model.pt",
+  "checkpoint_path": "/Users/janniella/Desktop/Reappraisal Classification/Code/BERT_models/experiments/tapt/downstream_comparison/roberta_large_tapt_cls_lr_1e_05_random_seed13_best_model.pt",
   "config": {
     "experiment_name": "roberta_large_tapt_cls_lr_1e_05",
-    "model_name": "Code/BERT_models/experiments/tapt/masked_language_modeling/roberta_large_tapt_random_seed13",
+    "model_name": "/Users/janniella/Desktop/Reappraisal Classification/Code/BERT_models/experiments/tapt/masked_language_modeling/roberta_large_tapt_random_seed13",
     "batch_size": 4,
     "learning_rate": 1e-05,
     "weight_decay": 0.01,

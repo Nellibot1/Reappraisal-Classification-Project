@@ -1,0 +1,13 @@
+experiment_name,model_name,run_id,learning_rate,scheduler_type,num_epochs_planned,epoch,train_loss,val_loss
+bert_large_cv_original,google-bert/bert-large-uncased,fold04_trainseed7,5e-06,linear,12,1,0.6574589941236708,0.5874373446340146
+bert_large_cv_original,google-bert/bert-large-uncased,fold04_trainseed7,5e-06,linear,12,2,0.5797451891080297,0.5114440632903058
+bert_large_cv_original,google-bert/bert-large-uncased,fold04_trainseed7,5e-06,linear,12,3,0.5188564182531954,0.4788078056729358
+bert_large_cv_original,google-bert/bert-large-uncased,fold04_trainseed7,5e-06,linear,12,4,0.48131592767407194,0.46234697103500366
+bert_large_cv_original,google-bert/bert-large-uncased,fold04_trainseed7,5e-06,linear,12,5,0.46546671697587677,0.45897284279698913
+bert_large_cv_original,google-bert/bert-large-uncased,fold04_trainseed7,5e-06,linear,12,6,0.4540494584073924,0.45512103127396625
+bert_large_cv_original,google-bert/bert-large-uncased,fold04_trainseed7,5e-06,linear,12,7,0.4483637069210862,0.45137163867121155
+bert_large_cv_original,google-bert/bert-large-uncased,fold04_trainseed7,5e-06,linear,12,8,0.4368638110281241,0.45188971835633984
+bert_large_cv_original,google-bert/bert-large-uncased,fold04_trainseed7,5e-06,linear,12,9,0.4321265897967599,0.4465359540089317
+bert_large_cv_original,google-bert/bert-large-uncased,fold04_trainseed7,5e-06,linear,12,10,0.42182083382751,0.44477976664252905
+bert_large_cv_original,google-bert/bert-large-uncased,fold04_trainseed7,5e-06,linear,12,11,0.4185827798915632,0.4443280061949854
+bert_large_cv_original,google-bert/bert-large-uncased,fold04_trainseed7,5e-06,linear,12,12,0.4185514176132703,0.4433456361293793

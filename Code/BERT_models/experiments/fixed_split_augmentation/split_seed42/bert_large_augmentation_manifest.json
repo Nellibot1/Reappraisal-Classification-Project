@@ -1,0 +1,34 @@
+{
+  "design": "paired fixed-split BERT-large augmentation",
+  "split_seed": 42,
+  "training_seeds": [
+    7,
+    13
+  ],
+  "split_fingerprint_sha256": "0bf71b949f7b9aaa96b3d083bc2e9da84b35e13c669ffd9b714b2bb65ecace42",
+  "original_train_rows": 424,
+  "augmented_train_rows": 447,
+  "synthetic_rows": 23,
+  "validation_rows": 91,
+  "test_rows": 91,
+  "original_training_data": "/data/nfs/projects/reappraisal_class/Code/paraphrasing/outputs/final_ah_one_per_source/train_original_seed42.csv",
+  "augmented_training_data": "/data/nfs/projects/reappraisal_class/Code/paraphrasing/outputs/final_ah_one_per_source/train_augmented_AH_one_per_source_seed42.csv",
+  "validation_data": "/data/nfs/projects/reappraisal_class/Code/paraphrasing/outputs/final_ah_one_per_source/validation_unchanged_seed42.csv",
+  "test_data": "/data/nfs/projects/reappraisal_class/Code/paraphrasing/outputs/final_ah_one_per_source/test_untouched_seed42.csv",
+  "config": {
+    "experiment_name": "bert_large_uncased_augmented_ah",
+    "model_name": "google-bert/bert-large-uncased",
+    "batch_size": 4,
+    "learning_rate": 5e-06,
+    "weight_decay": 0.01,
+    "dropout": 0.5,
+    "max_length": 256,
+    "num_epochs": 12,
+    "patience": 3,
+    "scheduler_type": "linear",
+    "local_files_only": false,
+    "pooling": "auto"
+  },
+  "output_dir": "/data/nfs/projects/reappraisal_class/Code/BERT_models/experiments/fixed_split_augmentation/split_seed42",
+  "smoke_test": false
+}

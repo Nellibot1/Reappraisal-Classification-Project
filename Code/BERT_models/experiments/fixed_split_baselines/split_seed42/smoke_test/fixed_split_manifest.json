@@ -1,0 +1,33 @@
+{
+  "design": "fixed split, varied training seed",
+  "split_seed": 42,
+  "training_seeds": [
+    7
+  ],
+  "split_scheme": "majority",
+  "split_sizes": {
+    "train": 424,
+    "validation": 91,
+    "test": 91
+  },
+  "split_assignments": "/data/nfs/projects/reappraisal_class/Code/BERT_models/experiments/fixed_split_baselines/split_seed42/smoke_test/split_assignments_seed42.csv",
+  "split_fingerprint_sha256": "0bf71b949f7b9aaa96b3d083bc2e9da84b35e13c669ffd9b714b2bb65ecace42",
+  "models": [
+    {
+      "experiment_name": "bert_base_uncased",
+      "model_name": "bert-base-uncased",
+      "batch_size": 8,
+      "learning_rate": 1e-05,
+      "weight_decay": 0.01,
+      "dropout": 0.4,
+      "max_length": 256,
+      "num_epochs": 1,
+      "patience": 1,
+      "scheduler_type": "linear",
+      "local_files_only": true,
+      "pooling": "auto"
+    }
+  ],
+  "smoke_test": true,
+  "output_dir": "/data/nfs/projects/reappraisal_class/Code/BERT_models/experiments/fixed_split_baselines/split_seed42/smoke_test"
+}

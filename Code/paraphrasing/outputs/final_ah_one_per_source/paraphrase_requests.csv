@@ -1,0 +1,1591 @@
+request_id,source_key,round_number,candidate_number,attempt_number,target_labels,majority_labels,SITUATION,original_reappraisal,retry_guidance,prompt
+final_seed42_key125_r1_c1,125,1,1,1,H,H,My roommate laughed at my first attempt at cooking. I feel incompetent.,Sometimes it's good to laugh at yourself when you make a mistake. I doubt they would laugh at you to rub it in; it was probably a genuinely funny mistake. You could just brush it off and try not to let it bother you so much.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: H (humor)
+
+SITUATION (context only; do not rewrite):
+My roommate laughed at my first attempt at cooking. I feel incompetent.
+
+ORIGINAL REAPPRAISAL:
+Sometimes it's good to laugh at yourself when you make a mistake. I doubt they would laugh at you to rub it in; it was probably a genuinely funny mistake. You could just brush it off and try not to let it bother you so much.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key125_r1_c2,125,1,2,2,H,H,My roommate laughed at my first attempt at cooking. I feel incompetent.,Sometimes it's good to laugh at yourself when you make a mistake. I doubt they would laugh at you to rub it in; it was probably a genuinely funny mistake. You could just brush it off and try not to let it bother you so much.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: H (humor)
+
+SITUATION (context only; do not rewrite):
+My roommate laughed at my first attempt at cooking. I feel incompetent.
+
+ORIGINAL REAPPRAISAL:
+Sometimes it's good to laugh at yourself when you make a mistake. I doubt they would laugh at you to rub it in; it was probably a genuinely funny mistake. You could just brush it off and try not to let it bother you so much.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key1384_r1_c1,1384,1,1,1,A,"A, UC",My friend hung out with others without me and posted a lot of pictures together on Instagram. I worry she is going to abandon me.,"Rather than assuming your friend is abandoning you, consider that she might have just wanted to spend time with others on that particular occasion and that your friendship remains strong.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: A (aberration), UC (unwarranted conclusions)
+
+SITUATION (context only; do not rewrite):
+My friend hung out with others without me and posted a lot of pictures together on Instagram. I worry she is going to abandon me.
+
+ORIGINAL REAPPRAISAL:
+Rather than assuming your friend is abandoning you, consider that she might have just wanted to spend time with others on that particular occasion and that your friendship remains strong.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key1384_r1_c2,1384,1,2,2,A,"A, UC",My friend hung out with others without me and posted a lot of pictures together on Instagram. I worry she is going to abandon me.,"Rather than assuming your friend is abandoning you, consider that she might have just wanted to spend time with others on that particular occasion and that your friendship remains strong.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: A (aberration), UC (unwarranted conclusions)
+
+SITUATION (context only; do not rewrite):
+My friend hung out with others without me and posted a lot of pictures together on Instagram. I worry she is going to abandon me.
+
+ORIGINAL REAPPRAISAL:
+Rather than assuming your friend is abandoning you, consider that she might have just wanted to spend time with others on that particular occasion and that your friendship remains strong.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key1408_r1_c1,1408,1,1,1,A,"A, EJ",My friend hung out with others without me and posted a lot of pictures together on Instagram. I worry she is going to abandon me.,There is no way your friend will neglect you. Maybe she was only invited on short notice.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: A (aberration), EJ (external justification)
+
+SITUATION (context only; do not rewrite):
+My friend hung out with others without me and posted a lot of pictures together on Instagram. I worry she is going to abandon me.
+
+ORIGINAL REAPPRAISAL:
+There is no way your friend will neglect you. Maybe she was only invited on short notice.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key1408_r1_c2,1408,1,2,2,A,"A, EJ",My friend hung out with others without me and posted a lot of pictures together on Instagram. I worry she is going to abandon me.,There is no way your friend will neglect you. Maybe she was only invited on short notice.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: A (aberration), EJ (external justification)
+
+SITUATION (context only; do not rewrite):
+My friend hung out with others without me and posted a lot of pictures together on Instagram. I worry she is going to abandon me.
+
+ORIGINAL REAPPRAISAL:
+There is no way your friend will neglect you. Maybe she was only invited on short notice.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key148_r1_c1,148,1,1,1,H,"N, H",My roommate laughed at my first attempt at cooking. I feel incompetent.,"You should also laugh, as everybody's first cooking attempts fail.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: N (normalizing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My roommate laughed at my first attempt at cooking. I feel incompetent.
+
+ORIGINAL REAPPRAISAL:
+You should also laugh, as everybody's first cooking attempts fail.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key148_r1_c2,148,1,2,2,H,"N, H",My roommate laughed at my first attempt at cooking. I feel incompetent.,"You should also laugh, as everybody's first cooking attempts fail.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: N (normalizing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My roommate laughed at my first attempt at cooking. I feel incompetent.
+
+ORIGINAL REAPPRAISAL:
+You should also laugh, as everybody's first cooking attempts fail.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key21_r1_c1,21,1,1,1,H,"N, H",My roommate laughed at my first attempt at cooking. I feel incompetent.,"Every person has had their first attempt at cooking, and for many, it was not successful. Think about it and laugh with your roommate about this situation.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: N (normalizing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My roommate laughed at my first attempt at cooking. I feel incompetent.
+
+ORIGINAL REAPPRAISAL:
+Every person has had their first attempt at cooking, and for many, it was not successful. Think about it and laugh with your roommate about this situation.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key21_r1_c2,21,1,2,2,H,"N, H",My roommate laughed at my first attempt at cooking. I feel incompetent.,"Every person has had their first attempt at cooking, and for many, it was not successful. Think about it and laugh with your roommate about this situation.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: N (normalizing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My roommate laughed at my first attempt at cooking. I feel incompetent.
+
+ORIGINAL REAPPRAISAL:
+Every person has had their first attempt at cooking, and for many, it was not successful. Think about it and laugh with your roommate about this situation.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key216_r1_c1,216,1,1,1,H,"GM, H",My roommate laughed at my first attempt at cooking. I feel incompetent.,"That's great that you're cooking now! I was a terrible cook when I started - you can get ""revenge"" on your roomie by serving them this amazing omelet I'm about to teach you to make.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: GM (growth mindset), H (humor)
+
+SITUATION (context only; do not rewrite):
+My roommate laughed at my first attempt at cooking. I feel incompetent.
+
+ORIGINAL REAPPRAISAL:
+That's great that you're cooking now! I was a terrible cook when I started - you can get ""revenge"" on your roomie by serving them this amazing omelet I'm about to teach you to make.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key216_r1_c2,216,1,2,2,H,"GM, H",My roommate laughed at my first attempt at cooking. I feel incompetent.,"That's great that you're cooking now! I was a terrible cook when I started - you can get ""revenge"" on your roomie by serving them this amazing omelet I'm about to teach you to make.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: GM (growth mindset), H (humor)
+
+SITUATION (context only; do not rewrite):
+My roommate laughed at my first attempt at cooking. I feel incompetent.
+
+ORIGINAL REAPPRAISAL:
+That's great that you're cooking now! I was a terrible cook when I started - you can get ""revenge"" on your roomie by serving them this amazing omelet I'm about to teach you to make.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key376_r1_c1,376,1,1,1,A,A,My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,"Remember, mothers-in-law will always speak the truth, and just because they don't like it or whatever doesn't mean everyone else doesn't. Don't worry, she could also just be having a bad hair day.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: A (aberration)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+Remember, mothers-in-law will always speak the truth, and just because they don't like it or whatever doesn't mean everyone else doesn't. Don't worry, she could also just be having a bad hair day.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key376_r1_c2,376,1,2,2,A,A,My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,"Remember, mothers-in-law will always speak the truth, and just because they don't like it or whatever doesn't mean everyone else doesn't. Don't worry, she could also just be having a bad hair day.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: A (aberration)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+Remember, mothers-in-law will always speak the truth, and just because they don't like it or whatever doesn't mean everyone else doesn't. Don't worry, she could also just be having a bad hair day.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key443_r1_c1,443,1,1,1,H,H,My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,"You're looking at this completely the wrong way, she's been publicly rude to you. In the spirit of fairness, you have a free shot. ""Your roast potatoes are as greasy as your chest hair Barbara"". Now you don't have to go to family dinners anymore.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: H (humor)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+You're looking at this completely the wrong way, she's been publicly rude to you. In the spirit of fairness, you have a free shot. ""Your roast potatoes are as greasy as your chest hair Barbara"". Now you don't have to go to family dinners anymore.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key443_r1_c2,443,1,2,2,H,H,My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,"You're looking at this completely the wrong way, she's been publicly rude to you. In the spirit of fairness, you have a free shot. ""Your roast potatoes are as greasy as your chest hair Barbara"". Now you don't have to go to family dinners anymore.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: H (humor)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+You're looking at this completely the wrong way, she's been publicly rude to you. In the spirit of fairness, you have a free shot. ""Your roast potatoes are as greasy as your chest hair Barbara"". Now you don't have to go to family dinners anymore.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key451_r1_c1,451,1,1,1,H,"PR, H",My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,"Maybe your mother-in-law was trying to be humorous about your hair, instead of insulting, which is how you're taking it. You have to remember, family always pokes fun.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: PR (positive repurposing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+Maybe your mother-in-law was trying to be humorous about your hair, instead of insulting, which is how you're taking it. You have to remember, family always pokes fun.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key451_r1_c2,451,1,2,2,H,"PR, H",My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,"Maybe your mother-in-law was trying to be humorous about your hair, instead of insulting, which is how you're taking it. You have to remember, family always pokes fun.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: PR (positive repurposing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+Maybe your mother-in-law was trying to be humorous about your hair, instead of insulting, which is how you're taking it. You have to remember, family always pokes fun.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key456_r1_c1,456,1,1,1,A,"PR, A",My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,"Don't take it personally, they might not have meant much by it. Maybe you forgot to brush your hair that day and they were worried about your appearance. People will forget about it and move on.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: PR (positive repurposing), A (aberration)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+Don't take it personally, they might not have meant much by it. Maybe you forgot to brush your hair that day and they were worried about your appearance. People will forget about it and move on.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key456_r1_c2,456,1,2,2,A,"PR, A",My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,"Don't take it personally, they might not have meant much by it. Maybe you forgot to brush your hair that day and they were worried about your appearance. People will forget about it and move on.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: PR (positive repurposing), A (aberration)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+Don't take it personally, they might not have meant much by it. Maybe you forgot to brush your hair that day and they were worried about your appearance. People will forget about it and move on.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key462_r1_c1,462,1,1,1,H,H,My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,Your mother in law said you had messy hair in front of everyone. Good job it's the shaggy look.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: H (humor)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+Your mother in law said you had messy hair in front of everyone. Good job it's the shaggy look.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key462_r1_c2,462,1,2,2,H,H,My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,Your mother in law said you had messy hair in front of everyone. Good job it's the shaggy look.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: H (humor)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+Your mother in law said you had messy hair in front of everyone. Good job it's the shaggy look.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key466_r1_c1,466,1,1,1,H,"PR, H",My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,Your mother in law may not be aware that she has hurt your feelings or was simply making a light hearted comment. Either way if you are happy with your hair as it is nothing else really matters. Be yourself and try to laugh it off.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: PR (positive repurposing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+Your mother in law may not be aware that she has hurt your feelings or was simply making a light hearted comment. Either way if you are happy with your hair as it is nothing else really matters. Be yourself and try to laugh it off.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key466_r1_c2,466,1,2,2,H,"PR, H",My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,Your mother in law may not be aware that she has hurt your feelings or was simply making a light hearted comment. Either way if you are happy with your hair as it is nothing else really matters. Be yourself and try to laugh it off.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: PR (positive repurposing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+Your mother in law may not be aware that she has hurt your feelings or was simply making a light hearted comment. Either way if you are happy with your hair as it is nothing else really matters. Be yourself and try to laugh it off.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key470_r1_c1,470,1,1,1,H,"PR, H",My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,"Yo bro, that looks like a dead rat on your head from 100 yards. You must admit it's pretty funny. I know it's hard letting go of things, but you're a handsome bald man. Bust that shit out, the girls will go crazy for you. But as for the hairpiece, please donate it to science or something.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: PR (positive repurposing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+Yo bro, that looks like a dead rat on your head from 100 yards. You must admit it's pretty funny. I know it's hard letting go of things, but you're a handsome bald man. Bust that shit out, the girls will go crazy for you. But as for the hairpiece, please donate it to science or something.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key470_r1_c2,470,1,2,2,H,"PR, H",My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,"Yo bro, that looks like a dead rat on your head from 100 yards. You must admit it's pretty funny. I know it's hard letting go of things, but you're a handsome bald man. Bust that shit out, the girls will go crazy for you. But as for the hairpiece, please donate it to science or something.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: PR (positive repurposing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+Yo bro, that looks like a dead rat on your head from 100 yards. You must admit it's pretty funny. I know it's hard letting go of things, but you're a handsome bald man. Bust that shit out, the girls will go crazy for you. But as for the hairpiece, please donate it to science or something.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key492_r1_c1,492,1,1,1,H,"PR, H",My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,"Your mother-in-law may have made a playful remark about your hair at the family dinner, it's a lighthearted moment that adds some humor to the gathering. Later, open a line of communication in private and tell her how it made you feel.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: PR (positive repurposing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+Your mother-in-law may have made a playful remark about your hair at the family dinner, it's a lighthearted moment that adds some humor to the gathering. Later, open a line of communication in private and tell her how it made you feel.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key492_r1_c2,492,1,2,2,H,"PR, H",My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,"Your mother-in-law may have made a playful remark about your hair at the family dinner, it's a lighthearted moment that adds some humor to the gathering. Later, open a line of communication in private and tell her how it made you feel.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: PR (positive repurposing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.
+
+ORIGINAL REAPPRAISAL:
+Your mother-in-law may have made a playful remark about your hair at the family dinner, it's a lighthearted moment that adds some humor to the gathering. Later, open a line of communication in private and tell her how it made you feel.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key52_r1_c1,52,1,1,1,H,"PR, H",My roommate laughed at my first attempt at cooking. I feel incompetent.,"He could be laughing in an endearing tone, and it could actually be promoting enthusiasm. It could very well be a lighthearted joke.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: PR (positive repurposing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My roommate laughed at my first attempt at cooking. I feel incompetent.
+
+ORIGINAL REAPPRAISAL:
+He could be laughing in an endearing tone, and it could actually be promoting enthusiasm. It could very well be a lighthearted joke.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key52_r1_c2,52,1,2,2,H,"PR, H",My roommate laughed at my first attempt at cooking. I feel incompetent.,"He could be laughing in an endearing tone, and it could actually be promoting enthusiasm. It could very well be a lighthearted joke.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: PR (positive repurposing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My roommate laughed at my first attempt at cooking. I feel incompetent.
+
+ORIGINAL REAPPRAISAL:
+He could be laughing in an endearing tone, and it could actually be promoting enthusiasm. It could very well be a lighthearted joke.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key540_r1_c1,540,1,1,1,A,"A, N",My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,It may just be a coincidence that you have been asked to clean the bathroom this week. There may be a rota where everyone will help out on a certain week.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: A (aberration), N (normalizing)
+
+SITUATION (context only; do not rewrite):
+My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.
+
+ORIGINAL REAPPRAISAL:
+It may just be a coincidence that you have been asked to clean the bathroom this week. There may be a rota where everyone will help out on a certain week.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key540_r1_c2,540,1,2,2,A,"A, N",My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,It may just be a coincidence that you have been asked to clean the bathroom this week. There may be a rota where everyone will help out on a certain week.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: A (aberration), N (normalizing)
+
+SITUATION (context only; do not rewrite):
+My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.
+
+ORIGINAL REAPPRAISAL:
+It may just be a coincidence that you have been asked to clean the bathroom this week. There may be a rota where everyone will help out on a certain week.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key58_r1_c1,58,1,1,1,H,"GM, N, H",My roommate laughed at my first attempt at cooking. I feel incompetent.,Practice makes perfect. Laugh at yourself and try again. I'm sure your roommate isn't perfect either.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: GM (growth mindset), N (normalizing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My roommate laughed at my first attempt at cooking. I feel incompetent.
+
+ORIGINAL REAPPRAISAL:
+Practice makes perfect. Laugh at yourself and try again. I'm sure your roommate isn't perfect either.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key58_r1_c2,58,1,2,2,H,"GM, N, H",My roommate laughed at my first attempt at cooking. I feel incompetent.,Practice makes perfect. Laugh at yourself and try again. I'm sure your roommate isn't perfect either.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: GM (growth mindset), N (normalizing), H (humor)
+
+SITUATION (context only; do not rewrite):
+My roommate laughed at my first attempt at cooking. I feel incompetent.
+
+ORIGINAL REAPPRAISAL:
+Practice makes perfect. Laugh at yourself and try again. I'm sure your roommate isn't perfect either.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key650_r1_c1,650,1,1,1,H,H,My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,"Your boss wanted to show you, by cleaning the bathroom all week, that it would allow you to show some care in the workplace. They might have done this in humor too. Take it with a pinch of salt.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: H (humor)
+
+SITUATION (context only; do not rewrite):
+My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.
+
+ORIGINAL REAPPRAISAL:
+Your boss wanted to show you, by cleaning the bathroom all week, that it would allow you to show some care in the workplace. They might have done this in humor too. Take it with a pinch of salt.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key650_r1_c2,650,1,2,2,H,H,My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,"Your boss wanted to show you, by cleaning the bathroom all week, that it would allow you to show some care in the workplace. They might have done this in humor too. Take it with a pinch of salt.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: H (humor)
+
+SITUATION (context only; do not rewrite):
+My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.
+
+ORIGINAL REAPPRAISAL:
+Your boss wanted to show you, by cleaning the bathroom all week, that it would allow you to show some care in the workplace. They might have done this in humor too. Take it with a pinch of salt.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key661_r1_c1,661,1,1,1,H,H,My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,"Brother, that was funny as fuck. All the mess you made last week, anyone else would be out the door. You must shit skittles and piss rainbows. I think old Grumpy Bollox in the office must like you, as you're doing a great job.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: H (humor)
+
+SITUATION (context only; do not rewrite):
+My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.
+
+ORIGINAL REAPPRAISAL:
+Brother, that was funny as fuck. All the mess you made last week, anyone else would be out the door. You must shit skittles and piss rainbows. I think old Grumpy Bollox in the office must like you, as you're doing a great job.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key661_r1_c2,661,1,2,2,H,H,My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,"Brother, that was funny as fuck. All the mess you made last week, anyone else would be out the door. You must shit skittles and piss rainbows. I think old Grumpy Bollox in the office must like you, as you're doing a great job.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: H (humor)
+
+SITUATION (context only; do not rewrite):
+My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.
+
+ORIGINAL REAPPRAISAL:
+Brother, that was funny as fuck. All the mess you made last week, anyone else would be out the door. You must shit skittles and piss rainbows. I think old Grumpy Bollox in the office must like you, as you're doing a great job.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key680_r1_c1,680,1,1,1,A,"A, EJ",My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,This does seem a little bit of an overreaction. Maybe your boss was having a bad day himself and was just transferring his frustrations onto you. Try to talk to him. I'm sure it can be resolved.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: A (aberration), EJ (external justification)
+
+SITUATION (context only; do not rewrite):
+My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.
+
+ORIGINAL REAPPRAISAL:
+This does seem a little bit of an overreaction. Maybe your boss was having a bad day himself and was just transferring his frustrations onto you. Try to talk to him. I'm sure it can be resolved.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key680_r1_c2,680,1,2,2,A,"A, EJ",My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,This does seem a little bit of an overreaction. Maybe your boss was having a bad day himself and was just transferring his frustrations onto you. Try to talk to him. I'm sure it can be resolved.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: A (aberration), EJ (external justification)
+
+SITUATION (context only; do not rewrite):
+My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.
+
+ORIGINAL REAPPRAISAL:
+This does seem a little bit of an overreaction. Maybe your boss was having a bad day himself and was just transferring his frustrations onto you. Try to talk to him. I'm sure it can be resolved.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key739_r1_c1,739,1,1,1,A,A,My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,The two events might not be related. Maybe everyone needs to have that shift at some point,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: A (aberration)
+
+SITUATION (context only; do not rewrite):
+My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.
+
+ORIGINAL REAPPRAISAL:
+The two events might not be related. Maybe everyone needs to have that shift at some point
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key739_r1_c2,739,1,2,2,A,A,My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,The two events might not be related. Maybe everyone needs to have that shift at some point,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: A (aberration)
+
+SITUATION (context only; do not rewrite):
+My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.
+
+ORIGINAL REAPPRAISAL:
+The two events might not be related. Maybe everyone needs to have that shift at some point
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key749_r1_c1,749,1,1,1,A,"A, EJ, V",My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,"If this is the way your boss responds to people making this kind of error and everyone ends up cleaning the bathroom for a week after they have an accident, it can be best to do as the others do in an atmosphere of equal treatment. However, it does sound unfair so it's worth considering a new job if the boss won't discuss it, or if the unfair treatment is only aimed at you. If it only happened once, they might have been having personal problems outside work and took it out on you but regret it, but can't lose face by admitting their fault. If they keep treating you unfairly it won't help to feel offended and it won't change how they act so it's best to take action to move to a new workplace.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: A (aberration), EJ (external justification), V (validation)
+
+SITUATION (context only; do not rewrite):
+My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.
+
+ORIGINAL REAPPRAISAL:
+If this is the way your boss responds to people making this kind of error and everyone ends up cleaning the bathroom for a week after they have an accident, it can be best to do as the others do in an atmosphere of equal treatment. However, it does sound unfair so it's worth considering a new job if the boss won't discuss it, or if the unfair treatment is only aimed at you. If it only happened once, they might have been having personal problems outside work and took it out on you but regret it, but can't lose face by admitting their fault. If they keep treating you unfairly it won't help to feel offended and it won't change how they act so it's best to take action to move to a new workplace.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key749_r1_c2,749,1,2,2,A,"A, EJ, V",My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,"If this is the way your boss responds to people making this kind of error and everyone ends up cleaning the bathroom for a week after they have an accident, it can be best to do as the others do in an atmosphere of equal treatment. However, it does sound unfair so it's worth considering a new job if the boss won't discuss it, or if the unfair treatment is only aimed at you. If it only happened once, they might have been having personal problems outside work and took it out on you but regret it, but can't lose face by admitting their fault. If they keep treating you unfairly it won't help to feel offended and it won't change how they act so it's best to take action to move to a new workplace.",,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: A (aberration), EJ (external justification), V (validation)
+
+SITUATION (context only; do not rewrite):
+My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.
+
+ORIGINAL REAPPRAISAL:
+If this is the way your boss responds to people making this kind of error and everyone ends up cleaning the bathroom for a week after they have an accident, it can be best to do as the others do in an atmosphere of equal treatment. However, it does sound unfair so it's worth considering a new job if the boss won't discuss it, or if the unfair treatment is only aimed at you. If it only happened once, they might have been having personal problems outside work and took it out on you but regret it, but can't lose face by admitting their fault. If they keep treating you unfairly it won't help to feel offended and it won't change how they act so it's best to take action to move to a new workplace.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key86_r1_c1,86,1,1,1,H,H,My roommate laughed at my first attempt at cooking. I feel incompetent.,Amusement is not criticism. First attempts at anything most often fail. Tell them to fuck off and carry on now.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: H (humor)
+
+SITUATION (context only; do not rewrite):
+My roommate laughed at my first attempt at cooking. I feel incompetent.
+
+ORIGINAL REAPPRAISAL:
+Amusement is not criticism. First attempts at anything most often fail. Tell them to fuck off and carry on now.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key86_r1_c2,86,1,2,2,H,H,My roommate laughed at my first attempt at cooking. I feel incompetent.,Amusement is not criticism. First attempts at anything most often fail. Tell them to fuck off and carry on now.,,"Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 1; do not repeat wording from earlier attempts.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: H (humor)
+
+SITUATION (context only; do not rewrite):
+My roommate laughed at my first attempt at cooking. I feel incompetent.
+
+ORIGINAL REAPPRAISAL:
+Amusement is not criticism. First attempts at anything most often fail. Tell them to fuck off and carry on now.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key650_r2_c1,650,2,1,3,H,H,My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,"Your boss wanted to show you, by cleaning the bathroom all week, that it would allow you to show some care in the workplace. They might have done this in humor too. Take it with a pinch of salt.","Preserve every fact, causal relation, stance, and degree of certainty exactly. Do not introduce or omit any person, action, advice, or explanation.","Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer changed sentence structure and clause order while preserving every detail.
+7. This is generation round 2; do not repeat wording from earlier attempts.
+
+RETRY GUIDANCE FROM EARLIER FAILED ATTEMPTS:
+Preserve every fact, causal relation, stance, and degree of certainty exactly. Do not introduce or omit any person, action, advice, or explanation.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: H (humor)
+
+SITUATION (context only; do not rewrite):
+My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.
+
+ORIGINAL REAPPRAISAL:
+Your boss wanted to show you, by cleaning the bathroom all week, that it would allow you to show some care in the workplace. They might have done this in humor too. Take it with a pinch of salt.
+
+PARAPHRASED REAPPRAISAL:"
+final_seed42_key650_r2_c2,650,2,2,4,H,H,My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,"Your boss wanted to show you, by cleaning the bathroom all week, that it would allow you to show some care in the workplace. They might have done this in humor too. Take it with a pinch of salt.","Preserve every fact, causal relation, stance, and degree of certainty exactly. Do not introduce or omit any person, action, advice, or explanation.","Create one label-preserving training paraphrase.
+
+Rewrite only the REAPPRAISAL. Return only the rewritten text.
+
+Requirements:
+1. Preserve the exact meaning, emotional stance, speaker perspective, uncertainty, and advice.
+2. Preserve every psychological strategy and all factual details.
+3. Do not add or remove causes, lessons, normalization, conclusions, validation, humor, people, or actions.
+4. Keep a similar length and level of detail.
+5. Do not copy the original verbatim.
+6. Prefer distinct natural wording and syntax while preserving every detail.
+7. This is generation round 2; do not repeat wording from earlier attempts.
+
+RETRY GUIDANCE FROM EARLIER FAILED ATTEMPTS:
+Preserve every fact, causal relation, stance, and degree of certainty exactly. Do not introduce or omit any person, action, advice, or explanation.
+
+
+Strategy codebook:
+- GM (growth mindset): understanding the situation as a learning opportunity.
+- PR (positive repurposing): reevaluating the intentions of the other person or people involved.
+- A (aberration): thinking of the situation as an exception rather than the norm.
+- EJ (external justification): understanding that the cause might lie outside a person's control.
+- N (normalizing): understanding that the situation is normal or broadly understandable.
+- UC (unwarranted conclusions): questioning conclusions drawn from the situation.
+- V (validation): validating the person's perception or emotional response.
+- H (humor): giving the situation a humorous twist.
+
+Majority labels that must remain present: H (humor)
+
+SITUATION (context only; do not rewrite):
+My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.
+
+ORIGINAL REAPPRAISAL:
+Your boss wanted to show you, by cleaning the bathroom all week, that it would allow you to show some care in the workplace. They might have done this in humor too. Take it with a pinch of salt.
+
+PARAPHRASED REAPPRAISAL:"

@@ -38,6 +38,8 @@ Code/
     experiments/baseline/             BERT, BERT Large, and ModernBERT runs
     experiments/lr_epoch_tuning/      Learning-rate and scheduler experiments
     experiments/augmentation/         Original vs. augmented paired runs
+    experiments/fixed_split_*/         Same-split seed and augmentation checks
+    experiments/cross_validation/      Five-fold, LOSO, and ensemble results
     experiments/tapt/
       masked_language_modeling/       RoBERTa TAPT stage
       downstream_comparison/          Standard vs. TAPT classifier results
@@ -93,8 +95,11 @@ flowchart LR
 | 4 | Hyperparameter tuning | How sensitive are the transformers to learning rate, scheduler, and training duration? | Controlled sweeps with early stopping and stored per-epoch histories | Completed |
 | 5 | RoBERTa + TAPT | Does additional masked-language-model training on in-domain text improve downstream classification? | Standard and task-adapted RoBERTa compared with the same split and training setup | Completed for the recorded seeds |
 | 6 | Paraphrase augmentation | Can label-preserving paraphrases improve the rare `A` and `H` strategies? | Controlled original-versus-augmented RoBERTa comparison across three training seeds | Completed for seeds 7, 13, and 42 |
-| 7 | LLM prompting | Can instruction-following models classify the strategies without fine-tuning? | Cached zero-shot and few-shot responses | Partial; aggregate evaluation pending |
-| 8 | Multitask learning | Can auxiliary prediction heads improve the shared representation? | Shared-encoder prototype | Scaffold only; training pending |
+| 7 | Fixed-split seed ensembles | Can averaging models trained with different random initializations reduce unstable predictions? | Identical train/validation/test rows across seeds, validation-tuned probability averaging, and error-correlation analysis | Completed |
+| 8 | Five-fold cross-validation | Does the augmentation result hold across the full dataset rather than one favorable split? | Leakage-safe out-of-fold predictions for all 606 items, paired original/augmented runs, and bootstrap uncertainty | Completed |
+| 9 | Leave-one-situation-out validation | Does the model transfer to a situation it never encountered during training? | Six LOSO folds, each withholding one complete situation | Completed |
+| 10 | LLM prompting | Can instruction-following models classify the strategies without fine-tuning? | Cached zero-shot and few-shot responses | Partial; aggregate evaluation pending |
+| 11 | Multitask learning | Can auxiliary prediction heads improve the shared representation? | Shared-encoder prototype | Scaffold only; training pending |
 
 The main entry points are:
 
@@ -103,6 +108,8 @@ The main entry points are:
 - [Learning-rate, scheduler, and epoch tuning](Code/BERT_models/notebooks/training/BERT_Soft_Label_LR_Epoch_Tuning.ipynb)
 - [RoBERTa task-adaptive pretraining](Code/BERT_models/notebooks/training/RoBERTa_Masked_Language_Modelling_TAPT.ipynb) and [controlled downstream comparison](Code/BERT_models/notebooks/training/RoBERTa_TAPT_Comparison_Seed13.ipynb)
 - [Rare-label paraphrase augmentation](Code/paraphrasing/Final_AH_One_Per_Source_Augmentation.ipynb) and [paired RoBERTa comparison](Code/BERT_models/notebooks/training/run_roberta_augmentation_comparison.py)
+- [Fixed-split seed and ensemble analysis](Code/BERT_models/notebooks/analysis/Fixed_Split_Seed_Error_Correlation_and_Ensembling.ipynb)
+- [Five-fold cross-validation](Code/BERT_models/notebooks/training/BERT_Large_Original_vs_Augmented_5Fold_CV.ipynb), [leave-one-situation-out validation](Code/BERT_models/notebooks/training/BERT_Large_Original_vs_Augmented_LOSO.ipynb), and [validation-method comparison](Code/BERT_models/notebooks/analysis/Validation_Methods_Comparison.ipynb)
 - [LLM prompting comparison](Code/LLM/llm_model_comparison_baseline.ipynb)
 - [Multitask prototype](Code/multitask/high_roi_multitask_heads_evaluation.ipynb)
 - [Annotation reliability analysis](Data_exploration/IRR-reapp-annotations.ipynb)
@@ -172,6 +179,49 @@ The final model comparison used RoBERTa Large with first-token pooling, learning
 | H F1 ↑ | 0.343 ± 0.302 | **0.500 ± 0.170** | +0.157 |
 
 Augmentation raised majority macro F1 in two of the three paired runs and improved the three-seed mean by `0.052`. The targeted A and H averages also improved, while overall soft-label MAE was essentially unchanged and Pearson correlation increased only slightly. These rare-label results remain uncertain: the fixed test set contains only two majority-A and three majority-H examples, so a single prediction can move F1 substantially. The evidence supports a promising controlled result on this split, not a general claim that paraphrasing will always improve rare-label performance. See the seed-level comparisons for [seed 7](Code/BERT_models/experiments/augmentation/final_ah_one_per_source/roberta_large_augmentation_comparison_seed7.csv), [seed 13](Code/BERT_models/experiments/augmentation/final_ah_one_per_source/roberta_large_augmentation_comparison_seed13.csv), and [seed 42](Code/BERT_models/experiments/augmentation/final_ah_one_per_source/roberta_large_augmentation_comparison_seed42.csv).
+
+### Robustness checks: ensembles, five-fold validation, and leave-one-situation-out
+
+The initial experiments used one fixed random train/validation/test split. That is useful for fast, controlled comparisons, but a result can depend on which examples happened to enter the 91-item test set or on one lucky model initialization. The follow-up experiments therefore tested whether the conclusions survive different random seeds, different test folds, and a genuinely new situation.
+
+The robustness suite below uses **BERT Large**, whereas the earlier three-seed augmentation table uses **RoBERTa Large**. Its absolute F1 values should therefore be compared within the robustness table—not treated as a direct continuation of the RoBERTa scores above.
+
+#### What the three evaluation designs mean
+
+| Evaluation design | What is held out? | Question it answers |
+|---|---|---|
+| Fixed split | One random set of 91 responses; all six situation prompts still occur in training | How well does the model handle more responses to these same situations? |
+| Five-fold out-of-fold (OOF) | One fifth of the responses at a time; every one of the 606 items is tested exactly once | Is the in-domain result stable across the whole dataset rather than dependent on one split? |
+| Leave-one-situation-out (LOSO) | All 101 responses belonging to one situation; repeated for each of the six situations | Can the model transfer to a situation whose prompt and responses were completely absent from training? |
+
+Here, **“leave one out” means leaving out one entire situation, not one individual response**. This is a much harder generalization test. Five-fold OOF and the fixed split both allow the model to see other responses to every situation during training; LOSO does not.
+
+All cross-validation folds contained a separate inner validation set for early stopping and threshold selection. Synthetic paraphrases were added only when their original source belonged to that fold's training set, so no source or paraphrase could leak into validation or test. The comparison used BERT Large, training seeds 7 and 13, the same model settings in both conditions, and strict-majority labels.
+
+#### Why use a seed ensemble?
+
+Neural models can make different predictions even with the same data and settings because their weights and batch order start randomly. The seed ensemble averages the predicted probabilities from the seed-7 and seed-13 models. One decision threshold per strategy is then chosen on validation data and frozen before evaluation. Averaging can cancel some seed-specific errors while preserving more information than majority voting over already-binarized predictions.
+
+On the original fixed 91-item test set, the six new individual BERT-family runs had macro F1 between `0.356` and `0.401`. The strongest validation-tuned soft ensemble was the two-seed BERT Large ensemble at `0.424`. Some hard-voting combinations scored higher in the exploratory comparison, but those rules were compared on the same test set; selecting the best one after seeing its test result would be test-set overfitting. The soft-ensemble result is therefore the more defensible summary, and any final ensemble choice still needs confirmation on new data or nested/repeated cross-validation.
+
+#### What the cross-validation results show
+
+The table reports majority-label F1 from the seed-averaged models. The 95% intervals come from 5,000 paired item bootstraps and describe the change from original to augmented training.
+
+| Evaluation design | Items evaluated | Original macro F1 | A/H-augmented macro F1 | Augmentation change (95% interval) |
+|---|---:|---:|---:|---:|
+| Prior fixed split | 91 | 0.424 | 0.437 | +0.013 (`-0.022` to `+0.053`) |
+| Five-fold OOF | 606 | 0.425 | 0.440 | +0.015 (`-0.005` to `+0.035`) |
+| LOSO unseen situation | 606 | **0.372** | 0.313 | **-0.058** (`-0.086` to `-0.033`) |
+
+The main conclusions are:
+
+- **The original fixed split was reasonably representative for in-domain use.** Its scores are almost identical to five-fold OOF, so the earlier holdout was not unusually easy or hard for predicting new responses to the same six situations.
+- **The apparent augmentation benefit is small and uncertain in-domain.** Five-fold OOF raises macro F1 by about `0.015`, but the interval includes zero. For the rare target labels, A improves from `0.101` to `0.133` F1 and H from `0.163` to `0.174`; even across the full dataset there are only 11 majority-A and 22 majority-H examples.
+- **A new situation is substantially harder.** Original-data macro F1 drops from about `0.425` in five-fold OOF to `0.372` under LOSO. This indicates that part of the model's apparent success comes from patterns tied to the known situation prompts.
+- **The current augmentation does not generalize to unseen situations.** Under LOSO it lowers macro F1 by `0.058`, with the entire bootstrap interval below zero; the original model also outperforms the augmented model in all six held-out situations. The paraphrases may reinforce situation-specific wording rather than a broadly transferable A/H signal.
+
+For this dataset, five-fold OOF is the best primary estimate for performance on additional responses to the known situations. LOSO should accompany any claim about transfer to new situations. With only six distinct situations, LOSO is an informative stress test rather than a precise estimate over all possible future contexts; collecting more varied situations is likely more valuable than adding many more random seeds. Detailed artifacts are in the [five-fold results](Code/BERT_models/experiments/cross_validation/multilabel_5fold/), [LOSO results](Code/BERT_models/experiments/cross_validation/loso_situation/), and [validation-method comparison](Code/BERT_models/experiments/cross_validation/validation_method_comparison/).
 
 ## Experiment tracking and visualisation
 

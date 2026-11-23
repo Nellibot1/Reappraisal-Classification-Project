@@ -1,0 +1,2 @@
+fold,outer_name,synthetics_used,synthetics_excluded_validation,synthetics_excluded_test
+1,fold_1,16,4,3

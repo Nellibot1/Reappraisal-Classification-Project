@@ -10,7 +10,7 @@
   },
   "best_epoch": 12,
   "best_val_loss": 0.44068258504072827,
-  "checkpoint_path": "Code/BERT_models/experiments/baseline/bert_base_uncased/seed13/bert_base_uncased_random_seed13_best_model.pt",
+  "checkpoint_path": "/Users/janniella/Desktop/Reappraisal Classification/Code/BERT_models/experiments/baseline/bert_base_uncased/seed13/bert_base_uncased_random_seed13_best_model.pt",
   "config": {
     "experiment_name": "bert_base_uncased",
     "model_name": "bert-base-uncased",

@@ -1,0 +1,4 @@
+fold,outer_name,split,rows,situations,GM_positive,PR_positive,A_positive,EJ_positive,N_positive,UC_positive,V_positive,H_positive
+1,fold_1,train,393,6,74,200,7,100,79,60,40,14
+1,fold_1,validation,91,6,17,46,2,23,18,14,9,3
+1,fold_1,test,122,6,22,61,2,30,24,19,12,5

@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "smoke_test": false,
+  "conditions": {
+    "original": "/data/nfs/projects/reappraisal_class/Code/paraphrasing/outputs/final_ah_one_per_source/train_original_seed42.csv",
+    "augmented": "/data/nfs/projects/reappraisal_class/Code/paraphrasing/outputs/final_ah_one_per_source/train_augmented_AH_one_per_source_seed42.csv"
+  },
+  "validation": "/data/nfs/projects/reappraisal_class/Code/paraphrasing/outputs/final_ah_one_per_source/validation_unchanged_seed42.csv",
+  "test": "/data/nfs/projects/reappraisal_class/Code/paraphrasing/outputs/final_ah_one_per_source/test_untouched_seed42.csv",
+  "output_dir": "/data/nfs/projects/reappraisal_class/Code/BERT_models/experiments/augmentation/final_ah_one_per_source"
+}

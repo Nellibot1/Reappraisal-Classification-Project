@@ -1,0 +1,2 @@
+original_macro_f1,augmented_macro_f1,augmented_minus_original,ci_2_5,ci_97_5,bootstrap_probability_augmented_better,n_items,n_bootstrap
+0.4249873513973317,0.4397480431480227,0.014760691750691002,-0.00489693250392839,0.034529461762418744,0.9298,606,5000

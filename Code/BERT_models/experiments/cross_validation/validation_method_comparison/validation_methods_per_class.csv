@@ -1,0 +1,49 @@
+method,condition,label,support,false_positives,false_negatives,f1
+Prior fixed split,augmented_ah,GM,17,11,3,0.6666666666666666
+Prior fixed split,augmented_ah,PR,46,17,5,0.7884615384615384
+Prior fixed split,augmented_ah,A,2,13,0,0.23529411764705882
+Prior fixed split,augmented_ah,EJ,23,17,5,0.6206896551724138
+Prior fixed split,augmented_ah,N,18,10,7,0.5641025641025641
+Prior fixed split,augmented_ah,UC,14,33,5,0.32142857142857145
+Prior fixed split,augmented_ah,V,9,19,4,0.30303030303030304
+Prior fixed split,augmented_ah,H,3,8,3,0.0
+Prior fixed split,original,GM,17,12,4,0.6190476190476191
+Prior fixed split,original,PR,46,15,4,0.8155339805825242
+Prior fixed split,original,A,2,11,0,0.26666666666666666
+Prior fixed split,original,EJ,23,9,14,0.43902439024390244
+Prior fixed split,original,N,18,3,8,0.6451612903225806
+Prior fixed split,original,UC,14,20,7,0.34146341463414637
+Prior fixed split,original,V,9,17,5,0.26666666666666666
+Prior fixed split,original,H,3,4,3,0.0
+Five-fold OOF,augmented_ah,GM,113,25,47,0.6470588235294118
+Five-fold OOF,augmented_ah,PR,307,140,29,0.766896551724138
+Five-fold OOF,augmented_ah,A,11,31,8,0.13333333333333333
+Five-fold OOF,augmented_ah,EJ,153,155,37,0.5471698113207547
+Five-fold OOF,augmented_ah,N,121,69,44,0.5767790262172284
+Five-fold OOF,augmented_ah,UC,93,50,58,0.39325842696629215
+Five-fold OOF,augmented_ah,V,61,124,31,0.27906976744186046
+Five-fold OOF,augmented_ah,H,22,135,7,0.1744186046511628
+Five-fold OOF,original,GM,113,38,37,0.6696035242290749
+Five-fold OOF,original,PR,307,173,21,0.7467362924281984
+Five-fold OOF,original,A,11,64,7,0.10126582278481013
+Five-fold OOF,original,EJ,153,206,23,0.5316973415132924
+Five-fold OOF,original,N,121,67,53,0.53125
+Five-fold OOF,original,UC,93,68,57,0.36548223350253806
+Five-fold OOF,original,V,61,139,27,0.2905982905982906
+Five-fold OOF,original,H,22,68,14,0.16326530612244897
+LOSO unseen situation,augmented_ah,GM,113,77,51,0.49206349206349204
+LOSO unseen situation,augmented_ah,PR,307,169,97,0.6122448979591837
+LOSO unseen situation,augmented_ah,A,11,30,11,0.0
+LOSO unseen situation,augmented_ah,EJ,153,102,64,0.5174418604651163
+LOSO unseen situation,augmented_ah,N,121,111,59,0.4217687074829932
+LOSO unseen situation,augmented_ah,UC,93,96,65,0.25806451612903225
+LOSO unseen situation,augmented_ah,V,61,157,42,0.16033755274261605
+LOSO unseen situation,augmented_ah,H,22,21,21,0.045454545454545456
+LOSO unseen situation,original,GM,113,37,55,0.5576923076923077
+LOSO unseen situation,original,PR,307,182,86,0.6225352112676056
+LOSO unseen situation,original,A,11,20,9,0.12121212121212122
+LOSO unseen situation,original,EJ,153,102,61,0.5302593659942363
+LOSO unseen situation,original,N,121,61,63,0.48333333333333334
+LOSO unseen situation,original,UC,93,96,56,0.3274336283185841
+LOSO unseen situation,original,V,61,172,30,0.23484848484848486
+LOSO unseen situation,original,H,22,37,19,0.0967741935483871

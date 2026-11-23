@@ -1,0 +1,19 @@
+fold,outer_name,split,rows,situations,GM_positive,PR_positive,A_positive,EJ_positive,N_positive,UC_positive,V_positive,H_positive
+1,My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,train,410,5,63,224,4,105,76,64,41,16
+1,My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,validation,95,5,14,52,1,24,18,15,9,4
+1,My boss made me clean the bathroom all week after I knocked over some cans during my first shift. I feel offended.,test,101,1,36,31,6,24,27,14,11,2
+2,My father comes over to my house unannounced to “check on me” even though I am married and have kids. I feel irritated.,train,410,5,87,182,9,110,85,71,37,18
+2,My father comes over to my house unannounced to “check on me” even though I am married and have kids. I feel irritated.,validation,95,5,20,42,2,25,20,16,9,4
+2,My father comes over to my house unannounced to “check on me” even though I am married and have kids. I feel irritated.,test,101,1,6,83,0,18,16,6,15,0
+3,My friend hung out with others without me and posted a lot of pictures together on Instagram. I worry she is going to abandon me.,train,410,5,80,219,6,104,66,49,46,18
+3,My friend hung out with others without me and posted a lot of pictures together on Instagram. I worry she is going to abandon me.,validation,95,5,19,51,2,24,15,11,11,4
+3,My friend hung out with others without me and posted a lot of pictures together on Instagram. I worry she is going to abandon me.,test,101,1,14,37,3,25,40,33,4,0
+4,My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,train,410,5,83,211,7,101,92,64,37,11
+4,My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,validation,95,5,19,49,2,24,21,15,9,3
+4,My mother-in-law said my hair looks disheveled in front of everyone at our family dinner. I feel miserable.,test,101,1,11,47,2,28,8,14,15,8
+5,My new friend rejected my gift even though it was supposed to be a show of thanks for their help on a task last week. I worry I’m weird.,train,410,5,91,196,9,88,90,63,42,18
+5,My new friend rejected my gift even though it was supposed to be a show of thanks for their help on a task last week. I worry I’m weird.,validation,95,5,21,46,2,21,21,15,10,4
+5,My new friend rejected my gift even though it was supposed to be a show of thanks for their help on a task last week. I worry I’m weird.,test,101,1,1,65,0,44,10,15,9,0
+6,My roommate laughed at my first attempt at cooking. I feel incompetent.,train,410,5,55,214,9,113,82,67,44,8
+6,My roommate laughed at my first attempt at cooking. I feel incompetent.,validation,95,5,13,49,2,26,19,15,10,2
+6,My roommate laughed at my first attempt at cooking. I feel incompetent.,test,101,1,45,44,0,14,20,11,7,12

@@ -1,0 +1,869 @@
+{
+  "experiment_name": "bert_large_cv_original",
+  "model_name": "google-bert/bert-large-uncased",
+  "run_id": "fold01_trainseed7",
+  "loss_mode": "binomial_nll",
+  "binary_target_schemes": {
+    "weak_presence": "at least one annotator marked the strategy present",
+    "majority": "more than half of valid annotators marked the strategy present",
+    "strong_presence": "at least 80% of valid annotators marked the strategy present"
+  },
+  "best_epoch": 12,
+  "best_val_loss": 0.4208497871523318,
+  "checkpoint_path": "/data/nfs/projects/reappraisal_class/Code/BERT_models/experiments/cross_validation/multilabel_5fold/fold_01/bert_large_cv_original_fold01_trainseed7_best_model.pt",
+  "config": {
+    "experiment_name": "bert_large_cv_original",
+    "model_name": "google-bert/bert-large-uncased",
+    "batch_size": 4,
+    "learning_rate": 5e-06,
+    "weight_decay": 0.01,
+    "dropout": 0.5,
+    "max_length": 256,
+    "num_epochs": 12,
+    "patience": 3,
+    "scheduler_type": "linear",
+    "local_files_only": false,
+    "pooling": "auto"
+  },
+  "soft_summary": {
+    "macro_mae": 0.16661481652408838,
+    "macro_rmse": 0.2193918256028945,
+    "mean_pearson": 0.43535899464040995,
+    "mean_spearman": 0.3937803749474903
+  },
+  "binary_scheme_metrics": {
+    "weak_presence": {
+      "description": "at least one annotator marked the strategy present",
+      "fixed_0_5_binary_metrics": {
+        "micro_f1": 0.3672787979966611,
+        "macro_f1": 0.25184682642149153,
+        "samples_f1": 0.34881602914389803,
+        "hamming_loss": 0.38831967213114754
+      },
+      "tuned_binary_metrics": {
+        "micro_f1": 0.6967285587975243,
+        "macro_f1": 0.657498678427906,
+        "samples_f1": 0.686352581844385,
+        "hamming_loss": 0.3514344262295082
+      },
+      "thresholds": {
+        "GM": 0.1,
+        "PR": 0.3,
+        "A": 0.05,
+        "EJ": 0.1,
+        "N": 0.15000000000000002,
+        "UC": 0.15000000000000002,
+        "V": 0.15000000000000002,
+        "H": 0.1
+      },
+      "test_average_precision_fixed_0_5": [
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "GM",
+          "average_precision": 0.7321913619847185
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "PR",
+          "average_precision": 0.9339453798870168
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "A",
+          "average_precision": 0.2848296106134887
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "EJ",
+          "average_precision": 0.8796573152137201
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "N",
+          "average_precision": 0.7081884716411706
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "UC",
+          "average_precision": 0.7858128261328554
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "V",
+          "average_precision": 0.6096918258771373
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "H",
+          "average_precision": 0.6423409210256541
+        }
+      ],
+      "test_average_precision_tuned": [
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "GM",
+          "average_precision": 0.7321913619847185
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "PR",
+          "average_precision": 0.9339453798870168
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "A",
+          "average_precision": 0.2848296106134887
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "EJ",
+          "average_precision": 0.8796573152137201
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "N",
+          "average_precision": 0.7081884716411706
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "UC",
+          "average_precision": 0.7858128261328554
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "V",
+          "average_precision": 0.6096918258771373
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "H",
+          "average_precision": 0.6423409210256541
+        }
+      ],
+      "test_prediction_counts_fixed_0_5": [
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "GM",
+          "true_positive_items": 45,
+          "predicted_positive_items": 16
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "PR",
+          "true_positive_items": 106,
+          "predicted_positive_items": 63
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "A",
+          "true_positive_items": 28,
+          "predicted_positive_items": 0
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "EJ",
+          "true_positive_items": 79,
+          "predicted_positive_items": 24
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "N",
+          "true_positive_items": 59,
+          "predicted_positive_items": 12
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "UC",
+          "true_positive_items": 82,
+          "predicted_positive_items": 5
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "V",
+          "true_positive_items": 56,
+          "predicted_positive_items": 0
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "H",
+          "true_positive_items": 24,
+          "predicted_positive_items": 0
+        }
+      ],
+      "test_prediction_counts_tuned": [
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "GM",
+          "true_positive_items": 45,
+          "predicted_positive_items": 64
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "PR",
+          "true_positive_items": 106,
+          "predicted_positive_items": 103
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "A",
+          "true_positive_items": 28,
+          "predicted_positive_items": 98
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "EJ",
+          "true_positive_items": 79,
+          "predicted_positive_items": 108
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "N",
+          "true_positive_items": 59,
+          "predicted_positive_items": 74
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "UC",
+          "true_positive_items": 82,
+          "predicted_positive_items": 102
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "V",
+          "true_positive_items": 56,
+          "predicted_positive_items": 80
+        },
+        {
+          "scheme": "weak_presence",
+          "threshold_type": "validation_tuned",
+          "label": "H",
+          "true_positive_items": 24,
+          "predicted_positive_items": 23
+        }
+      ],
+      "fixed_classification_report": "              precision    recall  f1-score   support\n\n          GM       0.94      0.33      0.49        45\n          PR       0.90      0.54      0.67       106\n           A       0.00      0.00      0.00        28\n          EJ       0.96      0.29      0.45        79\n           N       0.92      0.19      0.31        59\n          UC       0.80      0.05      0.09        82\n           V       0.00      0.00      0.00        56\n           H       0.00      0.00      0.00        24\n\n   micro avg       0.92      0.23      0.37       479\n   macro avg       0.56      0.17      0.25       479\nweighted avg       0.70      0.23      0.32       479\n samples avg       0.70      0.24      0.35       479\n",
+      "tuned_classification_report": "              precision    recall  f1-score   support\n\n          GM       0.47      0.67      0.55        45\n          PR       0.90      0.88      0.89       106\n           A       0.23      0.82      0.37        28\n          EJ       0.69      0.94      0.79        79\n           N       0.59      0.75      0.66        59\n          UC       0.70      0.87      0.77        82\n           V       0.57      0.82      0.68        56\n           H       0.57      0.54      0.55        24\n\n   micro avg       0.60      0.82      0.70       479\n   macro avg       0.59      0.78      0.66       479\nweighted avg       0.66      0.82      0.72       479\n samples avg       0.62      0.83      0.69       479\n"
+    },
+    "majority": {
+      "description": "more than half of valid annotators marked the strategy present",
+      "fixed_0_5_binary_metrics": {
+        "micro_f1": 0.5559322033898305,
+        "macro_f1": 0.31921060491731124,
+        "samples_f1": 0.46502732240437156,
+        "hamming_loss": 0.13422131147540983
+      },
+      "tuned_binary_metrics": {
+        "micro_f1": 0.5439330543933054,
+        "macro_f1": 0.4562580099007934,
+        "samples_f1": 0.5085870413739266,
+        "hamming_loss": 0.22336065573770492
+      },
+      "thresholds": {
+        "GM": 0.55,
+        "PR": 0.4,
+        "A": 0.1,
+        "EJ": 0.3,
+        "N": 0.3,
+        "UC": 0.25,
+        "V": 0.2,
+        "H": 0.1
+      },
+      "test_average_precision_fixed_0_5": [
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "GM",
+          "average_precision": 0.8156179459362376
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "PR",
+          "average_precision": 0.7585561046699651
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "A",
+          "average_precision": 0.31666666666666665
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "EJ",
+          "average_precision": 0.6319260344686767
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "N",
+          "average_precision": 0.6561286607300861
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "UC",
+          "average_precision": 0.28427217450703757
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "V",
+          "average_precision": 0.2050500730078195
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "H",
+          "average_precision": 0.13729340533464243
+        }
+      ],
+      "test_average_precision_tuned": [
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "GM",
+          "average_precision": 0.8156179459362376
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "PR",
+          "average_precision": 0.7585561046699651
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "A",
+          "average_precision": 0.31666666666666665
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "EJ",
+          "average_precision": 0.6319260344686767
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "N",
+          "average_precision": 0.6561286607300861
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "UC",
+          "average_precision": 0.28427217450703757
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "V",
+          "average_precision": 0.2050500730078195
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "H",
+          "average_precision": 0.13729340533464243
+        }
+      ],
+      "test_prediction_counts_fixed_0_5": [
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "GM",
+          "true_positive_items": 22,
+          "predicted_positive_items": 16
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "PR",
+          "true_positive_items": 61,
+          "predicted_positive_items": 63
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "A",
+          "true_positive_items": 2,
+          "predicted_positive_items": 0
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "EJ",
+          "true_positive_items": 30,
+          "predicted_positive_items": 24
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "N",
+          "true_positive_items": 24,
+          "predicted_positive_items": 12
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "UC",
+          "true_positive_items": 19,
+          "predicted_positive_items": 5
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "V",
+          "true_positive_items": 12,
+          "predicted_positive_items": 0
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "fixed_0_5",
+          "label": "H",
+          "true_positive_items": 5,
+          "predicted_positive_items": 0
+        }
+      ],
+      "test_prediction_counts_tuned": [
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "GM",
+          "true_positive_items": 22,
+          "predicted_positive_items": 14
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "PR",
+          "true_positive_items": 61,
+          "predicted_positive_items": 89
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "A",
+          "true_positive_items": 2,
+          "predicted_positive_items": 15
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "EJ",
+          "true_positive_items": 30,
+          "predicted_positive_items": 62
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "N",
+          "true_positive_items": 24,
+          "predicted_positive_items": 27
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "UC",
+          "true_positive_items": 19,
+          "predicted_positive_items": 48
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "V",
+          "true_positive_items": 12,
+          "predicted_positive_items": 25
+        },
+        {
+          "scheme": "majority",
+          "threshold_type": "validation_tuned",
+          "label": "H",
+          "true_positive_items": 5,
+          "predicted_positive_items": 23
+        }
+      ],
+      "fixed_classification_report": "              precision    recall  f1-score   support\n\n          GM       0.81      0.59      0.68        22\n          PR       0.68      0.70      0.69        61\n           A       0.00      0.00      0.00         2\n          EJ       0.67      0.53      0.59        30\n           N       0.75      0.38      0.50        24\n          UC       0.20      0.05      0.08        19\n           V       0.00      0.00      0.00        12\n           H       0.00      0.00      0.00         5\n\n   micro avg       0.68      0.47      0.56       175\n   macro avg       0.39      0.28      0.32       175\nweighted avg       0.58      0.47      0.51       175\n samples avg       0.52      0.45      0.47       175\n",
+      "tuned_classification_report": "              precision    recall  f1-score   support\n\n          GM       0.93      0.59      0.72        22\n          PR       0.63      0.92      0.75        61\n           A       0.13      1.00      0.24         2\n          EJ       0.42      0.87      0.57        30\n           N       0.59      0.67      0.63        24\n          UC       0.19      0.47      0.27        19\n           V       0.20      0.42      0.27        12\n           H       0.13      0.60      0.21         5\n\n   micro avg       0.43      0.74      0.54       175\n   macro avg       0.40      0.69      0.46       175\nweighted avg       0.53      0.74      0.59       175\n samples avg       0.43      0.73      0.51       175\n"
+    },
+    "strong_presence": {
+      "description": "at least 80% of valid annotators marked the strategy present",
+      "fixed_0_5_binary_metrics": {
+        "micro_f1": 0.5181818181818182,
+        "macro_f1": 0.31296472792440533,
+        "samples_f1": 0.38633879781420766,
+        "hamming_loss": 0.10860655737704918
+      },
+      "tuned_binary_metrics": {
+        "micro_f1": 0.4435146443514644,
+        "macro_f1": 0.3649555274127192,
+        "samples_f1": 0.32814207650273225,
+        "hamming_loss": 0.1362704918032787
+      },
+      "thresholds": {
+        "GM": 0.7500000000000001,
+        "PR": 0.6500000000000001,
+        "A": 0.1,
+        "EJ": 0.45,
+        "N": 0.4,
+        "UC": 0.45,
+        "V": 0.25,
+        "H": 0.1
+      },
+      "test_average_precision_fixed_0_5": [
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "GM",
+          "average_precision": 0.8231746660836105
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "PR",
+          "average_precision": 0.5843797627680596
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "A",
+          "average_precision": 0.06666666666666667
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "EJ",
+          "average_precision": 0.46406414407260976
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "N",
+          "average_precision": 0.5972031576087428
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "UC",
+          "average_precision": 0.2681273178167588
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "V",
+          "average_precision": 0.16371406371406372
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "H",
+          "average_precision": 0.08570610374734086
+        }
+      ],
+      "test_average_precision_tuned": [
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "GM",
+          "average_precision": 0.8231746660836105
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "PR",
+          "average_precision": 0.5843797627680596
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "A",
+          "average_precision": 0.06666666666666667
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "EJ",
+          "average_precision": 0.46406414407260976
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "N",
+          "average_precision": 0.5972031576087428
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "UC",
+          "average_precision": 0.2681273178167588
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "V",
+          "average_precision": 0.16371406371406372
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "H",
+          "average_precision": 0.08570610374734086
+        }
+      ],
+      "test_prediction_counts_fixed_0_5": [
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "GM",
+          "true_positive_items": 15,
+          "predicted_positive_items": 16
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "PR",
+          "true_positive_items": 37,
+          "predicted_positive_items": 63
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "A",
+          "true_positive_items": 1,
+          "predicted_positive_items": 0
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "EJ",
+          "true_positive_items": 21,
+          "predicted_positive_items": 24
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "N",
+          "true_positive_items": 12,
+          "predicted_positive_items": 12
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "UC",
+          "true_positive_items": 6,
+          "predicted_positive_items": 5
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "V",
+          "true_positive_items": 5,
+          "predicted_positive_items": 0
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "fixed_0_5",
+          "label": "H",
+          "true_positive_items": 3,
+          "predicted_positive_items": 0
+        }
+      ],
+      "test_prediction_counts_tuned": [
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "GM",
+          "true_positive_items": 15,
+          "predicted_positive_items": 6
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "PR",
+          "true_positive_items": 37,
+          "predicted_positive_items": 36
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "A",
+          "true_positive_items": 1,
+          "predicted_positive_items": 15
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "EJ",
+          "true_positive_items": 21,
+          "predicted_positive_items": 33
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "N",
+          "true_positive_items": 12,
+          "predicted_positive_items": 15
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "UC",
+          "true_positive_items": 6,
+          "predicted_positive_items": 5
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "V",
+          "true_positive_items": 5,
+          "predicted_positive_items": 6
+        },
+        {
+          "scheme": "strong_presence",
+          "threshold_type": "validation_tuned",
+          "label": "H",
+          "true_positive_items": 3,
+          "predicted_positive_items": 23
+        }
+      ],
+      "fixed_classification_report": "              precision    recall  f1-score   support\n\n          GM       0.69      0.73      0.71        15\n          PR       0.43      0.73      0.54        37\n           A       0.00      0.00      0.00         1\n          EJ       0.46      0.52      0.49        21\n           N       0.58      0.58      0.58        12\n          UC       0.20      0.17      0.18         6\n           V       0.00      0.00      0.00         5\n           H       0.00      0.00      0.00         3\n\n   micro avg       0.47      0.57      0.52       100\n   macro avg       0.29      0.34      0.31       100\nweighted avg       0.44      0.57      0.49       100\n samples avg       0.38      0.42      0.39       100\n",
+      "tuned_classification_report": "              precision    recall  f1-score   support\n\n          GM       1.00      0.40      0.57        15\n          PR       0.53      0.51      0.52        37\n           A       0.07      1.00      0.12         1\n          EJ       0.42      0.67      0.52        21\n           N       0.60      0.75      0.67        12\n          UC       0.20      0.17      0.18         6\n           V       0.17      0.20      0.18         5\n           H       0.09      0.67      0.15         3\n\n   micro avg       0.38      0.53      0.44       100\n   macro avg       0.38      0.55      0.36       100\nweighted avg       0.53      0.53      0.49       100\n samples avg       0.30      0.39      0.33       100\n"
+    }
+  },
+  "fixed_0_5_binary_metrics": {
+    "micro_f1": 0.5559322033898305,
+    "macro_f1": 0.31921060491731124,
+    "samples_f1": 0.46502732240437156,
+    "hamming_loss": 0.13422131147540983
+  },
+  "tuned_binary_metrics": {
+    "micro_f1": 0.5439330543933054,
+    "macro_f1": 0.4562580099007934,
+    "samples_f1": 0.5085870413739266,
+    "hamming_loss": 0.22336065573770492
+  },
+  "thresholds": {
+    "GM": 0.55,
+    "PR": 0.4,
+    "A": 0.1,
+    "EJ": 0.3,
+    "N": 0.3,
+    "UC": 0.25,
+    "V": 0.2,
+    "H": 0.1
+  },
+  "test_soft_metrics": [
+    {
+      "label": "GM",
+      "strategy": "growth mindset",
+      "mae": 0.16110272705554962,
+      "rmse": 0.21593238544341695,
+      "pearson": 0.7336961030960083,
+      "spearman": 0.4911874163009998,
+      "mean_true": 0.19972679018974304,
+      "mean_pred": 0.21015280485153198
+    },
+    {
+      "label": "PR",
+      "strategy": "positive repurposing",
+      "mae": 0.2140006572008133,
+      "rmse": 0.26733909845903914,
+      "pearson": 0.48106157779693604,
+      "spearman": 0.48120800433480304,
+      "mean_true": 0.4830601215362549,
+      "mean_pred": 0.5237635374069214
+    },
+    {
+      "label": "A",
+      "strategy": "aberration",
+      "mae": 0.10170281678438187,
+      "rmse": 0.14360393276368033,
+      "pearson": 0.11757347732782364,
+      "spearman": 0.11412365760838612,
+      "mean_true": 0.06420765817165375,
+      "mean_pred": 0.0720052421092987
+    },
+    {
+      "label": "EJ",
+      "strategy": "external justification",
+      "mae": 0.2100292146205902,
+      "rmse": 0.26237030912715853,
+      "pearson": 0.5947331190109253,
+      "spearman": 0.5931634084784543,
+      "mean_true": 0.3049180507659912,
+      "mean_pred": 0.3241495192050934
+    },
+    {
+      "label": "N",
+      "strategy": "normalizing",
+      "mae": 0.19172443449497223,
+      "rmse": 0.2409914230239085,
+      "pearson": 0.6048427820205688,
+      "spearman": 0.4668231311868956,
+      "mean_true": 0.23060110211372375,
+      "mean_pred": 0.22876796126365662
+    },
+    {
+      "label": "UC",
+      "strategy": "unwarranted conclusions",
+      "mae": 0.18252719938755035,
+      "rmse": 0.2321965062588291,
+      "pearson": 0.2651118040084839,
+      "spearman": 0.2800332413081206,
+      "mean_true": 0.24480877816677094,
+      "mean_pred": 0.24643473327159882
+    },
+    {
+      "label": "V",
+      "strategy": "validation",
+      "mae": 0.17101919651031494,
+      "rmse": 0.2230774091941687,
+      "pearson": 0.25654321908950806,
+      "spearman": 0.2777414579330803,
+      "mean_true": 0.16366121172904968,
+      "mean_pred": 0.16774921119213104
+    },
+    {
+      "label": "H",
+      "strategy": "humor",
+      "mae": 0.10081228613853455,
+      "rmse": 0.16962354055295464,
+      "pearson": 0.4293098747730255,
+      "spearman": 0.44596268242918263,
+      "mean_true": 0.0765027403831482,
+      "mean_pred": 0.06863249838352203
+    }
+  ]
+}
