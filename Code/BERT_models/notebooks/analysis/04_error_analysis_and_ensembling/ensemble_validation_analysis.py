@@ -1,4 +1,4 @@
-"""Validation-first analysis utilities for reappraisal classifier ensembles.
+"""Validation-first utilities for error analysis and classifier ensembles.
 
 The important distinction in this module is between two thresholds:
 

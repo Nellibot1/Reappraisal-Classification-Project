@@ -1,4 +1,4 @@
-# Validation and ensembling protocol
+# Error analysis and ensembling protocol
 
 ## What “majority F1” means
 

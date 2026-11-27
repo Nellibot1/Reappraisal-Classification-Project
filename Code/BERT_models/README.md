@@ -32,9 +32,10 @@ experiments/
 - `notebooks/training/BERT_Soft_Label_LR_Epoch_Tuning.ipynb`: learning-rate, scheduler, and epoch tuning
 - `notebooks/training/RoBERTa_Masked_Language_Modelling_TAPT.ipynb`: task-adaptive masked-language pretraining
 - `notebooks/training/RoBERTa_TAPT_Comparison_Seed13.ipynb`: downstream standard-versus-TAPT comparison
-- `notebooks/analysis/Important_Results_Summary.ipynb`: consolidated important results
-- `notebooks/analysis/BERT_Visualisations.ipynb`: plots and result tables
-- `notebooks/analysis/RoBERTa_TAPT_Results_Comparison_Seed13.ipynb`: final TAPT comparison report
+- `notebooks/analysis/README.md`: guide to all analysis notebooks by experiment family
+- `notebooks/analysis/01_baseline_results/Important_Results_Summary.ipynb`: consolidated important results
+- `notebooks/analysis/01_baseline_results/BERT_Visualisations.ipynb`: plots and result tables
+- `notebooks/analysis/03_tapt/RoBERTa_TAPT_Results_Comparison_Seed13.ipynb`: final TAPT comparison report
 
 ## Output conventions
 

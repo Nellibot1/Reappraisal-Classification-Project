@@ -1,3 +1,5 @@
+"""Tests for the error-analysis and ensembling utilities."""
+
 import unittest
 
 import numpy as np

@@ -34,7 +34,7 @@ Code/
     outputs/                          Aggregate metrics and tuning results
   BERT_models/
     notebooks/training/               Training, tuning, CV, and long-run entry points
-    notebooks/analysis/               Result summaries, ensembling tools, and visualizations
+    notebooks/analysis/               Numbered experiment-analysis folders and navigation guide
     experiments/baseline/             BERT, BERT Large, and ModernBERT runs
     experiments/lr_epoch_tuning/      Learning-rate and scheduler experiments
     experiments/augmentation/         Original vs. augmented paired runs
@@ -110,9 +110,10 @@ The main entry points are:
 - [Learning-rate, scheduler, and epoch tuning](Code/BERT_models/notebooks/training/BERT_Soft_Label_LR_Epoch_Tuning.ipynb)
 - [RoBERTa task-adaptive pretraining](Code/BERT_models/notebooks/training/RoBERTa_Masked_Language_Modelling_TAPT.ipynb) and [controlled downstream comparison](Code/BERT_models/notebooks/training/RoBERTa_TAPT_Comparison_Seed13.ipynb)
 - [Rare-label paraphrase augmentation](Code/paraphrasing/Final_AH_One_Per_Source_Augmentation.ipynb) and [paired RoBERTa comparison](Code/BERT_models/notebooks/training/run_roberta_augmentation_comparison.py)
-- [Fixed-split seed and ensemble analysis](Code/BERT_models/notebooks/analysis/Fixed_Split_Seed_Error_Correlation_and_Ensembling.ipynb)
-- [Five-fold cross-validation](Code/BERT_models/notebooks/training/BERT_Large_Original_vs_Augmented_5Fold_CV.ipynb), [leave-one-situation-out validation](Code/BERT_models/notebooks/training/BERT_Large_Original_vs_Augmented_LOSO.ipynb), and [validation-method comparison](Code/BERT_models/notebooks/analysis/Validation_Methods_Comparison.ipynb)
-- [Validation and ensemble protocol](Code/BERT_models/notebooks/analysis/ENSEMBLING_ANALYSIS.md) and [reusable analysis utilities](Code/BERT_models/notebooks/analysis/ensemble_validation_analysis.py)
+- [Analysis notebook guide](Code/BERT_models/notebooks/analysis/README.md)
+- [Fixed-split seed and ensemble analysis](Code/BERT_models/notebooks/analysis/04_error_analysis_and_ensembling/Fixed_Split_Seed_Error_Correlation_and_Ensembling.ipynb)
+- [Five-fold cross-validation](Code/BERT_models/notebooks/training/BERT_Large_Original_vs_Augmented_5Fold_CV.ipynb), [leave-one-situation-out validation](Code/BERT_models/notebooks/training/BERT_Large_Original_vs_Augmented_LOSO.ipynb), and [validation-method comparison](Code/BERT_models/notebooks/analysis/05_validation_methods/Validation_Methods_Comparison.ipynb)
+- [Validation and ensemble protocol](Code/BERT_models/notebooks/analysis/04_error_analysis_and_ensembling/ENSEMBLING_ANALYSIS.md) and [reusable analysis utilities](Code/BERT_models/notebooks/analysis/04_error_analysis_and_ensembling/ensemble_validation_analysis.py)
 - [Long-run RoBERTa experiment](Code/BERT_models/notebooks/training/run_roberta_grokking.py)
 - [LLM prompting comparison](Code/LLM/llm_model_comparison_baseline.ipynb)
 - [Multitask prototype](Code/multitask/high_roi_multitask_heads_evaluation.ipynb) and [resumable launcher](Code/multitask/run_long_training.sh)
@@ -237,7 +238,7 @@ The neural experiments produce reproducible local artifacts rather than relying 
 - the analysis notebooks turn the saved histories into learning curves and cross-run comparison tables; and
 - metrics and compact result artifacts remain inspectable without downloading full model checkpoints.
 
-Use [BERT Visualisations](Code/BERT_models/notebooks/analysis/BERT_Visualisations.ipynb) for the full visual analysis and [Important Results Summary](Code/BERT_models/notebooks/analysis/Important_Results_Summary.ipynb) for the condensed comparison. The TAPT workflow additionally exports an MLM loss curve for each run.
+Use [BERT Visualisations](Code/BERT_models/notebooks/analysis/01_baseline_results/BERT_Visualisations.ipynb) for the full visual analysis and [Important Results Summary](Code/BERT_models/notebooks/analysis/01_baseline_results/Important_Results_Summary.ipynb) for the condensed comparison. The TAPT workflow additionally exports an MLM loss curve for each run.
 
 > **Possible next improvement — Weights & Biases:** W&B is not currently connected to these notebooks. A useful extension would be to mirror the existing configuration, loss, and metric logs to W&B for live run comparison and optional completion/failure notifications. The committed CSV and JSON files should remain the reproducible source of truth.
 

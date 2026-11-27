@@ -1,4 +1,4 @@
-"""Build the experiment error-analysis and ensembling notebook.
+"""Build the cross-experiment error-analysis and ensembling notebook.
 
 Keeping the notebook source in small named cells makes the generated report
 straightforward to update without hand-editing notebook JSON.
@@ -24,7 +24,7 @@ def code(text: str):
 cells = [
     md(
         r"""
-# Experiment error analysis and ensembling
+# Cross-experiment error analysis and ensembling
 
 This notebook turns the saved BERT, ModernBERT, and RoBERTa artifacts into an understandable diagnostic report. It is designed to answer four questions:
 
@@ -60,8 +60,11 @@ from pathlib import Path
 from itertools import combinations
 import json
 import math
+import os
 import re
 import warnings
+
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/reappraisal-matplotlib-cache")
 
 import numpy as np
 import pandas as pd
@@ -106,7 +109,14 @@ def find_project_root(start: Path | None = None) -> Path:
 
 PROJECT_ROOT = find_project_root()
 EXPERIMENTS = PROJECT_ROOT / "Code" / "BERT_models" / "experiments"
-ANALYSIS_DIR = PROJECT_ROOT / "Code" / "BERT_models" / "notebooks" / "analysis"
+ANALYSIS_DIR = (
+    PROJECT_ROOT
+    / "Code"
+    / "BERT_models"
+    / "notebooks"
+    / "analysis"
+    / "04_error_analysis_and_ensembling"
+)
 DERIVED_VALIDATION_DIR = ANALYSIS_DIR / "derived_validation_predictions"
 
 RUN_PATHS = {
@@ -830,7 +840,7 @@ This section is intentionally opt-in. Set `RUN_VALIDATION_INFERENCE = True` in t
 - uses the explicitly preserved validation CSV for the augmentation runs;
 - verifies that reconstructed test keys exactly match the saved test-prediction keys;
 - loads each saved best checkpoint and runs validation inference;
-- writes derived files only under `notebooks/analysis/derived_validation_predictions/`.
+- writes derived files only under `notebooks/analysis/04_error_analysis_and_ensembling/derived_validation_predictions/`.
 
 It never trains or modifies a checkpoint. Encoder weights may need to be downloaded if they are not already cached. If split reconstruction does not reproduce the saved test keys exactly, the code stops rather than risk analyzing the wrong validation set.
 """

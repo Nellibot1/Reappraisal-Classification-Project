@@ -1,4 +1,4 @@
-"""Build the experiment parameter intuition notebook.
+"""Build the parameter-tuning visual-intuition notebook.
 
 The generated notebook is deliberately read-only with respect to experiment
 artifacts: it loads the existing CSV/JSON results and creates visual comparisons.
@@ -34,7 +34,7 @@ def code(text: str):
 nb["cells"] = [
     md(
         r"""
-# Experiment parameter tuning: visual intuition
+# Parameter tuning: visual intuition across experiments
 
 This notebook compares the **most decision-relevant completed experiments** and answers a practical question:
 
