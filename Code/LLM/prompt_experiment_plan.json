@@ -1,0 +1,216 @@
+{
+  "models": [
+    {
+      "key": "glm_5_2",
+      "name": "GLM 5.2",
+      "model_id": "z-ai/glm-5.2",
+      "extra_request": {}
+    },
+    {
+      "key": "deepseek_v4_pro",
+      "name": "DeepSeek V4 Pro",
+      "model_id": "deepseek/deepseek-v4-pro",
+      "extra_request": {}
+    },
+    {
+      "key": "kimi_k3",
+      "name": "Kimi K3",
+      "model_id": "moonshotai/kimi-k3",
+      "extra_request": {}
+    }
+  ],
+  "conditions": [
+    {
+      "key": "screen_baseline",
+      "description": "Model screen: definitions, zero-shot, direct probabilities, joint labels",
+      "phase": "model_screening",
+      "include_definitions": true,
+      "examples_per_strategy": 0,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "minimal",
+      "temperature": 0.0,
+      "n_samples": 1
+    },
+    {
+      "key": "p0_definitions_zero_direct_joint",
+      "description": "Definitions, zero-shot, direct probabilities, joint labels",
+      "phase": "prompt_ablation",
+      "include_definitions": true,
+      "examples_per_strategy": 0,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "minimal",
+      "temperature": 0.0,
+      "n_samples": 1
+    },
+    {
+      "key": "p1_names_zero_direct_joint",
+      "description": "Label names only, zero-shot, direct probabilities, joint labels",
+      "phase": "prompt_ablation",
+      "include_definitions": false,
+      "examples_per_strategy": 0,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "minimal",
+      "temperature": 0.0,
+      "n_samples": 1
+    },
+    {
+      "key": "p2_names_one_direct_joint",
+      "description": "Label names only, one example per strategy, direct probabilities, joint labels",
+      "phase": "prompt_ablation",
+      "include_definitions": false,
+      "examples_per_strategy": 1,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "minimal",
+      "temperature": 0.0,
+      "n_samples": 1
+    },
+    {
+      "key": "p3_definitions_one_direct_joint",
+      "description": "Definitions, one example per strategy, direct probabilities, joint labels",
+      "phase": "prompt_ablation",
+      "include_definitions": true,
+      "examples_per_strategy": 1,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "minimal",
+      "temperature": 0.0,
+      "n_samples": 1
+    },
+    {
+      "key": "p4_definitions_three_direct_joint",
+      "description": "Definitions, three examples per strategy, direct probabilities, joint labels",
+      "phase": "prompt_ablation",
+      "include_definitions": true,
+      "examples_per_strategy": 3,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "minimal",
+      "temperature": 0.0,
+      "n_samples": 1
+    },
+    {
+      "key": "p5_definitions_one_evidence_joint",
+      "description": "Definitions, one example per strategy, probability plus short evidence, joint labels",
+      "phase": "prompt_ablation",
+      "include_definitions": true,
+      "examples_per_strategy": 1,
+      "output_mode": "probability_with_evidence",
+      "task_mode": "joint",
+      "reasoning_effort": "minimal",
+      "temperature": 0.0,
+      "n_samples": 1
+    },
+    {
+      "key": "p6_definitions_one_binary_joint",
+      "description": "Definitions, one example per strategy, hard binary outputs, joint labels",
+      "phase": "prompt_ablation",
+      "include_definitions": true,
+      "examples_per_strategy": 1,
+      "output_mode": "binary",
+      "task_mode": "joint",
+      "reasoning_effort": "minimal",
+      "temperature": 0.0,
+      "n_samples": 1
+    },
+    {
+      "key": "p7_definitions_one_direct_one_vs_rest",
+      "description": "Definitions, one label-specific example, direct probability, one class per call",
+      "phase": "prompt_ablation",
+      "include_definitions": true,
+      "examples_per_strategy": 1,
+      "output_mode": "probability",
+      "task_mode": "one_vs_rest",
+      "reasoning_effort": "minimal",
+      "temperature": 0.0,
+      "n_samples": 1
+    },
+    {
+      "key": "r_minimal",
+      "description": "Minimal reasoning with definitions and one example per strategy",
+      "phase": "reasoning",
+      "include_definitions": true,
+      "examples_per_strategy": 1,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "minimal",
+      "temperature": 0.0,
+      "n_samples": 1
+    },
+    {
+      "key": "r_medium",
+      "description": "Medium reasoning with definitions and one example per strategy",
+      "phase": "reasoning",
+      "include_definitions": true,
+      "examples_per_strategy": 1,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "medium",
+      "temperature": 0.0,
+      "n_samples": 1
+    },
+    {
+      "key": "r_high",
+      "description": "High reasoning with definitions and one example per strategy",
+      "phase": "reasoning",
+      "include_definitions": true,
+      "examples_per_strategy": 1,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "high",
+      "temperature": 0.0,
+      "n_samples": 1
+    },
+    {
+      "key": "sc_n1",
+      "description": "Sampled probability baseline with one call",
+      "phase": "self_consistency",
+      "include_definitions": true,
+      "examples_per_strategy": 1,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "minimal",
+      "temperature": 0.5,
+      "n_samples": 1
+    },
+    {
+      "key": "sc_n3",
+      "description": "Self-consistency by averaging three probability calls",
+      "phase": "self_consistency",
+      "include_definitions": true,
+      "examples_per_strategy": 1,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "minimal",
+      "temperature": 0.5,
+      "n_samples": 3
+    },
+    {
+      "key": "sc_n5",
+      "description": "Self-consistency by averaging five probability calls",
+      "phase": "self_consistency",
+      "include_definitions": true,
+      "examples_per_strategy": 1,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "minimal",
+      "temperature": 0.5,
+      "n_samples": 5
+    },
+    {
+      "key": "sc_n9",
+      "description": "Self-consistency by averaging nine probability calls",
+      "phase": "self_consistency",
+      "include_definitions": true,
+      "examples_per_strategy": 1,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "minimal",
+      "temperature": 0.5,
+      "n_samples": 9
+    }
+  ]
+}
