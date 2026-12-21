@@ -25,6 +25,59 @@ The main supervised experiments use **soft labels**: the proportion of valid ann
 - **Majority:** more than half of valid annotators selected it.
 - **Strong presence:** at least 80% of valid annotators selected it.
 
+## Latest experiment comparison
+
+The newest experiments test more than model size. They ask whether explicit label definitions, longer training, fewer output labels, synthetic paraphrases, or no-training decision models can improve on an ordinary RoBERTa classifier.
+
+The short answer is:
+
+- **Conventional RoBERTa is the strongest fully cross-validated supervised model.**
+- **Kimi K3 with definitions and one example per strategy is the strongest result on the frozen 91-item test split**, but it has not yet been tested across all folds or unseen situations.
+- **Jev is the most interesting no-training model for majority decisions and unseen situations**, although its probability estimates are poorly calibrated.
+- **Uniform all-source paraphrasing is the most promising data intervention**, but its gain still needs five-fold and leave-one-situation-out confirmation.
+
+![Three-panel comparison of fixed-split error, fixed-split majority F1, and five-fold versus unseen-situation majority F1](docs/experiments/figures/latest-experiment-comparison.png)
+
+The first two panels use the same frozen 91-item test set. The last panel evaluates all 606 items. Five-fold OOF tests new responses to the six known situations; LOSO tests a completely withheld situation. Scores should be compared **within a panel**, not across different evaluation designs.
+
+### Most promising approaches
+
+| Approach | Why it stands out | Important caution | Detailed explanation |
+|---|---|---|---|
+| **Conventional RoBERTa, three-seed ensemble** | Best new supervised five-fold result: MAE `0.136`, Pearson `0.620`, majority F1 `0.549` | LOSO F1 falls to `0.481`, so new situations remain harder | [How conventional RoBERTa works](docs/experiments/conventional-roberta.md) |
+| **Kimi K3, definitions + one example per strategy** | Best frozen-split result: MAE `0.126`, Pearson `0.664`, majority F1 `0.586`; no fine-tuning needed | Only one 91-item test split; the hosted model must be versioned | [How Kimi few-shot prompting works](docs/experiments/kimi-few-shot.md) |
+| **Jev zero-shot decisions** | Majority F1 `0.524` in five-fold analysis and `0.529` under LOSO; no training examples needed | MAE `0.242` is much worse than RoBERTa, so its probabilities should not be read as annotator agreement | [How the Jev baseline works](docs/experiments/jev-zero-shot.md) |
+| **Uniform all-source augmentation** | Raises fixed-split RoBERTa majority F1 from `0.515` to `0.569` across three seeds | Earlier targeted augmentation failed under LOSO; this result is not yet cross-validated | [How all-source augmentation works](docs/experiments/uniform-all-source-augmentation.md) |
+
+These are not interchangeable winners. Use conventional RoBERTa when accurate vote-fraction estimates and full-dataset validation matter. Use Kimi as a strong, inexpensive-to-develop external baseline. Use Jev when a zero-shot yes/no decision model or a model with different errors is useful. Treat uniform augmentation as the next hypothesis to validate, not as the final model.
+
+```mermaid
+flowchart TD
+    A[What matters most?] -->|Accurate soft scores across all 606 items| B[Conventional RoBERTa]
+    A -->|No training and a quick strong baseline| C[Kimi K3 few-shot prompt]
+    A -->|No training and transfer to an unseen situation| D[Jev zero-shot decisions]
+    A -->|Improving a trained model with more text| E[Uniform all-source paraphrases]
+    E --> F[Confirm with five-fold OOF]
+    E --> G[Confirm with LOSO]
+```
+
+### All newly completed or prepared experiments
+
+| Experiment | What changed? | Best evidence | Evidence against it or remaining gap | Verdict |
+|---|---|---|---|---|
+| **Conventional RoBERTa full-dataset ensemble** | Standard eight-output RoBERTa Large; five folds or six LOSO folds; seeds 7, 13, and 42 averaged | Five-fold: MAE `0.136`, Pearson `0.620`, F1 `0.549`; LOSO F1 `0.481` | Rare `A` remains weak; performance drops on unseen situations | **Primary supervised reference** |
+| **Label-aware RoBERTa** | Turns each response into eight response–definition pairs and reuses one scalar prediction head | Five-fold F1 `0.513`; LOSO F1 `0.445` | Conventional RoBERTa is better on MAE, Pearson, and F1 in both protocols | **Not worth the extra complexity yet** |
+| **All-source paraphrase augmentation** | Adds 581 paraphrases either uniformly or with extra weight on rare labels | Uniform allocation raises fixed-split F1 from `0.515` to `0.569`; balanced allocation reaches `0.553` | Uniform beats the more complicated rarity rule; neither has full-dataset CV or LOSO evidence | **Promising; validate uniform first** |
+| **Reduced six-label training** | Removes rare `A` and `H` from the output layer while scoring the same retained six labels | F1 changes by `+0.006` for RoBERTa and `+0.021` for BERT | MAE and Pearson get slightly worse; F1 gains are small relative to seed variation | **No clear benefit** |
+| **Long-run / “grokking” check** | Trains RoBERTa for 200 epochs with a constant learning rate | Three complete seeds provide a clear trajectory | Best validation loss occurs by epochs 5–7; mean loss worsens from `0.402` at its best to `0.448` at epoch 200 | **Strong evidence for early stopping, not long training** |
+| **Jev zero-shot decisions** | Asks eight independent probability questions; no examples or fine-tuning | LOSO F1 `0.529`, slightly higher than its five-fold F1 `0.524` | Five-fold MAE `0.242`; validation-tuned thresholds can be unstable on the small fixed split | **Promising for binary decisions and ensembles** |
+| **Kimi K3 prompt ablation** | Compares definitions, examples, binary vs. probability output, joint vs. one-label calls, and reasoning effort | Definitions + one example per label gives test MAE `0.126` and F1 `0.586` | A concrete test response with human humor `0.8` was predicted as `0.1`; high reasoning costs more and slightly worsens validation MAE | **Promising fixed-split result** |
+| **EQ-Bench model screen** | Screens six emotionally capable hosted models with the same zero-shot prompt | Claude Opus 5 leads that validation screen with MAE `0.147` and F1 `0.708` | Validation only; Kimi with one example has better validation MAE (`0.136`) | **Useful shortlist, not a test result** |
+| **Conventional RoBERTa + Jev blend** | Prepared analysis will choose a Jev weight inside each validation fold | An earlier BERT–Jev blend improved five-fold F1 from `0.425` to `0.543` | The earlier blend hurt LOSO relative to Jev alone; the new RoBERTa blend has not been run | **Prepared, not ranked** |
+| **Hybrid label-aware loss** | Adds an asymmetric majority-label term to the soft-vote loss | Runner and configuration are present | No completed result artifacts | **Method ready; evidence pending** |
+
+The negative results are useful. Explicit definitions did not beat a standard shared output head; dropping rare labels did not reliably help the remaining labels; rarity-weighted paraphrase allocation did not beat uniform allocation; and training for 200 epochs produced overfitting rather than a late improvement.
+
 ## Repository map
 
 ```text
@@ -46,6 +99,7 @@ Code/
   LLM/
     llm_model_comparison_baseline.ipynb
     outputs/                          Cached prompting results
+  Jev/                                Zero-shot decision model and protocol analyses
   multitask/
     high_roi_multitask_heads_evaluation.ipynb
     run_long_training.sh               Resumable multi-seed long-run launcher
@@ -60,6 +114,7 @@ Data_exploration/
 data/
   README.md                           Data requirements and sharing policy
 EXPERIMENTS.md                        Experiment inventory and chronology
+docs/experiments/                     Plain-language guides to the leading new approaches
 MODEL_ARTIFACTS.md                    Model-weight storage notes
 requirements-training.txt            Shared analysis/training dependencies
 ```
@@ -100,8 +155,13 @@ flowchart LR
 | 7 | Fixed-split seed ensembles | Can averaging models trained with different random initializations reduce unstable predictions? | Identical train/validation/test rows across seeds, validation-tuned probability averaging, and error-correlation analysis | Completed |
 | 8 | Five-fold cross-validation | Does the augmentation result hold across the full dataset rather than one favorable split? | Leakage-safe out-of-fold predictions for all 606 items, paired original/augmented runs, and bootstrap uncertainty | Completed |
 | 9 | Leave-one-situation-out validation | Does the model transfer to a situation it never encountered during training? | Six LOSO folds, each withholding one complete situation | Completed |
-| 10 | LLM prompting | Can instruction-following models classify the strategies without fine-tuning? | Cached zero-shot and few-shot responses | Partial; aggregate evaluation pending |
-| 11 | Multitask learning | Can auxiliary prediction heads improve the shared representation? | Shared-encoder prototype | Scaffold only; training pending |
+| 10 | Long-run training | Does validation performance improve again after many epochs? | Three 200-epoch RoBERTa trajectories | Completed; shows overfitting, not grokking |
+| 11 | All-source paraphrase augmentation | Is broad augmentation better than targeting only rare labels, and should extra rows favor rare labels? | Original, uniform, and balance-aware fixed-split runs across three seeds | Completed on the fixed split; robustness run pending |
+| 12 | Reduced-label training | Do the six common labels improve when rare `A` and `H` are removed from the output layer? | Paired six-versus-eight-label BERT Large and RoBERTa Large runs | Completed; no clear benefit |
+| 13 | Label-aware classification | Does comparing a response directly with each label definition improve learning? | Three-seed RoBERTa Large ensembles under five-fold and LOSO evaluation | Completed; conventional RoBERTa is stronger |
+| 14 | LLM prompting | Can instruction-following models classify the strategies without fine-tuning? | Model screening, prompt ablations, reasoning comparison, and one validation-selected Kimi test run | Completed for the recorded conditions |
+| 15 | Jev decision model | Can eight independent zero-shot decisions transfer without task-specific training? | Complete 606-item scores with five-fold and LOSO threshold analysis | Completed |
+| 16 | Multitask learning | Can auxiliary prediction heads improve the shared representation? | Shared-encoder prototype | Scaffold only; training pending |
 
 The main entry points are:
 
@@ -113,9 +173,14 @@ The main entry points are:
 - [Analysis notebook guide](Code/BERT_models/notebooks/analysis/README.md)
 - [Fixed-split seed and ensemble analysis](Code/BERT_models/notebooks/analysis/04_error_analysis_and_ensembling/Fixed_Split_Seed_Error_Correlation_and_Ensembling.ipynb)
 - [Five-fold cross-validation](Code/BERT_models/notebooks/training/BERT_Large_Original_vs_Augmented_5Fold_CV.ipynb), [leave-one-situation-out validation](Code/BERT_models/notebooks/training/BERT_Large_Original_vs_Augmented_LOSO.ipynb), and [validation-method comparison](Code/BERT_models/notebooks/analysis/05_validation_methods/Validation_Methods_Comparison.ipynb)
-- [Validation and ensemble protocol](Code/BERT_models/notebooks/analysis/04_error_analysis_and_ensembling/ENSEMBLING_ANALYSIS.md) and [reusable analysis utilities](Code/BERT_models/notebooks/analysis/04_error_analysis_and_ensembling/ensemble_validation_analysis.py)
-- [Long-run RoBERTa experiment](Code/BERT_models/notebooks/training/run_roberta_grokking.py)
+- [Validation and ensemble protocol](Code/BERT_models/notebooks/analysis/04_error_analysis_and_ensembling/p/ENSEMBLING_ANALYSIS.md) and [reusable analysis utilities](Code/BERT_models/notebooks/analysis/04_error_analysis_and_ensembling/p/ensemble_validation_analysis.py)
+- [Conventional RoBERTa five-fold and LOSO runner](Code/BERT_models/notebooks/training/run_conventional_roberta_cv.py)
+- [Long-run RoBERTa experiment](Code/BERT_models/notebooks/training/run_roberta_grokking.py) and [executed grokking analysis](Code/BERT_models/notebooks/analysis/05_grokking/Grokking_Results_Summary.ipynb)
+- [All-source paraphrase augmentation](Code/paraphrasing/BALANCED_AUGMENTATION.md)
+- [Reduced-label A/H ablation](Code/BERT_models/notebooks/training/REDUCED_LABEL_COMPARISON.md)
+- [Label-aware response-definition classifier](Code/BERT_models/notebooks/training/LABEL_AWARE_PIPELINE.md)
 - [LLM prompting comparison](Code/LLM/llm_model_comparison_baseline.ipynb)
+- [Jev zero-shot decision-model baseline](Code/Jev/README.md)
 - [Multitask prototype](Code/multitask/high_roi_multitask_heads_evaluation.ipynb) and [resumable launcher](Code/multitask/run_long_training.sh)
 - [Annotation reliability analysis](Data_exploration/IRR-reapp-annotations.ipynb)
 
@@ -242,11 +307,11 @@ Use [BERT Visualisations](Code/BERT_models/notebooks/analysis/01_baseline_result
 
 > **Possible next improvement — Weights & Biases:** W&B is not currently connected to these notebooks. A useful extension would be to mirror the existing configuration, loss, and metric logs to W&B for live run comparison and optional completion/failure notifications. The committed CSV and JSON files should remain the reproducible source of truth.
 
-## Results at a glance
+## Earlier experiment results and context
 
-The table below uses the recorded result artifacts for each model architecture. Macro MAE and mean Pearson evaluate the predicted soft labels. Lower MAE and higher Pearson are better. Binary macro F1 is shown with its target definition because the TF-IDF and transformer experiments do not use exactly the same binary cutoff.
+The table below preserves the earlier architecture, TAPT, and targeted A/H augmentation results. Macro MAE and mean Pearson evaluate the predicted soft labels. Lower MAE and higher Pearson are better. Binary macro F1 is shown with its target definition because the TF-IDF and transformer experiments do not use exactly the same binary cutoff. For the newer full-dataset and prompting results, use the [latest experiment comparison](#latest-experiment-comparison).
 
-### Current leaders
+### Leaders from the earlier experiment series
 
 <table>
   <tr>
@@ -277,7 +342,7 @@ The table below uses the recorded result artifacts for each model architecture. 
   </tr>
 </table>
 
-These labels summarize the currently recorded evidence, not a final model ranking. Individual runs should be read alongside the replicated averages, and TF-IDF's binary F1 is not directly comparable with transformer majority F1.
+These labels summarize the earlier experiment series, not the current overall ranking. Individual runs should be read alongside the replicated averages, and TF-IDF's binary F1 is not directly comparable with transformer majority F1.
 
 | Approach | Selected configuration | Seeds | Macro MAE ↓ | Mean Pearson ↑ | Binary macro F1 ↑ | Binary target |
 |---|---|---:|---:|---:|---:|---|
