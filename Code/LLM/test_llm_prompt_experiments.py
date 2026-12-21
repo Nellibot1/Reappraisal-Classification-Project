@@ -17,6 +17,7 @@ from llm_prompt_experiments import (  # noqa: E402
     ModelConfig,
     ResponseError,
     append_jsonl,
+    build_request,
     build_condition_predictions,
     build_demonstration_pool,
     construct_prompt,
@@ -83,6 +84,23 @@ class PromptExperimentTests(unittest.TestCase):
         scores, evidence = parse_response(nested, nested_condition, None)
         self.assertEqual(set(scores), set(LABELS))
         self.assertEqual(evidence["H"], "because H")
+
+        wrapped = json.dumps({"response": json.loads(direct)})
+        scores, evidence = parse_response(wrapped, condition(), None)
+        self.assertAlmostEqual(scores["GM"], 0.1)
+        self.assertEqual(evidence, {})
+
+    def test_model_can_omit_unsupported_request_parameters(self):
+        model = ModelConfig(
+            "m",
+            "Model",
+            "provider/model",
+            {},
+            omit_request_parameters=("temperature",),
+        )
+        request = build_request(model, condition(reasoning_effort="low"), "prompt", 100)
+        self.assertNotIn("temperature", request)
+        self.assertEqual(request["reasoning"]["effort"], "low")
 
     def test_binary_parser_requires_zero_or_one(self):
         binary_condition = condition(output_mode="binary")

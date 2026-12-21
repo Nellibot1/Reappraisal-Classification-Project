@@ -32,7 +32,7 @@ The newest experiments test more than model size. They ask whether explicit labe
 The short answer is:
 
 - **Conventional RoBERTa is the strongest fully cross-validated supervised model.**
-- **Kimi K3 with definitions and one example per strategy is the strongest result on the frozen 91-item test split**, but it has not yet been tested across all folds or unseen situations.
+- **Claude Opus 5 is the strongest balanced LLM candidate so far.** It wins the identical zero-shot screen and is statistically tied with Claude Fable 5 on one-example MAE while giving better RMSE, Brier score, F1, latency, and cost. Kimi remains the only shortlisted LLM with a historical untouched test run, but it does not lead the fair validation comparisons.
 - **Jev is the most interesting no-training model for majority decisions and unseen situations**, although its probability estimates are poorly calibrated.
 - **Uniform all-source paraphrasing is the most promising data intervention**, but its gain still needs five-fold and leave-one-situation-out confirmation.
 
@@ -45,11 +45,36 @@ The first two panels use the same frozen 91-item test set. The last panel evalua
 | Approach | Why it stands out | Important caution | Detailed explanation |
 |---|---|---|---|
 | **Conventional RoBERTa, three-seed ensemble** | Best new supervised five-fold result: MAE `0.136`, Pearson `0.620`, majority F1 `0.549` | LOSO F1 falls to `0.481`, so new situations remain harder | [How conventional RoBERTa works](docs/experiments/conventional-roberta.md) |
-| **Kimi K3, definitions + one example per strategy** | Best frozen-split result: MAE `0.126`, Pearson `0.664`, majority F1 `0.586`; no fine-tuning needed | Only one 91-item test split; the hosted model must be versioned | [How Kimi few-shot prompting works](docs/experiments/kimi-few-shot.md) |
+| **Claude Opus 5 / Claude Fable 5, definitions + one example per strategy** | Fable has the lowest observed validation MAE (`0.133`); Opus is essentially tied at `0.134` and is better on RMSE, Brier, F1, latency, and cost | Only three of the six EQ-Bench models have completed the common one-example condition; the existing Kimi test set is no longer pristine for a new model shoot-out | [Full EQ-Bench and few-shot comparison](docs/experiments/eqbench-model-screen.md) · [Kimi historical prompt details](docs/experiments/kimi-few-shot.md) |
 | **Jev zero-shot decisions** | Majority F1 `0.524` in five-fold analysis and `0.529` under LOSO; no training examples needed | MAE `0.242` is much worse than RoBERTa, so its probabilities should not be read as annotator agreement | [How the Jev baseline works](docs/experiments/jev-zero-shot.md) |
 | **Uniform all-source augmentation** | Raises fixed-split RoBERTa majority F1 from `0.515` to `0.569` across three seeds | Earlier targeted augmentation failed under LOSO; this result is not yet cross-validated | [How all-source augmentation works](docs/experiments/uniform-all-source-augmentation.md) |
 
-These are not interchangeable winners. Use conventional RoBERTa when accurate vote-fraction estimates and full-dataset validation matter. Use Kimi as a strong, inexpensive-to-develop external baseline. Use Jev when a zero-shot yes/no decision model or a model with different errors is useful. Treat uniform augmentation as the next hypothesis to validate, not as the final model.
+### Is Kimi really the best LLM?
+
+**No.** In the fair comparison where all six EQ-Bench models receive the same zero-shot prompt, **Claude Opus 5 ranks first** on MAE, Pearson correlation, Brier score, macro F1, and latency. In the completed common one-example comparison, **Claude Fable 5 has the lowest observed MAE**, while Opus is effectively tied and is better on most secondary and operational measures. Kimi ranks third among those three under the same low-reasoning condition.
+
+![Two-panel comparison of macro MAE and majority macro F1 for the six EQ-Bench shortlisted models](docs/experiments/figures/eqbench-model-screen.png)
+
+| MAE rank | Model | Validation MAE ↓ | Pearson ↑ | Macro F1 at 0.5 ↑ | Median latency | Recorded cost |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | **Claude Opus 5** | **0.147** | **0.687** | **0.708** | **1.49 s** | $0.43 |
+| 2 | Claude Fable 5 | 0.153 | 0.675 | 0.660 | 2.22 s | $0.86 |
+| 3 | Kimi K3 | 0.154 | 0.658 | 0.683 | 2.24 s | $0.44 |
+| 4 | Claude Opus 5.5 | 0.161 | 0.662 | 0.668 | 1.64 s | **$0.35** |
+| 5 | GPT-5.5 | 0.169 | 0.648 | 0.679 | 2.88 s | $0.64 |
+| 6 | Muse Wonder | 0.171 | 0.655 | 0.623 | 2.97 s | $1.23 |
+
+The common one-example, low-reasoning condition has already been completed for the top three zero-shot candidates:
+
+| One-example validation rank | Model | MAE ↓ | RMSE ↓ | Brier ↓ | Macro F1 ↑ | Median latency | Recorded cost |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | Claude Fable 5 | **0.133** | 0.204 | 0.084 | 0.699 | 2.88 s | $2.31 |
+| 2 | **Claude Opus 5** | 0.134 | **0.200** | **0.082** | **0.729** | **1.41 s** | $1.16 |
+| 3 | Kimi K3 | 0.141 | 0.215 | 0.085 | 0.682 | 1.95 s | **$0.38** |
+
+Fable's `0.0013` MAE advantage over Opus is not distinguishable in the paired bootstrap (`95%` interval for Opus minus Fable: `-0.0057` to `+0.0083`). Three models—Claude Opus 5.5, GPT-5.5, and Muse Wonder—still need the same `r_low` condition before the entire EQ-Bench shortlist is comparable. See the [complete EQ-Bench comparison](docs/experiments/eqbench-model-screen.md) for model IDs, all aggregate metrics, token use, per-label strengths, and the exact remaining experiment.
+
+These are not interchangeable winners. Use conventional RoBERTa when accurate vote-fraction estimates and full-dataset validation matter. Among hosted LLMs, treat Claude Opus 5 as the current balanced candidate and Fable as the observed MAE leader—not as a final test-set winner. Use Jev when a zero-shot yes/no decision model or a model with different errors is useful. Treat uniform augmentation as the next hypothesis to validate, not as the final model.
 
 ```mermaid
 flowchart TD
@@ -71,8 +96,8 @@ flowchart TD
 | **Reduced six-label training** | Removes rare `A` and `H` from the output layer while scoring the same retained six labels | F1 changes by `+0.006` for RoBERTa and `+0.021` for BERT | MAE and Pearson get slightly worse; F1 gains are small relative to seed variation | **No clear benefit** |
 | **Long-run / “grokking” check** | Trains RoBERTa for 200 epochs with a constant learning rate | Three complete seeds provide a clear trajectory | Best validation loss occurs by epochs 5–7; mean loss worsens from `0.402` at its best to `0.448` at epoch 200 | **Strong evidence for early stopping, not long training** |
 | **Jev zero-shot decisions** | Asks eight independent probability questions; no examples or fine-tuning | LOSO F1 `0.529`, slightly higher than its five-fold F1 `0.524` | Five-fold MAE `0.242`; validation-tuned thresholds can be unstable on the small fixed split | **Promising for binary decisions and ensembles** |
-| **Kimi K3 prompt ablation** | Compares definitions, examples, binary vs. probability output, joint vs. one-label calls, and reasoning effort | Definitions + one example per label gives test MAE `0.126` and F1 `0.586` | A concrete test response with human humor `0.8` was predicted as `0.1`; high reasoning costs more and slightly worsens validation MAE | **Promising fixed-split result** |
-| **EQ-Bench model screen** | Screens six emotionally capable hosted models with the same zero-shot prompt | Claude Opus 5 leads that validation screen with MAE `0.147` and F1 `0.708` | Validation only; Kimi with one example has better validation MAE (`0.136`) | **Useful shortlist, not a test result** |
+| **Kimi K3 prompt ablation** | Compares definitions, examples, binary vs. probability output, joint vs. one-label calls, and reasoning effort | Historical selected-prompt test MAE `0.126` and F1 `0.586` | Under the common one-example, low-reasoning validation condition, Kimi's MAE is `0.141`, behind Fable (`0.133`) and Opus (`0.134`) | **Useful historical test baseline, not the current validation leader** |
+| **EQ-Bench model screen and few-shot follow-up** | Screens six models zero-shot, then applies the same one-example prompt to the leading candidates | Opus leads zero-shot; Fable and Opus are statistically tied on one-example MAE, with Opus stronger overall | One-example results are still missing for Opus 5.5, GPT-5.5, and Muse Wonder; no new clean test set exists | **Opus is the balanced candidate; full six-model ranking remains incomplete** |
 | **Conventional RoBERTa + Jev blend** | Prepared analysis will choose a Jev weight inside each validation fold | An earlier BERT–Jev blend improved five-fold F1 from `0.425` to `0.543` | The earlier blend hurt LOSO relative to Jev alone; the new RoBERTa blend has not been run | **Prepared, not ranked** |
 | **Hybrid label-aware loss** | Adds an asymmetric majority-label term to the soft-vote loss | Runner and configuration are present | No completed result artifacts | **Method ready; evidence pending** |
 
@@ -179,7 +204,7 @@ The main entry points are:
 - [All-source paraphrase augmentation](Code/paraphrasing/BALANCED_AUGMENTATION.md)
 - [Reduced-label A/H ablation](Code/BERT_models/notebooks/training/REDUCED_LABEL_COMPARISON.md)
 - [Label-aware response-definition classifier](Code/BERT_models/notebooks/training/LABEL_AWARE_PIPELINE.md)
-- [LLM prompting comparison](Code/LLM/llm_model_comparison_baseline.ipynb)
+- [LLM prompting comparison notebook](Code/LLM/llm_model_comparison_baseline.ipynb), [reproducible prompting runner](Code/LLM/README.md), and [complete EQ-Bench model screen](docs/experiments/eqbench-model-screen.md)
 - [Jev zero-shot decision-model baseline](Code/Jev/README.md)
 - [Multitask prototype](Code/multitask/high_roi_multitask_heads_evaluation.ipynb) and [resumable launcher](Code/multitask/run_long_training.sh)
 - [Annotation reliability analysis](Data_exploration/IRR-reapp-annotations.ipynb)

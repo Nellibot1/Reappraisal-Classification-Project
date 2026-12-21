@@ -1,4 +1,4 @@
-"""Build the compact experiment-comparison figure used by the root README."""
+"""Build the compact experiment-comparison figures used by the root README."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 FIGURE_PATH = ROOT / "docs/experiments/figures/latest-experiment-comparison.png"
+EQBENCH_FIGURE_PATH = ROOT / "docs/experiments/figures/eqbench-model-screen.png"
 
 
 def load_json(path: Path) -> dict:
@@ -174,5 +175,68 @@ def build() -> None:
     plt.close(fig)
 
 
+def build_eqbench_screen() -> None:
+    summary = pd.read_csv(
+        ROOT
+        / "Code/LLM/downloaded_results/eqbench_validation_20261220_final/validation_summary.csv"
+    )
+    summary = (
+        summary.loc[summary["condition"].eq("screen_eqbench_low")]
+        .sort_values("macro_mae")
+        .reset_index(drop=True)
+    )
+
+    names = summary["model_name"].tolist()
+    y = np.arange(len(names))
+    colors = [
+        "#4C78A8" if name == "Claude Opus 5" else "#E45756" if name == "Kimi K3" else "#9AA0A6"
+        for name in names
+    ]
+
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5.2), sharey=True, constrained_layout=True)
+    mae_bars = axes[0].barh(y, summary["macro_mae"], color=colors)
+    axes[0].invert_yaxis()
+    axes[0].set_yticks(y, names)
+    axes[0].set_xlabel("Macro MAE (lower is better)")
+    axes[0].set_title("Primary soft-label error")
+    axes[0].set_xlim(0, 0.19)
+    for bar, value in zip(mae_bars, summary["macro_mae"]):
+        axes[0].text(
+            value + 0.002,
+            bar.get_y() + bar.get_height() / 2,
+            f"{value:.3f}",
+            va="center",
+            fontsize=9,
+        )
+
+    f1_bars = axes[1].barh(y, summary["macro_f1"], color=colors)
+    axes[1].set_xlabel("Majority macro F1 at 0.5 (higher is better)")
+    axes[1].set_title("Binary classification on validation")
+    axes[1].set_xlim(0, 0.78)
+    for bar, value in zip(f1_bars, summary["macro_f1"]):
+        axes[1].text(
+            value + 0.008,
+            bar.get_y() + bar.get_height() / 2,
+            f"{value:.3f}",
+            va="center",
+            fontsize=9,
+        )
+
+    for ax in axes:
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="x", alpha=0.2)
+        ax.set_axisbelow(True)
+
+    fig.suptitle(
+        "EQ-Bench shortlist on one identical zero-shot prompt",
+        fontsize=15,
+        fontweight="bold",
+    )
+    EQBENCH_FIGURE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(EQBENCH_FIGURE_PATH, bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     build()
+    build_eqbench_screen()

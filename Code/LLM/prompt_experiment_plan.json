@@ -17,6 +17,40 @@
       "name": "Kimi K3",
       "model_id": "moonshotai/kimi-k3",
       "extra_request": {}
+    },
+    {
+      "key": "claude_opus_5",
+      "name": "Claude Opus 5",
+      "model_id": "anthropic/claude-opus-5",
+      "extra_request": {},
+      "omit_request_parameters": ["temperature"]
+    },
+    {
+      "key": "claude_opus_5_5",
+      "name": "Claude Opus 5.5",
+      "model_id": "anthropic/claude-opus-5.5",
+      "extra_request": {},
+      "omit_request_parameters": ["temperature"]
+    },
+    {
+      "key": "muse_wonder",
+      "name": "Muse Wonder",
+      "model_id": "meta/muse-wonder",
+      "extra_request": {}
+    },
+    {
+      "key": "claude_fable_5",
+      "name": "Claude Fable 5",
+      "model_id": "anthropic/claude-fable-5",
+      "extra_request": {},
+      "omit_request_parameters": ["temperature"]
+    },
+    {
+      "key": "gpt_5_5",
+      "name": "GPT-5.5",
+      "model_id": "openai/gpt-5.5",
+      "extra_request": {},
+      "omit_request_parameters": ["temperature"]
     }
   ],
   "conditions": [
@@ -29,6 +63,18 @@
       "output_mode": "probability",
       "task_mode": "joint",
       "reasoning_effort": "minimal",
+      "temperature": 0.0,
+      "n_samples": 1
+    },
+    {
+      "key": "screen_eqbench_low",
+      "description": "EQ-Bench shortlist screen: definitions, zero-shot, direct probabilities, joint labels, low reasoning",
+      "phase": "model_screening",
+      "include_definitions": true,
+      "examples_per_strategy": 0,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "low",
       "temperature": 0.0,
       "n_samples": 1
     },
@@ -125,6 +171,18 @@
       "output_mode": "probability",
       "task_mode": "one_vs_rest",
       "reasoning_effort": "minimal",
+      "temperature": 0.0,
+      "n_samples": 1
+    },
+    {
+      "key": "r_low",
+      "description": "Low reasoning with definitions and one example per strategy",
+      "phase": "reasoning",
+      "include_definitions": true,
+      "examples_per_strategy": 1,
+      "output_mode": "probability",
+      "task_mode": "joint",
+      "reasoning_effort": "low",
       "temperature": 0.0,
       "n_samples": 1
     },

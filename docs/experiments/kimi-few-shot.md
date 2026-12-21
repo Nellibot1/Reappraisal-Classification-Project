@@ -1,4 +1,4 @@
-# Kimi K3 few-shot prompting: strong results without training
+# Kimi K3 few-shot prompting: a strong historical test baseline
 
 ## In one sentence
 
@@ -23,6 +23,23 @@ Prompt choice and decision thresholds were selected on the 91-item validation sp
 | Test | **0.126** | **0.664** | **0.586** |
 
 On the same fixed test split, this is better than the original RoBERTa comparison run on both macro MAE (`0.133`) and majority macro F1 (`0.515`). It required no task-specific training.
+
+## Is Kimi the best LLM?
+
+No. Kimi is the only shortlisted LLM with a historical untouched test result, but it does not lead the completed fair validation comparisons.
+
+With one identical zero-shot prompt for all six models, Claude Opus 5 beats Kimi:
+
+| Model and prompt | Validation MAE ↓ | Pearson ↑ | Macro F1 ↑ |
+|---|---:|---:|---:|
+| Claude Opus 5, common zero-shot screen | **0.147** | **0.687** | **0.708** |
+| Kimi K3, common zero-shot screen | 0.154 | 0.658 | 0.683 |
+| Claude Fable 5, one example + low reasoning | **0.133** | **0.690** | 0.699 |
+| Claude Opus 5, one example + low reasoning | 0.134 | 0.683 | **0.729** |
+| Kimi K3, one example + low reasoning | 0.141 | 0.670 | 0.682 |
+| Kimi K3, one example + minimal reasoning | 0.136 | 0.668 | 0.673 |
+
+The common `low`-reasoning result is the fair comparison. Fable has the lowest observed MAE, while Opus is essentially tied on MAE and stronger on most secondary metrics, latency, and cost. Kimi's lower `0.136` result changes both the model and reasoning setting, so it should not be used to rank the models. See the [complete six-model EQ-Bench comparison](eqbench-model-screen.md).
 
 ## What the prompt experiments taught us
 
@@ -52,7 +69,7 @@ humans assigned humor `0.8`, positive repurposing `0.6`, and validation `0.2`. K
 
 ## Limitations and next test
 
-The test result comes from one 91-item split. The model may also change behind a hosted API unless the exact version is pinned. The next important test is to score all 606 items and evaluate the frozen prompt under five-fold and LOSO threshold selection, matching the transformer protocols.
+The test result comes from one 91-item split. The model may also change behind a hosted API unless the exact version is pinned. The common one-example prompt still needs to be run on Claude Opus 5.5, GPT-5.5, and Muse Wonder. A final winner should then be evaluated on new data or under a nested full-dataset protocol rather than selected using the already-inspected test split.
 
 ## Evidence
 
@@ -60,4 +77,5 @@ The test result comes from one 91-item split. The model may also change behind a
 - [Validation prompt comparison](../../server-results-2026-12-20/llm-prompt-experiments/validation_summary.csv)
 - [Chosen prompt's test predictions](../../server-results-2026-12-20/llm-prompt-experiments/test_predictions/kimi_k3__p3_definitions_one_direct_joint.csv)
 - [Run manifest](../../server-results-2026-12-20/llm-prompt-experiments/run_manifest.json)
+- [Common one-example comparison](../../Code/LLM/downloaded_results/prompt_comparison_r_low_20261221_final/validation_summary.csv)
 - [Reproducible runner guide](../../Code/LLM/README.md)

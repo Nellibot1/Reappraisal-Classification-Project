@@ -237,6 +237,7 @@ class ModelConfig:
     name: str
     model_id: str
     extra_request: Mapping[str, object]
+    omit_request_parameters: tuple[str, ...] = ()
 
     @classmethod
     def from_mapping(cls, value: Mapping[str, object]) -> "ModelConfig":
@@ -247,11 +248,17 @@ class ModelConfig:
         extra = value.get("extra_request", {})
         if not isinstance(extra, Mapping):
             raise ValueError("model.extra_request must be an object.")
+        omitted = value.get("omit_request_parameters", [])
+        if not isinstance(omitted, list) or not all(
+            isinstance(name, str) and name for name in omitted
+        ):
+            raise ValueError("model.omit_request_parameters must be a list of names.")
         return cls(
             key=str(value["key"]),
             name=str(value["name"]),
             model_id=str(value["model_id"]),
             extra_request=dict(extra),
+            omit_request_parameters=tuple(omitted),
         )
 
 
@@ -571,6 +578,8 @@ def build_request(
         "reasoning": {"effort": condition.reasoning_effort, "exclude": True},
     }
     request.update(model.extra_request)
+    for parameter in model.omit_request_parameters:
+        request.pop(parameter, None)
     return request
 
 
@@ -593,6 +602,11 @@ def _extract_json_object(raw_text: object) -> Mapping[str, object]:
             raise ResponseError(f"Invalid response JSON: {text[:500]!r}") from exc
     if not isinstance(value, Mapping):
         raise ResponseError("Response JSON must be an object.")
+    # Some OpenRouter models honor JSON mode by wrapping the requested object
+    # inside a generic top-level `response` field. Accept that harmless wrapper
+    # while keeping the downstream schema checks strict.
+    if set(value) == {"response"} and isinstance(value["response"], Mapping):
+        value = value["response"]
     return value
 
 
