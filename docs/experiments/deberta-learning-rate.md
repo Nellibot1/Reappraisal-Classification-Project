@@ -1,0 +1,31 @@
+# DeBERTa-v3-large: which learning rate works best?
+
+## What was done
+
+We tested another pretrained encoder, DeBERTa-v3-large, as an alternative to RoBERTa. It reads a situation and reappraisal and learns to predict eight human annotation fractions, just like the conventional classifier.
+
+The experiment used 424 training items and 91 validation items from the frozen seed-42 split. Three learning rates were tested with the same training seed (42). A learning rate controls how large a change the model makes to its weights during each training update. The test set was deliberately not evaluated.
+
+## Validation results (91 items, eight labels)
+
+| Learning rate | MAE ↓ | RMSE ↓ | Pearson ↑ | Majority F1 at 0.5 ↑ | Best epoch |
+|---|---:|---:|---:|---:|---:|
+| 0.000010 | **0.1397** | 0.1982 | **0.596** | **0.493** | 11 |
+| 0.000006 | 0.1399 | **0.1977** | 0.558 | 0.424 | 11 |
+| 0.000003 | 0.1447 | 0.1999 | 0.547 | 0.421 | 13 |
+
+The first learning rate is the observed winner on the preselected main metric (MAE), but the second is only 0.0002 behind. Validation-tuned F1 for the first setting is 0.573; this is optimistic because threshold selection and evaluation use the same validation rows. The fixed-0.5 F1 is more comparable to the LLM validation screen.
+
+## Example
+
+A validation response interprets a friend's willingness to post photos openly as a sign of trust rather than rejection (paraphrased from the experiment). For the selected learning rate, the model estimated positive repurposing at 0.66 (human 0.60), normalizing at 0.27 (human 0.20) and validation at 0.06 (human 0.40). The model recognized the positive interpretation but missed some of the human agreement about validation.
+
+## What comes next
+
+Confirm the selected learning rate over training seeds 7, 13 and 42. Do not rank this validation-only result against held-out test or full-dataset cross-validation figures. No DeBERTa test results were recovered.
+
+## Evidence
+
+- [Learning-rate summary](../../Code/BERT_models/downloaded_results/deberta_v3_large_lr_screen_seed42_final/results/deberta_v3_large_validation_summary.csv)
+- [Run manifest](../../Code/BERT_models/downloaded_results/deberta_v3_large_lr_screen_seed42_final/results/deberta_v3_large_manifest.json)
+- [Experiment runner](../../Code/BERT_models/notebooks/training/run_deberta_v3_large_fixed_split.py)
