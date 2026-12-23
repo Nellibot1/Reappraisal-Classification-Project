@@ -1,11 +1,20 @@
 # Experiment guides
 
-Start with the [main comparison](../../README.md#latest-experiment-comparison). Each guide explains the question, what was changed, the results and their limitations. New examples use paraphrased descriptions of experiment inputs, actual saved scores, and selected generic synthetic paraphrases rather than reproducing raw participant responses. The underlying result artifacts are linked for auditing; private row-level files may only be available in the local research workspace, not a public clone (see [data-sharing policy](../../data/README.md)).
+[Complete few-shot prompt, all eight demonstrations and actual model answers](llm-prompt-examples.md). The full original participant wording is available only in the Git-ignored local companion linked there.
+
+Start with the [main comparison](../../README.md#latest-experiment-comparison). Each guide explains the question, what was changed, the results and their limitations. Public examples use paraphrased descriptions of experiment inputs, actual saved scores, and selected generic synthetic paraphrases. The Git-ignored local companion includes the verbatim rendered few-shot prompts, original participant responses and their generated paraphrases. The underlying result artifacts are linked for auditing; private row-level files may only be available in the local research workspace, not a public clone (see [data-sharing policy](../../data/README.md)).
+
+## Actual input and output examples (local research workspace)
+
+- [Verbatim full LLM prompts and responses](../../data/private_experiment_examples/llm-exact-prompts-and-answers.md).
+- [Original and augmented responses side by side](../../data/private_experiment_examples/original-vs-augmented-reappraisals.md).
+
+These two files are intentionally not included in public Git clones because they contain original research participant text.
 
 ## LLMs and no-training approaches
 
 - [LLM model screening and common few-shot comparison](eqbench-model-screen.md): which hosted model performs best with identical instructions?
-- [Kimi prompt experiments](kimi-few-shot.md): definitions, demonstrations, joint versus separate outputs and probability versus binary scores.
+- [Prompt-design experiments](kimi-few-shot.md): definitions, demonstrations, joint versus separate outputs and probability versus binary scores.
 - [LLM reasoning follow-up](llm-reasoning-followup.md): real prompt structure, side-by-side prediction examples, low-versus-high reasoning and unfinished runs.
 - [Jev zero-shot classification](jev-zero-shot.md): independent yes/no probability questions and transfer to new situations.
 

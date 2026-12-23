@@ -1,5 +1,7 @@
 # LLM prompting experiments: validation results and output examples
 
+[Complete few-shot prompt, all eight demonstrations and actual model answers](../../docs/experiments/llm-prompt-examples.md). The full original participant wording is available only in the Git-ignored local companion linked there.
+
 ## Main finding
 
 Adding one fixed training example per reappraisal strategy improved validation
@@ -582,6 +584,10 @@ intentions and challenges the conclusion of abandonment. That is the model's
 returned evidence, not a researcher-verified explanation. The binary output
 loses the minority human judgments (N=0.2, V=0.4). The three-demo and evidence
 conditions are partial, so these excerpts do not establish overall performance.
+
+## Claude high-reasoning follow-up: updated cache audit
+
+The original progress CSV is stale. An offline re-evaluation of the raw cache verifies all 91 Opus high-reasoning responses and 30 Fable responses. Opus has MAE 0.1378 versus 0.1344 under low reasoning; the paired 95% interval for high minus low is -0.0009 to +0.0078. Both settings have F1 approximately 0.729. The [full reasoning report](../../docs/experiments/llm-reasoning-followup.md) includes actual low/high output JSON, costs, and the recomputed aggregate CSVs. No new test or API evaluation was performed.
 
 ## Model selection and next step
 

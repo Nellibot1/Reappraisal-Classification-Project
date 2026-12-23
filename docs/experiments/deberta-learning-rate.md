@@ -20,6 +20,25 @@ The first learning rate is the observed winner on the preselected main metric (M
 
 A validation response interprets a friend's willingness to post photos openly as a sign of trust rather than rejection (paraphrased from the experiment). For the selected learning rate, the model estimated positive repurposing at 0.66 (human 0.60), normalizing at 0.27 (human 0.20) and validation at 0.06 (human 0.40). The model recognized the positive interpretation but missed some of the human agreement about validation.
 
+## Training settings and actual predictions at each learning rate
+
+All three runs used the pretrained microsoft/deberta-v3-large encoder, first-token pooling, batch size 4, maximum length 256 tokens, dropout 0.5, weight decay 0.01, linear scheduling, up to 30 epochs and early-stopping patience 6. The checkpoint was selected by validation loss; the learning rate was selected by macro MAE. Only learning rate changed. A pretrained encoder is a model that converts the text to a numerical representation; supervised fine-tuning adjusts its weights to predict the human vote fractions.
+
+Here are the actual saved predictions for validation item 1434 (same item as the [hosted LLM example](llm-prompt-examples.md#validation-item-1434)). Input summary: images posted openly after a gathering may suggest security in a friendship.
+
+| Strategy | Human | LR 1e-5 | LR 6e-6 | LR 3e-6 |
+|---|---:|---:|---:|---:|
+| GM | 0.000 | 0.012 | 0.016 | 0.026 |
+| PR | 0.600 | 0.663 | 0.367 | 0.451 |
+| A | 0.000 | 0.069 | 0.041 | 0.085 |
+| EJ | 0.000 | 0.144 | 0.334 | 0.307 |
+| N | 0.200 | 0.269 | 0.105 | 0.053 |
+| UC | 0.000 | 0.291 | 0.218 | 0.222 |
+| V | 0.400 | 0.058 | 0.075 | 0.151 |
+| H | 0.000 | 0.006 | 0.004 | 0.011 |
+
+Even on the identical item, small changes to the optimization step produce different predicted scores. Comparing the complete 91-item validation set is more reliable than selecting a model on this one example. The held-out test data was not used.
+
 ## What comes next
 
 Confirm the selected learning rate over training seeds 7, 13 and 42. Do not rank this validation-only result against held-out test or full-dataset cross-validation figures. No DeBERTa test results were recovered.

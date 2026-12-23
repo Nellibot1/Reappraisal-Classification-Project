@@ -315,6 +315,26 @@ substantially overestimates N. This is illustrative rather than a controlled
 comparison of architectures: Claude received eight demonstrations while Jev
 received none. See the [common chat-model example](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#example-1-first-frozen-validation-item).
 
+## Comparing actual answers across three types of model
+
+For the same item (1434), compare the eight Jev decision scores to the learned conventional RoBERTa scores and the generated few-shot JSON scores. The response interprets a friend's public gathering photos as a sign of confidence in the friendship. Humans gave PR 0.6, N 0.2 and V 0.4. The table uses actual saved numbers, rounded to three decimals.
+
+| Strategy | Human | Jev | RoBERTa OOF | Opus 5 few-shot | Fable 5 few-shot | Kimi K3 few-shot |
+|---|---:|---:|---:|---:|---:|---:|
+| GM | 0.000 | 0.040 | 0.049 | 0.000 | 0.000 | 0.000 |
+| PR | 0.600 | 0.920 | 0.707 | 0.800 | 0.900 | 0.900 |
+| A | 0.000 | 0.150 | 0.027 | 0.000 | 0.000 | 0.000 |
+| EJ | 0.000 | 0.360 | 0.166 | 0.100 | 0.100 | 0.100 |
+| N | 0.200 | 0.820 | 0.162 | 0.200 | 0.200 | 0.200 |
+| UC | 0.000 | 0.660 | 0.242 | 0.500 | 0.400 | 0.400 |
+| V | 0.400 | 0.290 | 0.164 | 0.000 | 0.000 | 0.000 |
+| H | 0.000 | 0.040 | 0.010 | 0.000 | 0.000 | 0.000 |
+
+
+This example helps clarify the three output types. Jev scores whether a criterion applies; the supervised encoder learns human vote fractions from training; chat models generate scores after reading demonstrations. They may disagree even when they recognize the same main strategy. The example is not an architecture leaderboard: RoBERTa uses a held-out five-fold prediction, the chat models use their fixed validation split, and Jev scores without examples. Use the matched protocol tables below for model selection.
+
+[Complete few-shot prompt and all saved chat answers](llm-prompt-examples.md)
+
 ## 6. How probabilities become predictions
 
 For the binary ground truth, a strategy is positive only if **strictly more than half** of the valid human votes are positive. Exact ties are negative. For the predicted label, the project uses `score >= threshold`.

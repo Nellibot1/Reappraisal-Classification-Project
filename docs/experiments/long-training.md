@@ -19,6 +19,23 @@ Lower loss is better. As a concrete example, seed 7 reached its best validation 
 
 This is evidence against extending this particular configuration to 200 epochs. It is not proof that grokking can never happen under other settings. Keep validation-based early stopping as the default.
 
+## Look at learning versus generalization across epochs
+
+A low loss on training data means the model predicts the examples it has already seen well. A low validation loss means it also predicts unseen examples well. We want both to improve, not just the first one. The table shows actual mean metrics across the three saved training histories (not new runs).
+
+| Epoch | Train loss | Validation loss | Train MAE | Validation MAE |
+|---|---:|---:|---:|---:|
+| 1 | 0.599 | 0.487 | 0.201 | 0.204 |
+| 5 | 0.406 | 0.407 | 0.110 | 0.144 |
+| 10 | 0.334 | 0.418 | 0.066 | 0.137 |
+| 25 | 0.299 | 0.441 | 0.049 | 0.137 |
+| 50 | 0.286 | 0.439 | 0.037 | 0.131 |
+| 100 | 0.277 | 0.445 | 0.028 | 0.131 |
+| 150 | 0.273 | 0.443 | 0.022 | 0.129 |
+| 200 | 0.271 | 0.448 | 0.020 | 0.130 |
+
+Continuing to optimize training examples did not produce the hypothesized later improvement on validation. That is why the normal early-stopping rule is preferable for this training setup.
+
 ## Evidence
 
 - [Three-seed summary](../../Code/BERT_models/experiments/grokking/roberta_large_constant_200e_warmup3/long_run_summary.csv)

@@ -1,4 +1,4 @@
-# Kimi K3 few-shot prompting: a strong historical test baseline
+# Prompt design experiments: definitions, examples and output format
 
 > **Prompt and output reference:** [Exact zero-shot and few-shot prompt templates, all eight training demonstrations, all ablation instructions and cached JSON answers](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#the-actual-classification-prompts). See also the [real model outputs for binary, evidence and per-label modes](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#example-3-what-different-output-modes-actually-returned).
 
@@ -19,6 +19,8 @@ The prompt contains:
 Prompt choice and decision thresholds were selected on the 91-item validation split. The chosen prompt was then used once on the untouched 91-item test split.
 
 ## How the few-shot prompt looks
+
+[Read the complete rendered few-shot message with all eight demonstrations and actual JSON answers across models](llm-prompt-examples.md). The full verbatim participant inputs are in the linked local-only companion. Here is a smaller worked excerpt from the same prompt.
 
 The exact instructions request “eight independent probabilities in [0, 1]”
 and specify that each is the probability that a trained annotator would
@@ -57,11 +59,11 @@ for all eight examples and alternate schemas.
 
 On the same fixed test split, this is better than the original RoBERTa comparison run on both macro MAE (`0.133`) and majority macro F1 (`0.515`). It required no task-specific training.
 
-## Is Kimi the best LLM?
+## Comparison with other models
 
-No. Kimi is the only shortlisted LLM with a historical untouched test result, but it does not lead the completed fair validation comparisons.
+The model comparison uses identical prompts and validation items. A separately selected configuration has a held-out test result; the other shortlisted models have not been tested on an equivalent new test set.
 
-With one identical zero-shot prompt for all six models, Claude Opus 5 beats Kimi:
+The common one-example comparison is shown here, alongside selected alternative settings. See the [complete six-model leaderboard](eqbench-model-screen.md) for all zero-shot models and every pairwise comparison.
 
 | Model and prompt | Validation MAE ↓ | Pearson ↑ | Macro F1 ↑ |
 |---|---:|---:|---:|
@@ -90,13 +92,13 @@ Increasing hidden reasoning from minimal to high did not improve the primary met
 
 - It performs strongly without GPU training.
 - The prompt is simple: definitions, a small demonstration set, and direct probabilities.
-- It is easy to repeat with another model, making it a useful external baseline for supervised classifiers.
+- It is easy to repeat the same prompt with other models, allowing a controlled comparison with supervised classifiers.
 
 ## A failure example
 
 The overall score hides clear mistakes. For this response:
 
-> “Your friend found it funny that you couldn't make a very good meal at your first cooking attempt. He must think you're pretty silly.”
+> Summary: a friend found someone’s first attempt at cooking amusing, and the response suggests the friend thinks the person is silly.
 
 humans assigned humor `0.8`, positive repurposing `0.6`, and validation `0.2`. Kimi predicted humor `0.1`, positive repurposing `0.0`, and validation `0.9`. This is a reminder that a fluent general model can still read the emotional function of a sentence very differently from the annotators.
 

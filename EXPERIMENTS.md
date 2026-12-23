@@ -23,7 +23,7 @@ Dates below describe the original experiment files, not the date they were conso
 | 2026-12-20 | Jev zero-shot protocol analysis | `Code/Jev/analyze_jev_protocols.py` | `Code/Jev/outputs/` | Completed fixed split and full dataset protocols; [guide](docs/experiments/jev-zero-shot.md) |
 | 2026-12-20 | Kimi prompt ablation + reasoning | `Code/LLM/run_llm_prompt_experiments.py` | `server-results-2026-12-20/llm-prompt-experiments/` | Completed selected Kimi test and multiple validation settings; [guide](docs/experiments/kimi-few-shot.md) |
 | 2026-12-20–21 | EQ-Bench LLM model screen | `Code/LLM/run_eqbench_model_screening.sh` | `Code/LLM/downloaded_results/` | Six zero-shot models complete; three common few-shot low-reasoning models complete; [guide](docs/experiments/eqbench-model-screen.md) |
-| 2026-12-21 | Claude high-reasoning follow-up | `Code/LLM/run_opus_fable_reasoning_followup.sh` | `Code/LLM/downloaded_results/opus_fable_reasoning_followup_20261221_partial/` | Partial: 10/91 high-reasoning validation items for each model; [guide](docs/experiments/llm-reasoning-followup.md) |
+| 2026-12-21 | Claude high-reasoning follow-up | `Code/LLM/run_opus_fable_reasoning_followup.sh` | `Code/LLM/downloaded_results/opus_fable_reasoning_followup_20261221_partial/` | Offline cache audit: Opus 91/91 complete; Fable 30/91 partial; [guide](docs/experiments/llm-reasoning-followup.md) |
 | Latest recovered Dec 23 | DeBERTa-v3-large learning-rate screen | `Code/BERT_models/notebooks/training/run_deberta_v3_large_fixed_split.py` | `Code/BERT_models/downloaded_results/deberta_v3_large_lr_screen_seed42_final/` | Three settings complete on validation only, one seed each; [guide](docs/experiments/deberta-learning-rate.md) |
 | 2026-12-22 | Uniform augmented six-label ablation | `Code/BERT_models/notebooks/training/run_reduced_label_comparison.py` | `server-results-2026-12-22/reduced-labels/` | Complete, three RoBERTa seeds; [guide and comparison](docs/experiments/reduced-labels.md) |
 
@@ -46,7 +46,7 @@ Machine-specific notebook paths were changed to project-relative discovery. Dupl
 
 1. Use conventional RoBERTa's five-fold and LOSO ensembles as the primary supervised reference.
 2. Run uniform eight-output augmentation inside each validation fold; keep paraphrases of held-out originals out of training.
-3. Finish the Claude high-reasoning follow-up (81 items remaining per model), then complete the other three EQ-Bench candidates on the common low-reasoning prompt.
+3. Finish the Fable high-reasoning follow-up (61 items remaining in the recovered cache), then complete the other three EQ-Bench candidates on the common low-reasoning prompt.
 4. Confirm the selected DeBERTa learning rate with seeds 7, 13 and 42; do not treat the validation screen as a test result.
 5. Evaluate the prepared RoBERTa–Jev blend with fold-local validation selection.
 6. Keep restricted raw responses, row-level predictions, credentials and large checkpoints out of public version control; see [data policy](data/README.md).

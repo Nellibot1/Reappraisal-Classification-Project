@@ -19,6 +19,34 @@ In one actual five-fold item (paraphrased), a response treats freedom to spend t
 
 The additional definitions did not compensate for the extra complexity. A hybrid loss that also emphasizes majority decisions has been prepared, but no completed results are available.
 
+## Why this differs from ordinary RoBERTa
+
+In conventional classification a single encoder pass produces eight scores. In label-aware classification each example is paired with the natural-language definition of one strategy, and the same model produces one scalar score for that pair. For example, one pair asks whether the reappraisal treats a situation as a learning opportunity, and another pairs the identical reappraisal with the humor definition. This creates eight label-specific pairs per response, not eight new independent participant examples.
+
+The same outer folds and training seeds allow us to compare the architecture rather than changes in held-out situations. Explicit label descriptions could help if strategy meaning is difficult to learn from the few positive examples, but they also increase the work and no longer require one forward pass for all eight labels.
+
+| Protocol | Conventional MAE | Label-aware MAE | Conventional Pearson | Label-aware Pearson |
+|---|---:|---:|---:|---:|
+| Five-fold | 0.136 | 0.145 | 0.620 | 0.577 |
+| LOSO | 0.148 | 0.152 | 0.522 | 0.474 |
+
+## Worked example: how the two encoders classify the same response
+
+This is the actual saved five-fold held-out prediction for item 1434, which is also used in the [LLM output comparison](llm-prompt-examples.md#validation-item-1434). The response interprets a friend openly sharing gathering photos as confidence in the friendship. Both encoders were evaluated with the target item outside the training fold.
+
+| Strategy | Human fraction | Conventional score | Label-aware score | Conventional fold threshold | Conventional majority decision (1/0) |
+|---|---:|---:|---:|---:|---:|
+| GM | 0.000 | 0.049 | 0.020 | 0.320 | 0 |
+| PR | 0.600 | 0.707 | 0.611 | 0.430 | 1 |
+| A | 0.000 | 0.027 | 0.043 | 0.080 | 0 |
+| EJ | 0.000 | 0.166 | 0.122 | 0.280 | 0 |
+| N | 0.200 | 0.162 | 0.182 | 0.390 | 0 |
+| UC | 0.000 | 0.242 | 0.300 | 0.370 | 0 |
+| V | 0.400 | 0.164 | 0.062 | 0.190 | 0 |
+| H | 0.000 | 0.010 | 0.001 | 0.180 | 0 |
+
+A model may assign a high score without choosing it as a positive decision if its validation threshold is even higher. Thresholds affect binary F1, not the MAE of the original score. These are learned models, so the numbers are the actual classifier outputs, not chat answers.
+
 ## Evidence
 
 - [Training method](../../Code/BERT_models/notebooks/training/LABEL_AWARE_PIPELINE.md)

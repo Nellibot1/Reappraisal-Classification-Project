@@ -38,6 +38,27 @@ A test response suggests a friend may not have intended to exclude someone becau
 
 Removing rare output labels changes the scores, but not always in the right direction: the external justification estimate becomes too high, while the unwarranted conclusions estimate is closer to the human score.
 
+## What happens across individual training seeds?
+
+The comparison script reads the same 91 held-out responses and verifies that the six human target columns match in every file. The eight-output model is scored on those same six columns, not on all eight. These are the saved prediction results after recomputing metrics; a change in the average alone can hide a reversal for one training seed.
+
+| Condition | Training seed | Six-label MAE | Pearson | Six-label majority F1 |
+|---|---:|---:|---:|---:|
+| original 8 | 7 | 0.158 | 0.651 | 0.576 |
+| original 6 | 7 | 0.154 | 0.697 | 0.596 |
+| uniform 8 | 7 | 0.157 | 0.683 | 0.608 |
+| uniform 6 | 7 | 0.150 | 0.697 | 0.619 |
+| original 8 | 13 | 0.154 | 0.685 | 0.570 |
+| original 6 | 13 | 0.153 | 0.676 | 0.604 |
+| uniform 8 | 13 | 0.150 | 0.705 | 0.633 |
+| uniform 6 | 13 | 0.150 | 0.697 | 0.634 |
+| original 8 | 42 | 0.146 | 0.709 | 0.634 |
+| original 6 | 42 | 0.167 | 0.640 | 0.597 |
+| uniform 8 | 42 | 0.152 | 0.704 | 0.695 |
+| uniform 6 | 42 | 0.160 | 0.659 | 0.647 |
+
+A six-output head simply cannot predict A or H. It is only worth using if the retained labels improve consistently enough to justify losing those two capabilities.
+
 ## Conclusion
 
 Keep all eight outputs for now. Uniform augmentation is a more promising intervention than removing rare labels. This remains a single-split experiment; it does not prove that the difference will generalize to unseen situations.

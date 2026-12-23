@@ -1,13 +1,13 @@
-# EQ-Bench model screen: Opus is the balanced candidate
+# LLM model comparison: zero-shot and few-shot prompting
 
 > **Prompt and output reference:** [Exact zero-shot and few-shot prompt templates, all eight training demonstrations, all ablation instructions and cached JSON answers](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#the-actual-classification-prompts). See also the [real model outputs for binary, evidence and per-label modes](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#example-3-what-different-output-modes-actually-returned).
 
 
-## Direct answer
+## Main findings
 
-**Kimi K3 is not the current validation leader.** When all six EQ-Bench candidates receive the same zero-shot prompt, **Claude Opus 5 performs best overall**. In the common one-example comparison completed for the top three candidates, Claude Fable 5 has the lowest observed MAE, while Opus is statistically tied on MAE and stronger on most secondary and operational measures.
+When all six EQ-Bench candidates receive the same zero-shot prompt, **Claude Opus 5 performs best overall**. In the common one-example comparison completed for the top three candidates, Claude Fable 5 has the lowest observed MAE, while Opus is statistically tied on MAE and stronger on most secondary and operational measures.
 
-Kimi remains useful because it is the only shortlisted LLM with a historical untouched test result. That result cannot establish model superiority because the comparable Claude conditions were never run on a clean test set.
+All candidates are compared on the same validation items in each completed prompt condition. A separately selected Kimi configuration was evaluated on the fixed test set; no matching test runs exist for the other shortlisted models.
 
 ## What was held constant
 
@@ -22,32 +22,13 @@ All six models classified the same 91 validation responses using:
 
 The primary selection metric is macro MAE against human vote fractions. Lower is better. Validation macro F1 uses the ordinary `0.5` threshold; it is not an untouched test result.
 
-## Example of the common zero-shot model response
+## What the model actually sees and returns
 
-The prompt's exact opening is:
+The [complete few-shot prompt and all eight training demonstrations](llm-prompt-examples.md) show exactly where the examples are inserted. The instruction text and human annotation vectors are unchanged; participant text is summarized in the shareable guide. The local companion contains the verbatim rendered prompt.
 
-```text
-You are annotating cognitive reappraisals for psychological research. Judge the reappraisal in relation to the situation. Do not judge whether the response is good advice.
-```
+For example, the model sees one demonstration showing growth mindset with a human vote fraction of 1.0, positive repurposing of 0.2, and all other scores zero. The same prompt contains seven additional annotated demonstrations. It then classifies a new response using the same eight-score JSON format.
 
-It then lists eight definitions, requests independent probabilities, and
-supplies a situation and its reappraisal. For the first frozen validation
-item (key 1434), Claude Opus 5 and Kimi K3 gave these actual zero-shot answers:
-
-```jsonc
-// Claude Opus 5
-{"GM": 0.05, "PR": 0.85, "A": 0.05, "EJ": 0.1, "N": 0.2, "UC": 0.6, "V": 0.05, "H": 0.0}
-
-// Kimi K3
-{"GM": 0.05, "PR": 0.88, "A": 0.05, "EJ": 0.08, "N": 0.12, "UC": 0.42, "V": 0.05, "H": 0.0}
-```
-
-The input concerns a friend posting photos from a gathering; the reappraisal
-suggests those public photos indicate security in the friendship. Humans
-assigned PR 0.6, N 0.2, V 0.4 and zero elsewhere. Both models noticed PR but
-overestimated UC and underestimated V. This is one saved example, not a
-ranking based on a single item. See the [literal full prompt](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#the-actual-classification-prompts)
-and [more cached outputs](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#real-model-output-examples).
+The [saved answer comparison](llm-prompt-examples.md#actual-saved-answers-from-every-completed-model) contains the complete outputs from **all six zero-shot models** and **all three completed few-shot models** on the same two validation items, with item-level MAE. This makes it possible to see precisely which strategies each model over- or underestimates.
 
 ## Complete six-model results
 
@@ -121,7 +102,7 @@ Fable's `0.0013` advantage over Opus is not distinguishable with these 91 valida
 
 The one-example prompt also makes all three models more confident, worsening soft-label BCE even as MAE improves. This is a real calibration tradeoff, not a uniform improvement.
 
-## Why Kimi still matters
+## Historical test result and comparability
 
 Kimi's historical `minimal`-reasoning prompt improves validation macro MAE from `0.154` in the common EQ-Bench screen to `0.136`, and its untouched test MAE is `0.126`. Under the fully comparable `low`-reasoning condition, however, Kimi's validation MAE is `0.141`.
 
@@ -134,6 +115,98 @@ Kimi's historical `minimal`-reasoning prompt improves validation macro MAE from 
 | Kimi K3, selected prompt | Untouched test | **0.126** | 0.664 | 0.586 |
 
 The last row cannot be compared directly with validation rows. It is a useful historical held-out result, not evidence that Kimi is the best underlying model.
+
+## Detailed per-strategy comparison
+
+Each row uses the same 91 validation items. A lower MAE means the model more closely matches the human vote fraction for that particular strategy. F1 uses majority-positive human annotations and a fixed score cutoff of 0.5. Rare strategies have very small support, so their F1 is especially unstable.
+
+### Zero-shot MAE ↓ by strategy
+
+| Strategy (majority support) | Claude Opus 5 | Claude Fable 5 | Kimi K3 | Claude Opus 5.5 | GPT-5.5 | Muse Wonder |
+|---|---:|---:|---:|---:|---:|---:|
+| GM (17) | 0.122 | 0.126 | 0.109 | 0.117 | **0.102** | 0.112 |
+| PR (46) | 0.229 | 0.227 | 0.245 | **0.225** | 0.232 | 0.278 |
+| A (1) | **0.070** | 0.096 | 0.075 | 0.112 | 0.113 | 0.088 |
+| EJ (23) | 0.188 | 0.204 | **0.170** | 0.185 | 0.203 | 0.203 |
+| N (18) | **0.150** | 0.154 | 0.158 | 0.183 | 0.178 | 0.180 |
+| UC (14) | 0.234 | **0.219** | 0.266 | 0.266 | 0.335 | 0.300 |
+| V (9) | **0.136** | 0.139 | 0.158 | 0.143 | 0.151 | 0.161 |
+| H (4) | 0.046 | 0.062 | 0.049 | 0.059 | **0.040** | 0.047 |
+
+### Zero-shot F1 ↑ by strategy
+
+| Strategy (majority support) | Claude Opus 5 | Claude Fable 5 | Kimi K3 | Claude Opus 5.5 | GPT-5.5 | Muse Wonder |
+|---|---:|---:|---:|---:|---:|---:|
+| GM (17) | 0.786 | 0.786 | **0.867** | 0.741 | **0.867** | 0.828 |
+| PR (46) | 0.775 | **0.786** | 0.768 | 0.768 | 0.785 | 0.769 |
+| A (1) | **1.000** | 0.333 | **1.000** | 0.667 | 0.667 | 0.500 |
+| EJ (23) | 0.500 | 0.545 | **0.596** | 0.450 | 0.500 | 0.390 |
+| N (18) | **0.812** | 0.800 | 0.743 | 0.765 | 0.700 | 0.739 |
+| UC (14) | 0.400 | **0.500** | 0.423 | 0.431 | 0.424 | 0.400 |
+| V (9) | 0.533 | 0.533 | 0.500 | **0.667** | 0.632 | 0.500 |
+| H (4) | 0.857 | **1.000** | 0.571 | 0.857 | 0.857 | 0.857 |
+
+### Few-shot MAE ↓ by strategy
+
+| Strategy (majority support) | Claude Opus 5 | Claude Fable 5 | Kimi K3 |
+|---|---:|---:|---:|
+| GM (17) | **0.095** | 0.133 | 0.097 |
+| PR (46) | 0.220 | **0.206** | 0.222 |
+| A (1) | **0.050** | **0.050** | 0.052 |
+| EJ (23) | **0.186** | 0.196 | 0.188 |
+| N (18) | **0.133** | 0.133 | 0.144 |
+| UC (14) | 0.205 | **0.173** | 0.226 |
+| V (9) | 0.144 | **0.130** | 0.157 |
+| H (4) | 0.044 | **0.044** | 0.044 |
+
+### Few-shot F1 ↑ by strategy
+
+| Strategy (majority support) | Claude Opus 5 | Claude Fable 5 | Kimi K3 |
+|---|---:|---:|---:|
+| GM (17) | 0.786 | 0.741 | **0.828** |
+| PR (46) | 0.777 | 0.787 | **0.788** |
+| A (1) | **1.000** | 0.667 | 0.500 |
+| EJ (23) | 0.478 | 0.566 | **0.593** |
+| N (18) | **0.872** | 0.800 | 0.780 |
+| UC (14) | 0.432 | 0.467 | **0.512** |
+| V (9) | 0.632 | **0.706** | 0.600 |
+| H (4) | **0.857** | **0.857** | **0.857** |
+
+The tables separate the two questions: how well a prediction matches human agreement and how well the model makes a majority decision. The average over labels can hide a model that excels at growth mindset but struggles with humor, validation or aberration. Look at both tables before choosing a model for a particular label.
+
+## Direct model-to-model comparisons
+
+For each pair we compare errors on exactly the same 91 items. For each item we average absolute error over the eight strategies. Subtract the second model’s error from the first; negative means the first is closer to human ratings. Resample those paired items 10,000 times (seed 42) to estimate the 95% percentile interval. This is an exploratory item-bootstrap comparison, not a significance ranking adjusted for multiple comparisons or a guarantee of performance on new situations.
+
+### Zero-shot
+
+| Model pair | MAE difference (first − second) | 95% interval | Lower observed error with interval excluding 0 |
+|---|---:|---:|---:|
+| Opus 5 vs Fable 5 | -0.0066 | -0.0127 to -0.0005 | Opus 5 |
+| Opus 5 vs Kimi K3 | -0.0069 | -0.0149 to +0.0010 | Unresolved |
+| Opus 5 vs Opus 5.5 | -0.0142 | -0.0203 to -0.0083 | Opus 5 |
+| Opus 5 vs GPT-5.5 | -0.0225 | -0.0314 to -0.0135 | Opus 5 |
+| Opus 5 vs Muse Wonder | -0.0243 | -0.0328 to -0.0158 | Opus 5 |
+| Fable 5 vs Kimi K3 | -0.0003 | -0.0075 to +0.0068 | Unresolved |
+| Fable 5 vs Opus 5.5 | -0.0076 | -0.0129 to -0.0023 | Fable 5 |
+| Fable 5 vs GPT-5.5 | -0.0159 | -0.0235 to -0.0083 | Fable 5 |
+| Fable 5 vs Muse Wonder | -0.0177 | -0.0260 to -0.0095 | Fable 5 |
+| Kimi K3 vs Opus 5.5 | -0.0074 | -0.0144 to -0.0003 | Kimi K3 |
+| Kimi K3 vs GPT-5.5 | -0.0156 | -0.0224 to -0.0085 | Kimi K3 |
+| Kimi K3 vs Muse Wonder | -0.0174 | -0.0246 to -0.0105 | Kimi K3 |
+| Opus 5.5 vs GPT-5.5 | -0.0083 | -0.0152 to -0.0013 | Opus 5.5 |
+| Opus 5.5 vs Muse Wonder | -0.0101 | -0.0169 to -0.0033 | Opus 5.5 |
+| GPT-5.5 vs Muse Wonder | -0.0018 | -0.0096 to +0.0057 | Unresolved |
+
+### Few-shot
+
+| Model pair | MAE difference (first − second) | 95% interval | Lower observed error with interval excluding 0 |
+|---|---:|---:|---:|
+| Opus 5 vs Fable 5 | +0.0013 | -0.0057 to +0.0084 | Unresolved |
+| Opus 5 vs Kimi K3 | -0.0069 | -0.0144 to +0.0008 | Unresolved |
+| Fable 5 vs Kimi K3 | -0.0082 | -0.0168 to +0.0005 | Unresolved |
+
+**How to read the pairwise results:** Opus 5 has lower zero-shot MAE than every other model with unadjusted intervals excluding zero. Fable and Kimi are not clearly separated in zero-shot; GPT-5.5 and Muse Wonder also overlap. With the common few-shot prompt, all three pairwise MAE intervals include zero. Their point estimates differ, but these 91 responses do not establish any of the three as reliably superior on MAE. Opus still has the best observed F1 and fastest latency in that condition, while Kimi has the lowest recorded cost.
 
 ## What would settle the model ranking?
 
@@ -162,4 +235,4 @@ Until that comparison exists, the defensible conclusions are:
 
 ## Reasoning follow-up
 
-The latest recovered high-reasoning cache has 10 of 91 validation items for each of Claude Opus 5 and Claude Fable 5. The remaining rows are needed before comparing high and low reasoning. Read the [reasoning follow-up guide](llm-reasoning-followup.md) for the actual prompt structure, saved model outputs, and interruption details.
+The raw cache, re-evaluated offline, contains 91/91 Opus 5 and 30/91 Fable 5 high-reasoning validation items. Opus high reasoning did not improve MAE reliably (0.1378 versus 0.1344 at low). Only Fable requires additional requests. Read the [reasoning follow-up guide](llm-reasoning-followup.md) for the actual prompt structure, saved model outputs, and interruption details.

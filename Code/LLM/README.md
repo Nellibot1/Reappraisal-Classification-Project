@@ -1,5 +1,7 @@
 # LLM prompting experiments
 
+[Complete few-shot prompt, all eight demonstrations and actual model answers](../../docs/experiments/llm-prompt-examples.md). The full original participant wording is available only in the Git-ignored local companion linked there.
+
 [Detailed experiment report: actual prompt templates, frozen demonstrations, cached model answers, and results](LLM_PROMPTING_EXPERIMENTS.md).
 
 This directory contains a staged, resumable experiment runner for testing LLMs

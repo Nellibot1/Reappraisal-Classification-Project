@@ -226,6 +226,10 @@ uses its own quota-ranked subset of 581, so many candidates are used in both.
 These counts come from the completed quality and selected-pool audits rather
 than the initial planning manifest.
 
+## Read the actual original and generated texts side by side
+
+The [local original-versus-augmented comparison](../../data/private_experiment_examples/original-vs-augmented-reappraisals.md) contains the verbatim source reappraisal, each selected generated variant for the illustrated source keys, exact human target scores, and quality-evaluator scores. It is intentionally excluded from Git because it contains original participant wording. The public examples below show an original-text summary next to the actual generated wording so the experimental method remains understandable even without access to the private dataset.
+
 ## Actual augmented data examples
 
 The source column summarizes the original participant text for the repository's
@@ -312,6 +316,31 @@ Sources: [allocation label impact](../../server-results-2026-12-15/augmentation-
 | Balance-aware 1,005 rows | **0.132** | **0.671** | 0.553 |
 
 Both augmented conditions improve the fixed-split mean F1, but the simpler uniform allocation is better by `0.016`. The evidence therefore supports broad paraphrasing more than the inverse-rarity allocation rule.
+
+## Did the improvement hold across training seeds and strategies?
+
+A training seed changes the random initialization and ordering of batches, not the 424/91/91 split. Pairing seeds means condition differences use a matching random seed. The table shows the actual saved F1 values rather than only the average.
+
+| Seed | Original F1 | Uniform F1 | Balance-aware F1 | Uniform − original |
+|---|---:|---:|---:|---:|
+| 7 | 0.497 | 0.552 | 0.520 | +0.055 |
+| 13 | 0.506 | 0.556 | 0.596 | +0.050 |
+| 42 | 0.543 | 0.599 | 0.543 | +0.055 |
+
+The next table averages the saved label-specific F1 scores over the three seeds. The support column is the number of majority-positive human test responses, not the number of paraphrases.
+
+| Strategy | Test support | Original F1 | Uniform F1 | Balance-aware F1 |
+|---|---:|---:|---:|---:|
+| GM | 17 | 0.733 | 0.760 | 0.750 |
+| PR | 46 | 0.840 | 0.887 | 0.887 |
+| A | 2 | 0.170 | 0.260 | 0.177 |
+| EJ | 23 | 0.630 | 0.687 | 0.647 |
+| N | 18 | 0.630 | 0.680 | 0.740 |
+| UC | 14 | 0.470 | 0.510 | 0.460 |
+| V | 9 | 0.257 | 0.360 | 0.427 |
+| H | 3 | 0.387 | 0.420 | 0.333 |
+
+Notice that extra examples do not improve every label. For very rare labels, two or three positive test items are enough for one prediction to change F1 dramatically. Report the full eight-label average and per-label results together.
 
 ## Why it is promising
 

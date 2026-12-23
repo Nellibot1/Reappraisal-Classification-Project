@@ -131,6 +131,10 @@ The 23 selected paraphrases had mean evaluator scores of `98.6/100` for semantic
 Labels overlap: the 23 synthetic rows include positive votes for other
 strategies, so column totals are not the number of unique rows.
 
+## Read the actual original and generated texts side by side
+
+The [local original-versus-augmented comparison](../../data/private_experiment_examples/original-vs-augmented-reappraisals.md) contains the verbatim source reappraisal, each selected generated variant for the illustrated source keys, exact human target scores, and quality-evaluator scores. It is intentionally excluded from Git because it contains original participant wording. The public examples below show an original-text summary next to the actual generated wording so the experimental method remains understandable even without access to the private dataset.
+
 ## Actual selected paraphrases
 
 Originals are summarized; synthetic text is copied verbatim from the selected

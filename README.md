@@ -14,50 +14,101 @@ The most promising directions are conventional RoBERTa, uniform paraphrase augme
 
 **Reading the results:** MAE measures error in human vote fractions (lower is better); Pearson and majority macro F1 should be higher. Fixed-split tests use 91 responses; five-fold out-of-fold (OOF) evaluates all 606 responses from known situations; leave-one-situation-out (LOSO) evaluates transfer to a held-out situation. Compare scores only within the same evaluation design, label set, and threshold rule.
 
-### 1. Conventional RoBERTa and Jev: generalization
+### 1. Full-dataset leaderboard: generalization
 
-RoBERTa Large predicts all eight labels with a three-seed ensemble. Jev scores each strategy independently without task-specific training; its decision thresholds are selected within validation folds.
+Conventional RoBERTa Large was fine-tuned to predict all eight soft-label scores simultaneously, then ensembled across training seeds 7, 13 and 42. A label-aware alternative instead scored each response against one strategy definition at a time. Jev used eight independent zero-shot yes/no probability questions, and a separate experiment blended Jev with the earlier two-seed BERT Large model.
 
-| Approach | Five-fold MAE ↓ | Five-fold Pearson ↑ | Five-fold F1 ↑ | LOSO F1 ↑ |
-|---|---:|---:|---:|---:|
-| [Conventional RoBERTa](docs/experiments/conventional-roberta.md) | **0.136** | **0.620** | **0.549** | 0.481 |
-| [Jev zero-shot](docs/experiments/jev-zero-shot.md) | 0.242 | 0.546 | 0.524 | **0.529** |
+All approaches below evaluate the same 606 original items under each protocol. Majority decisions use fold-local validation thresholds. The leaderboard is ordered by **five-fold majority macro F1**, with a separate LOSO F1 rank.
 
-**Result:** RoBERTa is the strongest fully cross-validated supervised reference. Jev is stronger on unseen-situation majority decisions, but its raw scores are less accurate estimates of annotator agreement.
+| Five-fold rank | Approach | Five-fold MAE ↓ | Five-fold Pearson ↑ | Five-fold F1 ↑ | LOSO MAE ↓ | LOSO F1 ↑ | LOSO rank |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | [Conventional RoBERTa (3 seeds)](docs/experiments/conventional-roberta.md) | **0.136** | **0.620** | **0.549** | **0.148** | 0.481 | 3 |
+| 2 | [BERT Large + Jev blend](docs/experiments/jev-zero-shot.md#9-ensemble-experiment-original-data-bert-large--jev) | 0.186 | 0.580 | 0.543 | 0.199 | 0.512 | 2 |
+| 3 | [Jev zero-shot](docs/experiments/jev-zero-shot.md) | 0.242 | 0.546 | 0.524 | 0.242 | **0.529** | 1 |
+| 4 | [Label-aware RoBERTa](docs/experiments/label-aware-roberta.md) | 0.145 | 0.577 | 0.513 | 0.152 | 0.445 | 4 |
 
-### 2. Uniform all-source augmentation
+**What we learned:**
 
-Added 581 label-preserving paraphrases to the 424 original training responses; validation and test remained original. These are three-seed averages on the frozen 91-item test set with validation-selected thresholds.
+- **Conventional RoBERTa is the strongest supervised reference:** it achieves the best five-fold F1 and soft-label MAE, but F1 drops by 0.068 on unseen situations.
+- **Jev leads the LOSO majority decisions**, despite much larger errors in vote-fraction estimation. It predicts the probability that a strategy applies, which is not necessarily the proportion of annotators selecting it. It is particularly promising as a complementary decision model.
+- **Combining BERT with Jev works in-domain:** the blend raises five-fold F1 from 0.425 (BERT alone) to 0.543. It does not beat Jev alone in LOSO. The newer conventional RoBERTa–Jev blend has not yet been evaluated.
+- Supplying explicit label definitions to a fine-tuned RoBERTa did not improve performance. The conventional eight-output architecture remains preferable.
 
-| RoBERTa training | MAE ↓ | Pearson ↑ | Majority F1 ↑ |
-|---|---:|---:|---:|
-| Original | 0.133 | 0.633 | 0.515 |
-| Uniform augmentation | 0.133 | 0.670 | **0.569** |
-| Balance-aware augmentation | **0.132** | **0.671** | 0.553 |
+[RoBERTa training and evaluation](docs/experiments/conventional-roberta.md) · [Jev prompts, example answers, threshold tuning and ensembles](docs/experiments/jev-zero-shot.md)
 
-**Result:** Uniform augmentation improves F1 by 0.054. The December 22 six-label follow-up also favors keeping all eight outputs (0.645 vs. 0.634 F1 on the same six retained labels). Five-fold and LOSO confirmation of uniform augmentation is still pending.
+### 2. Fixed-split test leaderboard: strongest observed results
 
-[Augmentation method, label counts and actual paraphrases](docs/experiments/uniform-all-source-augmentation.md) · [Six-label comparison](docs/experiments/reduced-labels.md)
+On the frozen seed-42 split, model training and prompt demonstrations used the 424 training items, settings were selected on 91 validation items, and the final runs were evaluated on 91 original test items. The table includes selected eight-label results, ordered by **majority macro F1**. RoBERTa results are means across three training seeds; Kimi uses one validation-selected prompt. The earlier targeted augmentation series is a separate experiment, not a budget-matched comparison with uniform augmentation.
 
-### 3. LLM prompting: Claude Opus 5 and Fable 5
+| Rank | Approach | MAE ↓ | Pearson ↑ | Majority F1 ↑ | Evaluation |
+|---:|---|---:|---:|---:|---|
+| 1 | [Kimi K3 — definitions + one example/label](docs/experiments/kimi-few-shot.md) | **0.126** | 0.664 | **0.586** | Selected prompt, minimal reasoning |
+| 2 | [RoBERTa + targeted A/H paraphrases](docs/experiments/rare-label-augmentation.md) | 0.132 | 0.669 | 0.585 | Earlier 3-seed control series |
+| 3 | [RoBERTa + uniform paraphrases](docs/experiments/uniform-all-source-augmentation.md) | 0.133 | 0.670 | 0.569 | 3-seed, 581 synthetic rows |
+| 4 | RoBERTa + balance-aware paraphrases | 0.132 | **0.671** | 0.553 | 3-seed, 581 synthetic rows |
+| 5 | Original RoBERTa (all-source control) | 0.133 | 0.633 | 0.515 | 3-seed, no synthetic rows |
 
-Six shortlisted models received the same zero-shot prompt; Opus 5 led that screen. The top three models were then tested with definitions and one training example per label at low reasoning effort.
+These are observed historical test scores, not a fresh independent model shoot-out. Small differences in F1 (such as 0.586 versus 0.585) should not be interpreted as a reliable superiority claim. No equivalent held-out test results are available for the newer Claude or DeBERTa settings.
+
+#### What the augmentation experiment tested
+
+Two larger augmentation conditions each added 581 quality-screened, label-preserving paraphrases to the 424 training originals. The uniform approach distributes paraphrases across training sources, while the balance-aware approach allocates more to sources containing rare strategies. Synthetic examples inherit their source's full soft-label vector; no synthetic responses enter validation or test.
+
+- Uniform augmentation increases majority F1 from **0.515 to 0.569** (+0.054), compared with 0.553 for balance-aware augmentation under the same budget.
+- The earlier A/H-only experiment added just 23 paraphrases, doubling the count of majority-positive A and H training examples. F1 rose from 0.533 to 0.585 in its matched RoBERTa control series, but a later BERT Large robustness experiment found a negative LOSO effect.
+- The December 22 follow-up tested whether removing A and H from the output layer helps the remaining six strategies. With uniform augmentation, the eight-output model scored **0.645** F1 on those six labels, versus 0.634 for the six-output model (MAE 0.1529 vs 0.1534). This favors retaining all eight outputs. Six-label scores are not comparable with the eight-label leaderboard.
+
+Uniform augmentation is the more promising broad intervention for the next five-fold and LOSO runs. Its benefit is not yet demonstrated across new situations.
+
+[Augmentation counts by label, actual paraphrases, generation and quality-evaluation prompts](docs/experiments/uniform-all-source-augmentation.md) · [Six-label results](docs/experiments/reduced-labels.md)
+
+### 3. LLM prompting leaderboard: model selection on validation
+
+The EQ-Bench shortlist was screened using the same zero-shot prompt. The prompt describes the eight strategy definitions and asks the model to return eight scores estimating human agreement. The three leading models were then given the same eight training demonstrations (one selected per strategy) at low reasoning effort. This tests whether examples improve the models' understanding of the annotation task without fine-tuning.
 
 ![Two-panel comparison of macro MAE and majority macro F1 for the six EQ-Bench shortlisted models](docs/experiments/figures/eqbench-model-screen.png)
 
-| Common few-shot condition (91 validation items) | MAE ↓ | Pearson ↑ | F1 at 0.5 ↑ |
-|---|---:|---:|---:|
-| Claude Opus 5 | 0.134 | 0.683 | **0.729** |
-| Claude Fable 5 | **0.133** | **0.690** | 0.699 |
-| Kimi K3 | 0.141 | 0.670 | 0.682 |
+#### Common zero-shot prompt (91 validation responses)
 
-**Result:** The paired bootstrap does not resolve the small MAE difference between Fable and Opus; Opus is the more balanced candidate on F1, RMSE, latency and cost. Kimi's historical selected-prompt test result remains strong (MAE 0.126, F1 0.586), but does not establish a fair test-set winner across all LLMs. Claude high-reasoning runs are incomplete in the local snapshot (10/91 items per model); three shortlisted models still need the common few-shot condition.
+| MAE rank | Model | MAE ↓ | Pearson ↑ | F1 at 0.5 ↑ |
+|---:|---|---:|---:|---:|
+| 1 | Claude Opus 5 | **0.147** | **0.687** | **0.708** |
+| 2 | Claude Fable 5 | 0.153 | 0.675 | 0.660 |
+| 3 | Kimi K3 | 0.154 | 0.658 | 0.683 |
+| 4 | Claude Opus 5.5 | 0.161 | 0.662 | 0.668 |
+| 5 | GPT-5.5 | 0.169 | 0.648 | 0.679 |
+| 6 | Muse Wonder | 0.171 | 0.655 | 0.623 |
 
-[Full model screen, prompts and comparisons](docs/experiments/eqbench-model-screen.md) · [Actual LLM answers and ablations](Code/LLM/LLM_PROMPTING_EXPERIMENTS.md) · [Reasoning follow-up](docs/experiments/llm-reasoning-followup.md)
+#### Common few-shot prompt (low reasoning, same validation responses)
 
-### 4. DeBERTa-v3-large learning-rate screen
+| MAE rank | Model | MAE ↓ | Pearson ↑ | F1 at 0.5 ↑ | Median latency | Recorded cost (91 calls) |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | Claude Fable 5 | **0.133** | **0.690** | 0.699 | 2.88 s | $2.31 |
+| 2 | Claude Opus 5 | 0.134 | 0.683 | **0.729** | **1.41 s** | $1.16 |
+| 3 | Kimi K3 | 0.141 | 0.670 | 0.682 | 1.95 s | **$0.38** |
 
-Three learning rates were tested on the same 91 validation items. The best observed setting (1e-5) achieved **MAE 0.1397**, Pearson 0.596, and F1 0.493 at a fixed 0.5 threshold. The 6e-6 setting was almost tied on MAE (0.1399). This is a one-seed validation screen, not a held-out test result. [Full learning-rate comparison](docs/experiments/deberta-learning-rate.md)
+**What we learned:**
+
+- Opus 5 is the strongest zero-shot model and the more balanced few-shot candidate (higher F1, lower RMSE, latency and cost than Fable). Fable has the lowest observed few-shot MAE, but the paired bootstrap confidence interval for the difference includes zero.
+- Adding demonstrations reduced MAE for all three models by roughly 0.012–0.020, although some confidence-sensitive metrics worsened.
+- Increasing Kimi's reasoning effort from minimal to high raised validation F1 (0.673 → 0.695) but worsened MAE (0.136 → 0.140). More reasoning did not automatically improve the main soft-label metric.
+- The three other shortlisted models still need the same few-shot condition. Re-evaluation of the raw response cache confirms Opus high reasoning is complete (91/91; MAE 0.138, F1 0.729), with no reliable MAE improvement over low reasoning. Fable high reasoning is incomplete (30/91). No new Claude test results are available.
+
+[Full model screen, prompts and comparisons](docs/experiments/eqbench-model-screen.md) · [Full few-shot prompt and actual model answers](docs/experiments/llm-prompt-examples.md) · [Reasoning follow-up](docs/experiments/llm-reasoning-followup.md)
+
+### 4. DeBERTa-v3-large: preliminary encoder screen
+
+DeBERTa-v3-large was fine-tuned using the same 424 training items and compared at three learning rates on the 91-item validation split. All three settings used training seed 42. The leaderboard is ranked by validation MAE, the learning-rate selection metric.
+
+| MAE rank | Learning rate | MAE ↓ | Pearson ↑ | F1 at 0.5 ↑ |
+|---:|---:|---:|---:|---:|
+| 1 | 1e-5 | **0.1397** | **0.596** | **0.493** |
+| 2 | 6e-6 | 0.1399 | 0.558 | 0.424 |
+| 3 | 3e-6 | 0.1447 | 0.547 | 0.421 |
+
+The top two learning rates are almost tied on MAE. The selected DeBERTa configuration is close to the leading few-shot LLMs on validation MAE, but trails their fixed-threshold F1. Confirmation over three seeds is needed before drawing an architecture-level conclusion. This is validation evidence only, not a test result.
+
+[Full learning-rate comparison and LLM comparison](docs/experiments/deberta-learning-rate.md)
 
 ### Current priorities
 
@@ -96,17 +147,29 @@ flowchart LR
 
 [All experiment guides](docs/experiments/README.md) · [Visual analysis notebooks](Code/BERT_models/notebooks/analysis/01_baseline_results/BERT_Visualisations.ipynb) · [Model artifacts](MODEL_ARTIFACTS.md)
 
-## Earlier experiment results
+## Earlier experiments: historical leaderboard
 
-Selected historical results and what they established. Fixed-split metrics below come from different run series and are not a matched ranking; detailed protocols and seed-level comparisons are in the linked guides. F1 uses strict-majority human labels except for TF-IDF (vote fraction ≥ 0.60).
+These selected configurations precede the latest fixed-split comparisons. The transformer rows are ordered by observed majority macro F1; differing split seeds and run counts prevent a strictly matched ranking. Means across multiple seeds are shown rather than cherry-picked best runs. TF-IDF uses a different binary target (vote fraction ≥ 0.60) and is shown without a rank.
 
-| Earlier experiment | Main result | Conclusion / detailed report |
+| F1 rank | Model / configuration | Seeds | Macro MAE ↓ | Mean Pearson ↑ | Binary macro F1 ↑ |
+|---:|---|---|---:|---:|---:|
+| 1 | [RoBERTa Large — tuned linear, LR 1e-5](docs/experiments/transformer-tuning.md) | 13, 42 | 0.135 | 0.627 | **0.518** |
+| 2 | [RoBERTa Large + TAPT](docs/experiments/tapt.md) | 13, 42 | 0.132 | 0.620 | 0.508 |
+| 3 | RoBERTa Large — first-token control | 13, 42 | **0.130** | **0.631** | 0.498 |
+| 4 | BERT Base — tuned linear, LR 3e-5 | 42 | 0.145 | 0.593 | 0.443 |
+| 5 | BERT Large — tuned linear, LR 1e-5 | 13, 42 | 0.142 | 0.566 | 0.436 |
+| 6 | ModernBERT Base — LR 1e-5 | 13, 42 | 0.163 | 0.443 | 0.401 |
+| — | TF-IDF + tuned Ridge (different binary target) | One split | 0.163 | 0.492 | 0.400 |
+
+The best individual tuned RoBERTa run (seed 42) achieved MAE 0.128, Pearson 0.700 and majority F1 0.570; the multi-seed mean is more representative. TAPT (additional in-domain masked-language-model training) did not consistently outperform its matched first-token control.
+
+Other earlier findings that use different evaluation designs:
+
+| Experiment | Comparison | Result |
 |---|---|---|
-| TF-IDF + tuned Ridge | MAE 0.163; Pearson 0.492; binary F1 0.400 | Lightweight baseline with a different binary target. [Baseline and tuning](docs/experiments/transformer-tuning.md) |
-| BERT / ModernBERT / RoBERTa tuning | Best individual RoBERTa run: MAE 0.128; Pearson 0.700; F1 0.570 | RoBERTa led tuning; results were seed-sensitive. [Detailed comparison](docs/experiments/transformer-tuning.md) |
-| RoBERTa + TAPT | MAE 0.132 vs. 0.130 without TAPT; F1 0.508 vs. 0.498 | No consistent improvement across two seeds. [TAPT](docs/experiments/tapt.md) |
-| Targeted A/H paraphrases | Fixed-split RoBERTa F1 0.533 → 0.585 | Promising fixed-split gain on rare labels. [Prompts, counts and examples](docs/experiments/rare-label-augmentation.md) |
-| BERT Large robustness | A/H augmentation: five-fold F1 0.425 → 0.440; LOSO 0.372 → 0.313 | Gain did not transfer to unseen situations. [Robustness and ensembles](docs/experiments/validation-robustness.md) |
-| Label-aware RoBERTa | Five-fold F1 0.513; LOSO 0.445 | Weaker than conventional RoBERTa. [Experiment](docs/experiments/label-aware-roberta.md) |
-| Reduced-label training | Original RoBERTa six-label F1 0.593 → 0.599; MAE worsened | No consistent benefit from dropping A/H. [Ablation](docs/experiments/reduced-labels.md) |
-| 200-epoch RoBERTa | Best validation loss at epochs 5–7 | Extended training overfit; early stopping preferred. [Long training](docs/experiments/long-training.md) |
+| [Targeted A/H augmentation robustness (BERT Large)](docs/experiments/validation-robustness.md) | Original → augmented, five-fold F1 | 0.425 → 0.440 |
+| Same BERT Large robustness experiment | Original → augmented, LOSO F1 | 0.372 → 0.313 |
+| [Reduced-label training](docs/experiments/reduced-labels.md) | Eight → six outputs, original RoBERTa, scoring six labels | F1 0.593 → 0.599; MAE 0.1526 → 0.1580 |
+| [200-epoch RoBERTa training](docs/experiments/long-training.md) | Best validation loss (epochs 5–7) → loss at epoch 200 | 0.402 → 0.448 (overfitting) |
+
+See the [experiment guide index](docs/experiments/README.md) for seed-level results, full comparisons, examples and reproducible evidence.
