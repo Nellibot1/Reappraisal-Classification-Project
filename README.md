@@ -10,7 +10,9 @@ Multilabel classification of cognitive reappraisal strategies from a situation a
 
 The most promising directions are conventional RoBERTa, uniform paraphrase augmentation, Claude Opus 5 / Fable 5 prompting, and Jev for zero-shot majority decisions.
 
-![Three-panel comparison of fixed-split error, fixed-split majority F1, and five-fold versus unseen-situation majority F1](docs/experiments/figures/latest-experiment-comparison.png)
+![Latest fixed-split and full-dataset comparisons of macro MAE and majority macro F1, including targeted augmentation and the BERT–Jev blend](docs/experiments/figures/latest-experiment-comparison.png)
+
+Figures generated from the saved experiment metrics and the December 23 reasoning-cache audit using [the figure-building script](docs/experiments/build_latest_comparison.py).
 
 **Reading the results:** MAE measures error in human vote fractions (lower is better); Pearson and majority macro F1 should be higher. Fixed-split tests use 91 responses; five-fold out-of-fold (OOF) evaluates all 606 responses from known situations; leave-one-situation-out (LOSO) evaluates transfer to a held-out situation. Compare scores only within the same evaluation design, label set, and threshold rule.
 
@@ -58,6 +60,8 @@ Two larger augmentation conditions each added 581 quality-screened, label-preser
 - The earlier A/H-only experiment added just 23 paraphrases, doubling the count of majority-positive A and H training examples. F1 rose from 0.533 to 0.585 in its matched RoBERTa control series, but a later BERT Large robustness experiment found a negative LOSO effect.
 - The December 22 follow-up tested whether removing A and H from the output layer helps the remaining six strategies. With uniform augmentation, the eight-output model scored **0.645** F1 on those six labels, versus 0.634 for the six-output model (MAE 0.1529 vs 0.1534). This favors retaining all eight outputs. Six-label scores are not comparable with the eight-label leaderboard.
 
+![Six-label test comparison of original versus uniform-augmented training with eight or six output labels](docs/experiments/figures/reduced-label-comparison.png)
+
 Uniform augmentation is the more promising broad intervention for the next five-fold and LOSO runs. Its benefit is not yet demonstrated across new situations.
 
 [Augmentation counts by label, actual paraphrases, generation and quality-evaluation prompts](docs/experiments/uniform-all-source-augmentation.md) · [Six-label results](docs/experiments/reduced-labels.md)
@@ -66,7 +70,9 @@ Uniform augmentation is the more promising broad intervention for the next five-
 
 The EQ-Bench shortlist was screened using the same zero-shot prompt. The prompt describes the eight strategy definitions and asks the model to return eight scores estimating human agreement. The three leading models were then given the same eight training demonstrations (one selected per strategy) at low reasoning effort. This tests whether examples improve the models' understanding of the annotation task without fine-tuning.
 
-![Two-panel comparison of macro MAE and majority macro F1 for the six EQ-Bench shortlisted models](docs/experiments/figures/eqbench-model-screen.png)
+![Validation MAE and fixed-0.5 majority F1 for the six zero-shot models and all completed few-shot reasoning settings](docs/experiments/figures/eqbench-model-screen.png)
+
+Only completed 91/91 validation runs are plotted. Fable high reasoning is excluded because the recovered cache contains only 30/91 completed items.
 
 #### Common zero-shot prompt (91 validation responses)
 
@@ -105,6 +111,8 @@ DeBERTa-v3-large was fine-tuned using the same 424 training items and compared a
 | 1 | 1e-5 | **0.1397** | **0.596** | **0.493** |
 | 2 | 6e-6 | 0.1399 | 0.558 | 0.424 |
 | 3 | 3e-6 | 0.1447 | 0.547 | 0.421 |
+
+![DeBERTa learning-rate comparison on validation: macro MAE and fixed-0.5 majority F1](docs/experiments/figures/deberta-learning-rate.png)
 
 The top two learning rates are almost tied on MAE. The selected DeBERTa configuration is close to the leading few-shot LLMs on validation MAE, but trails their fixed-threshold F1. Confirmation over three seeds is needed before drawing an architecture-level conclusion. This is validation evidence only, not a test result.
 
