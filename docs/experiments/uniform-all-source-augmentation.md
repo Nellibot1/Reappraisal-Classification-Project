@@ -337,3 +337,16 @@ Build the paraphrase pool for all 606 original items, then select training-only 
 ## December 22 follow-up
 
 Training with uniform augmentation but only six outputs reached majority F1 0.634 when evaluated on those same six labels. The eight-output augmented model reached 0.645 on the six-label comparison. Keeping all eight outputs is still preferable. See the [matched six-label results](reduced-labels.md).
+
+## Comparison with the historical selected Kimi prompt
+
+All four approaches below were evaluated on the same 91 original test responses, averaging three individual training seeds for RoBERTa and using the selected prompt once for Kimi. Majority F1 uses thresholds selected on validation. Lower MAE and higher F1 are better.
+
+| Approach | MAE ↓ | Pearson ↑ | Majority macro F1 ↑ |
+|---|---:|---:|---:|
+| Original RoBERTa | 0.133 | 0.633 | 0.515 |
+| RoBERTa + uniform paraphrases | 0.133 | 0.670 | 0.569 |
+| RoBERTa + balance-aware paraphrases | 0.132 | 0.671 | 0.553 |
+| Kimi K3, definitions + one example per label (minimal reasoning) | **0.126** | 0.664 | **0.586** |
+
+Kimi has the strongest observed fixed-split MAE/F1 among these four; conventional RoBERTa remains the stronger **validated full-dataset supervised reference**. No equivalent new test result exists for Opus, Fable or DeBERTa. These results have different training costs and are not an independent final model shoot-out.

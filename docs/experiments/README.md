@@ -19,8 +19,14 @@ Start with the [main comparison](../../README.md#latest-experiment-comparison). 
 - [DeBERTa learning-rate screen](deberta-learning-rate.md): three settings compared on validation only.
 - [Long training](long-training.md): a 200-epoch check for late improvements.
 
+## Earlier experiments
+
+- [Classical and transformer baselines and tuning](transformer-tuning.md): historical architecture comparisons, learning rates and schedulers.
+- [Task-adaptive pretraining](tapt.md): paired standard and task-adapted RoBERTa results.
+- [BERT Large robustness and seed ensembles](validation-robustness.md): full five-fold and LOSO results, threshold rules and paired bootstrap intervals.
+
 ## How to read results
 
 MAE is the average absolute distance between the model score and the human vote fraction, so lower is better (0.10 means ten percentage points on average). Pearson correlation measures whether high and low human scores tend to move with model scores; higher is better. Majority macro F1 balances precision and recall for each label and averages the labels equally; higher is better. It is not accuracy.
 
-Compare only equivalent label sets, evaluation splits and threshold rules. A single fixed test split is not the same as cross-validation on all responses or testing a completely unseen situation. Validation results help select settings; they do not establish final held-out performance.
+Binary evaluation distinguishes weak presence (at least one annotator selected the strategy), strict majority (more than half), and strong presence (at least 80%). Compare only equivalent label sets, evaluation splits and threshold rules. A single fixed test split is not the same as cross-validation on all responses or testing a completely unseen situation. Validation results help select settings; they do not establish final held-out performance.

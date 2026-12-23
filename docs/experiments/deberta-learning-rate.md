@@ -29,3 +29,16 @@ Confirm the selected learning rate over training seeds 7, 13 and 42. Do not rank
 - [Learning-rate summary](../../Code/BERT_models/downloaded_results/deberta_v3_large_lr_screen_seed42_final/results/deberta_v3_large_validation_summary.csv)
 - [Run manifest](../../Code/BERT_models/downloaded_results/deberta_v3_large_lr_screen_seed42_final/results/deberta_v3_large_manifest.json)
 - [Experiment runner](../../Code/BERT_models/notebooks/training/run_deberta_v3_large_fixed_split.py)
+
+## Comparison with the selected LLM settings
+
+DeBERTa's best setting is worth confirming over three seeds. Its predictions and human labels have been checked against the same 91 validation items used for LLM selection. The table uses fixed 0.5 thresholds for all models, not the optimistically tuned validation F1.
+
+| Selected setting (validation only, eight labels) | MAE ↓ | Pearson ↑ | Majority macro F1 at 0.5 ↑ |
+|---|---:|---:|---:|
+| Claude Fable 5, one example/label, low | **0.133** | **0.690** | 0.699 |
+| Claude Opus 5, one example/label, low | 0.134 | 0.683 | **0.729** |
+| Kimi K3, one example/label, minimal | 0.136 | 0.668 | 0.673 |
+| DeBERTa-v3-large, LR 1e-5, seed 42 | 0.140 | 0.596 | 0.493 |
+
+This compares promising selected settings, **not** identical prompts or equal training budgets. The hosted models currently look stronger on these validation items, but the result does not establish an independent test winner.

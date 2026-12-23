@@ -100,6 +100,21 @@ boolean flags, eight per-label preservation statuses, three integer scores
 and a short reason. The later all-source pipeline changes the evaluator
 format to a nested `label_status` object.
 
+## Dataset audit
+
+| Dataset audit | Result |
+|---|---:|
+| Original training rows | 424 |
+| Eligible A/H sources | 23 |
+| Selected synthetic rows | 23 |
+| Final augmented training rows | 447 |
+| Synthetic share of augmented training set | 5.1% |
+| Unresolved sources | 0 |
+| Candidate generations evaluated | 48 |
+| Candidates passing all quality gates | 40 |
+
+The 23 selected paraphrases had mean evaluator scores of `98.6/100` for semantic fidelity, `99.3/100` for label preservation, and `99.8/100` for fluency. These are automated quality-evaluator scores, not independent human ratings.
+
 ## Label distribution
 
 | Label | Original majority-positive | Synthetic majority-positive | Final majority-positive |
@@ -133,13 +148,17 @@ The paired RoBERTa Large comparison used training seeds 7, 13, 42,
 first-token pooling, learning rate 1e-5, linear scheduler, batch size 4,
 dropout 0.5, binomial NLL, up to 30 epochs and early-stopping patience 6.
 
-| Metric (mean across three seeds) | Original | A/H augmented |
-|---|---:|---:|
-| Macro MAE | 0.131 | 0.132 |
-| Mean Pearson | 0.667 | 0.669 |
-| Majority macro F1 | 0.533 | 0.585 |
-| A F1 | 0.253 | 0.453 |
-| H F1 | 0.343 | 0.500 |
+| Metric | Original training | Augmented training | Mean paired change |
+|---|---:|---:|---:|
+| Macro MAE ↓ | **0.131 ± 0.004** | 0.132 ± 0.003 | +0.001 |
+| Mean Pearson ↑ | 0.667 ± 0.007 | **0.669 ± 0.020** | +0.002 |
+| Majority macro F1 ↑ | 0.533 ± 0.043 | **0.585 ± 0.028** | +0.052 |
+| A average precision ↑ | 0.781 ± 0.192 | **0.944 ± 0.096** | +0.163 |
+| A F1 ↑ | 0.253 ± 0.055 | **0.453 ± 0.146** | +0.200 |
+| H average precision ↑ | 0.664 ± 0.248 | **0.759 ± 0.031** | +0.095 |
+| H F1 ↑ | 0.343 ± 0.302 | **0.500 ± 0.170** | +0.157 |
+
+Augmentation raised majority macro F1 in two of the three paired runs and improved the three-seed mean by `0.052`. The targeted A and H averages also improved, while overall soft-label MAE was essentially unchanged and Pearson correlation increased only slightly. These rare-label results remain uncertain: the fixed test set contains only two majority-A and three majority-H examples, so a single prediction can move F1 substantially. The evidence supports a promising controlled result on this split, not a general claim that paraphrasing will always improve rare-label performance. See the seed-level comparisons for [seed 7](../../Code/BERT_models/experiments/augmentation/final_ah_one_per_source/roberta_large_augmentation_comparison_seed7.csv), [seed 13](../../Code/BERT_models/experiments/augmentation/final_ah_one_per_source/roberta_large_augmentation_comparison_seed13.csv), and [seed 42](../../Code/BERT_models/experiments/augmentation/final_ah_one_per_source/roberta_large_augmentation_comparison_seed42.csv).
 
 The improvement on the fixed split did not generalize to unseen situations
 in the later BERT Large robustness experiment: five-fold OOF macro F1
@@ -154,4 +173,4 @@ see [uniform and balance-aware augmentation](uniform-all-source-augmentation.md)
 - [Selected paraphrases](../../Code/paraphrasing/outputs/final_ah_one_per_source/selected_paraphrases.csv)
 - [Label impact](../../Code/paraphrasing/outputs/final_ah_one_per_source/augmentation_label_impact.csv)
 - [Dataset audit](../../Code/paraphrasing/outputs/final_ah_one_per_source/augmentation_audit.csv)
-- [Original results and robustness discussion](../../README.md#rare-label-paraphrase-augmentation)
+- [Full BERT Large robustness experiment and paired bootstrap intervals](validation-robustness.md)
