@@ -1,5 +1,8 @@
 # EQ-Bench model screen: Opus is the balanced candidate
 
+> **Prompt and output reference:** [Exact zero-shot and few-shot prompt templates, all eight training demonstrations, all ablation instructions and cached JSON answers](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#the-actual-classification-prompts). See also the [real model outputs for binary, evidence and per-label modes](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#example-3-what-different-output-modes-actually-returned).
+
+
 ## Direct answer
 
 **Kimi K3 is not the current validation leader.** When all six EQ-Bench candidates receive the same zero-shot prompt, **Claude Opus 5 performs best overall**. In the common one-example comparison completed for the top three candidates, Claude Fable 5 has the lowest observed MAE, while Opus is statistically tied on MAE and stronger on most secondary and operational measures.
@@ -18,6 +21,33 @@ All six models classified the same 91 validation responses using:
 - a nominal temperature of `0.0` where the provider accepted that parameter.
 
 The primary selection metric is macro MAE against human vote fractions. Lower is better. Validation macro F1 uses the ordinary `0.5` threshold; it is not an untouched test result.
+
+## Example of the common zero-shot model response
+
+The prompt's exact opening is:
+
+```text
+You are annotating cognitive reappraisals for psychological research. Judge the reappraisal in relation to the situation. Do not judge whether the response is good advice.
+```
+
+It then lists eight definitions, requests independent probabilities, and
+supplies a situation and its reappraisal. For the first frozen validation
+item (key 1434), Claude Opus 5 and Kimi K3 gave these actual zero-shot answers:
+
+```jsonc
+// Claude Opus 5
+{"GM": 0.05, "PR": 0.85, "A": 0.05, "EJ": 0.1, "N": 0.2, "UC": 0.6, "V": 0.05, "H": 0.0}
+
+// Kimi K3
+{"GM": 0.05, "PR": 0.88, "A": 0.05, "EJ": 0.08, "N": 0.12, "UC": 0.42, "V": 0.05, "H": 0.0}
+```
+
+The input concerns a friend posting photos from a gathering; the reappraisal
+suggests those public photos indicate security in the friendship. Humans
+assigned PR 0.6, N 0.2, V 0.4 and zero elsewhere. Both models noticed PR but
+overestimated UC and underestimated V. This is one saved example, not a
+ranking based on a single item. See the [literal full prompt](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#the-actual-classification-prompts)
+and [more cached outputs](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#real-model-output-examples).
 
 ## Complete six-model results
 

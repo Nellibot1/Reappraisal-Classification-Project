@@ -1,5 +1,8 @@
 # Kimi K3 few-shot prompting: a strong historical test baseline
 
+> **Prompt and output reference:** [Exact zero-shot and few-shot prompt templates, all eight training demonstrations, all ablation instructions and cached JSON answers](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#the-actual-classification-prompts). See also the [real model outputs for binary, evidence and per-label modes](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#example-3-what-different-output-modes-actually-returned).
+
+
 ## In one sentence
 
 Kimi K3 receives the eight strategy definitions plus one training example per strategy and returns all eight probabilities in a single call, without updating the model's weights.
@@ -14,6 +17,36 @@ The prompt contains:
 4. a structured output format for eight probabilities.
 
 Prompt choice and decision thresholds were selected on the 91-item validation split. The chosen prompt was then used once on the untouched 91-item test split.
+
+## How the few-shot prompt looks
+
+The exact instructions request “eight independent probabilities in [0, 1]”
+and specify that each is the probability that a trained annotator would
+mark a strategy present. Immediately before the test item, the selected
+prompt includes eight demonstrations in this format:
+
+```text
+DEMONSTRATION FOR GM (positive):
+SITUATION: [original training situation]
+REAPPRAISAL: [original training reappraisal]
+HUMAN ANNOTATION: {"GM": 1.0, "PR": 0.2, "A": 0.0, "EJ": 0.0, "N": 0.0, "UC": 0.0, "V": 0.0, "H": 0.0}
+```
+
+This is the actual annotation vector of training key 723, with input text
+redacted. It frames workplace discipline as an opportunity for growth.
+Each demonstration provides the entire vector, not just its selected label.
+
+On validation key 1434 (a friend's public photos reinterpreted as security
+in the friendship), the selected Kimi prompt actually returned:
+
+```json
+{"GM": 0.0, "PR": 1.0, "A": 0.0, "EJ": 0.0, "N": 0.2, "UC": 0.3, "V": 0.0, "H": 0.0}
+```
+
+Human annotations were PR 0.6, N 0.2, V 0.4 and zero for the other five
+labels. Thus Kimi detected the main strategy but missed validation and
+overestimated PR and UC. See the [full prompt and exact demonstration pool](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#the-actual-classification-prompts)
+for all eight examples and alternate schemas.
 
 ## Results
 

@@ -1,6 +1,6 @@
 # Experiment guides
 
-Start with the [main comparison](../../README.md#latest-experiment-comparison). Each guide explains the question, what was changed, the results and their limitations. New examples use paraphrased descriptions of experiment inputs and actual saved scores rather than reproducing raw participant responses. The underlying result artifacts are linked for auditing; private row-level files may only be available in the local research workspace, not a public clone (see [data-sharing policy](../../data/README.md)).
+Start with the [main comparison](../../README.md#latest-experiment-comparison). Each guide explains the question, what was changed, the results and their limitations. New examples use paraphrased descriptions of experiment inputs, actual saved scores, and selected generic synthetic paraphrases rather than reproducing raw participant responses. The underlying result artifacts are linked for auditing; private row-level files may only be available in the local research workspace, not a public clone (see [data-sharing policy](../../data/README.md)).
 
 ## LLMs and no-training approaches
 
@@ -13,6 +13,7 @@ Start with the [main comparison](../../README.md#latest-experiment-comparison). 
 
 - [Conventional RoBERTa](conventional-roberta.md): the strongest new supervised full-dataset reference.
 - [Label-aware RoBERTa](label-aware-roberta.md): does spelling out the label definitions help a trained model?
+- [Targeted A/H paraphrasing](rare-label-augmentation.md): actual generation prompt, label counts, selected examples and robustness.
 - [Uniform and balance-aware paraphrasing](uniform-all-source-augmentation.md): adding synthetic training responses without touching validation or test.
 - [Reduced-label training](reduced-labels.md): eight versus six outputs, with and without augmentation.
 - [DeBERTa learning-rate screen](deberta-learning-rate.md): three settings compared on validation only.

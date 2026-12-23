@@ -1,5 +1,8 @@
 # LLM reasoning: does asking the model to think more improve predictions?
 
+> **Prompt and output reference:** [Exact zero-shot and few-shot prompt templates, all eight training demonstrations, all ablation instructions and cached JSON answers](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#the-actual-classification-prompts). See also the [real model outputs for binary, evidence and per-label modes](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md#example-3-what-different-output-modes-actually-returned).
+
+
 Updated 23 December 2026, based on the latest recovered local results.
 
 ## What the experiment actually does

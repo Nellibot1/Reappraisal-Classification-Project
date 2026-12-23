@@ -295,6 +295,8 @@ This was a staged, resource-conscious tuning experiment rather than a fully cros
 
 ### Rare-label paraphrase augmentation
 
+See the [detailed A/H experiment guide](docs/experiments/rare-label-augmentation.md) for the actual generation prompt, counts for all eight labels, and selected paraphrase examples.
+
 The augmentation experiment tested whether adding carefully filtered paraphrases could improve the two rarest majority labels: **A (aberration)** and **H (humor)**. The seed-42 split was created before augmentation, and only training rows were eligible. Validation and test remained unchanged at 91 rows each.
 
 For every training source with majority A or H, the pipeline generated alternative paraphrases and applied deterministic duplicate, length, and lexical-change checks followed by structured model-based checks for meaning, all eight strategy labels, added or removed content, and fluency. Exactly one passing paraphrase was selected per source; the complete original row and its soft-label and vote-count vectors were retained.
