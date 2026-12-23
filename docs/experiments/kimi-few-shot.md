@@ -79,3 +79,5 @@ The test result comes from one 91-item split. The model may also change behind a
 - [Run manifest](../../server-results-2026-12-20/llm-prompt-experiments/run_manifest.json)
 - [Common one-example comparison](../../Code/LLM/downloaded_results/prompt_comparison_r_low_20261221_final/validation_summary.csv)
 - [Reproducible runner guide](../../Code/LLM/README.md)
+
+For side-by-side examples of actual prediction scores under different prompts and reasoning settings, see the [LLM reasoning follow-up guide](llm-reasoning-followup.md).

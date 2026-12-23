@@ -129,3 +129,7 @@ Until that comparison exists, the defensible conclusions are:
 - [Full prompting experiment report](../../Code/LLM/LLM_PROMPTING_EXPERIMENTS.md)
 - [Prompt plan](../../Code/LLM/prompt_experiment_plan.json)
 - [Kimi few-shot deep dive](kimi-few-shot.md)
+
+## Reasoning follow-up
+
+The latest recovered high-reasoning cache has 10 of 91 validation items for each of Claude Opus 5 and Claude Fable 5. The remaining rows are needed before comparing high and low reasoning. Read the [reasoning follow-up guide](llm-reasoning-followup.md) for the actual prompt structure, saved model outputs, and interruption details.

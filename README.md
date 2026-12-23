@@ -27,7 +27,21 @@ The main supervised experiments use **soft labels**: the proportion of valid ann
 
 ## Latest experiment comparison
 
+**Updated 23 December 2026** using the latest available local experiment artifacts. See the [experiment guide index](docs/experiments/README.md) for plain-language methods, actual prediction examples, and source files.
+
+**How to read the numbers:** MAE is the average error in human vote fractions (lower is better). Pearson measures how closely predicted and human scores move together (higher is better). Majority macro F1 balances precision and recall across labels (higher is better). A score of 0.10 MAE means about ten percentage points of error.
+
 The newest experiments test more than model size. They ask whether explicit label definitions, longer training, fewer output labels, synthetic paraphrases, or no-training decision models can improve on an ordinary RoBERTa classifier.
+
+### What is new since the previous README?
+
+| Latest experiment | Result | Status |
+|---|---|---|
+| Six-label RoBERTa with uniform augmentation (Dec 22) | On the same six labels, eight-output augmented RoBERTa scores F1 **0.645** versus 0.634 for six-output training; MAE is nearly identical (0.1529 vs 0.1534). | Complete, 3 seeds; keeping eight outputs is more promising. [Guide](docs/experiments/reduced-labels.md) |
+| DeBERTa-v3-large learning-rate screen | Best validation MAE **0.1397** at learning rate 1e-5; 6e-6 is very close (0.1399). | Complete validation screen, 1 seed per setting; no test result yet. [Guide](docs/experiments/deberta-learning-rate.md) |
+| Claude Opus 5 and Fable 5 high reasoning (Dec 21 snapshot) | Both have complete low-reasoning results but only **10/91** high-reasoning predictions each; API authentication and key spending-limit errors interrupted the follow-up. | Partial; 81 items per model remain. [Guide and actual LLM examples](docs/experiments/llm-reasoning-followup.md) |
+
+### Current leaders
 
 The short answer is:
 
@@ -48,6 +62,30 @@ The first two panels use the same frozen 91-item test set. The last panel evalua
 | **Claude Opus 5 / Claude Fable 5, definitions + one example per strategy** | Fable has the lowest observed validation MAE (`0.133`); Opus is essentially tied at `0.134` and is better on RMSE, Brier, F1, latency, and cost | Only three of the six EQ-Bench models have completed the common one-example condition; the existing Kimi test set is no longer pristine for a new model shoot-out | [Full EQ-Bench and few-shot comparison](docs/experiments/eqbench-model-screen.md) · [Kimi historical prompt details](docs/experiments/kimi-few-shot.md) |
 | **Jev zero-shot decisions** | Majority F1 `0.524` in five-fold analysis and `0.529` under LOSO; no training examples needed | MAE `0.242` is much worse than RoBERTa, so its probabilities should not be read as annotator agreement | [How the Jev baseline works](docs/experiments/jev-zero-shot.md) |
 | **Uniform all-source augmentation** | Raises fixed-split RoBERTa majority F1 from `0.515` to `0.569` across three seeds | Earlier targeted augmentation failed under LOSO; this result is not yet cross-validated | [How all-source augmentation works](docs/experiments/uniform-all-source-augmentation.md) |
+
+### Head-to-head: fixed-split test (eight labels)
+
+All four approaches below were evaluated on the same 91 original test responses, averaging three individual training seeds for RoBERTa and using the selected prompt once for Kimi. Majority F1 uses thresholds selected on validation. Lower MAE and higher F1 are better.
+
+| Approach | MAE ↓ | Pearson ↑ | Majority macro F1 ↑ |
+|---|---:|---:|---:|
+| Original RoBERTa | 0.133 | 0.633 | 0.515 |
+| RoBERTa + uniform paraphrases | 0.133 | 0.670 | 0.569 |
+| RoBERTa + balance-aware paraphrases | 0.132 | 0.671 | 0.553 |
+| Kimi K3, definitions + one example per label (minimal reasoning) | **0.126** | 0.664 | **0.586** |
+
+Kimi has the strongest observed fixed-split MAE/F1 among these four; conventional RoBERTa remains the stronger **validated full-dataset supervised reference**. No equivalent new test result exists for Opus, Fable or DeBERTa. These results have different training costs and are not an independent final model shoot-out.
+
+### Head-to-head: six retained labels only (fixed test, three seeds)
+
+| RoBERTa training | MAE ↓ | Pearson ↑ | Majority macro F1 ↑ |
+|---|---:|---:|---:|
+| Original, 8 outputs | 0.1526 | 0.682 | 0.593 |
+| Original, 6 outputs | 0.1580 | 0.671 | 0.599 |
+| Uniform augmentation, 8 outputs | 0.1529 | **0.698** | **0.645** |
+| Uniform augmentation, 6 outputs | 0.1534 | 0.684 | 0.634 |
+
+All rows score only GM, PR, EJ, N, UC and V on identical test items. The new result reinforces keeping A and H as outputs rather than dropping them. Do not compare these six-label F1 values with eight-label F1. [Detailed method, example and reproducible calculation](docs/experiments/reduced-labels.md).
 
 ### Is Kimi really the best LLM?
 
@@ -79,25 +117,43 @@ These are not interchangeable winners. Use conventional RoBERTa when accurate vo
 ```mermaid
 flowchart TD
     A[What matters most?] -->|Accurate soft scores across all 606 items| B[Conventional RoBERTa]
-    A -->|No training and a quick strong baseline| C[Kimi K3 few-shot prompt]
+    A -->|No training and a quick strong baseline| C[Claude Opus 5 / Fable 5 for validation; Kimi historical test]
     A -->|No training and transfer to an unseen situation| D[Jev zero-shot decisions]
     A -->|Improving a trained model with more text| E[Uniform all-source paraphrases]
     E --> F[Confirm with five-fold OOF]
     E --> G[Confirm with LOSO]
 ```
 
+### Reasoning status and new encoder screen
+
+Higher reasoning did not improve Kimi's primary metric (MAE 0.136 minimal vs 0.140 high), although majority F1 improved (0.673 to 0.695). Opus and Fable's high-reasoning results cannot yet be scored fairly: both have 10 of 91 rows, and neither has a new test result. See the [reasoning experiment guide](docs/experiments/llm-reasoning-followup.md) for examples of actual JSON scores and exact remaining work.
+
+DeBERTa's best setting is worth confirming over three seeds. Its predictions and human labels have been checked against the same 91 validation items used for LLM selection. The table uses fixed 0.5 thresholds for all models, not the optimistically tuned validation F1.
+
+| Selected setting (validation only, eight labels) | MAE ↓ | Pearson ↑ | Majority macro F1 at 0.5 ↑ |
+|---|---:|---:|---:|
+| Claude Fable 5, one example/label, low | **0.133** | **0.690** | 0.699 |
+| Claude Opus 5, one example/label, low | 0.134 | 0.683 | **0.729** |
+| Kimi K3, one example/label, minimal | 0.136 | 0.668 | 0.673 |
+| DeBERTa-v3-large, LR 1e-5, seed 42 | 0.140 | 0.596 | 0.493 |
+
+This compares promising selected settings, **not** identical prompts or equal training budgets. The hosted models currently look stronger on these validation items, but the result does not establish an independent test winner. [DeBERTa guide](docs/experiments/deberta-learning-rate.md).
+
 ### All newly completed or prepared experiments
 
 | Experiment | What changed? | Best evidence | Evidence against it or remaining gap | Verdict |
 |---|---|---|---|---|
 | **Conventional RoBERTa full-dataset ensemble** | Standard eight-output RoBERTa Large; five folds or six LOSO folds; seeds 7, 13, and 42 averaged | Five-fold: MAE `0.136`, Pearson `0.620`, F1 `0.549`; LOSO F1 `0.481` | Rare `A` remains weak; performance drops on unseen situations | **Primary supervised reference** |
-| **Label-aware RoBERTa** | Turns each response into eight response–definition pairs and reuses one scalar prediction head | Five-fold F1 `0.513`; LOSO F1 `0.445` | Conventional RoBERTa is better on MAE, Pearson, and F1 in both protocols | **Not worth the extra complexity yet** |
+| **[Label-aware RoBERTa](docs/experiments/label-aware-roberta.md)** | Turns each response into eight response–definition pairs and reuses one scalar prediction head | Five-fold F1 `0.513`; LOSO F1 `0.445` | Conventional RoBERTa is better on MAE, Pearson, and F1 in both protocols | **Not worth the extra complexity yet** |
 | **All-source paraphrase augmentation** | Adds 581 paraphrases either uniformly or with extra weight on rare labels | Uniform allocation raises fixed-split F1 from `0.515` to `0.569`; balanced allocation reaches `0.553` | Uniform beats the more complicated rarity rule; neither has full-dataset CV or LOSO evidence | **Promising; validate uniform first** |
-| **Reduced six-label training** | Removes rare `A` and `H` from the output layer while scoring the same retained six labels | F1 changes by `+0.006` for RoBERTa and `+0.021` for BERT | MAE and Pearson get slightly worse; F1 gains are small relative to seed variation | **No clear benefit** |
-| **Long-run / “grokking” check** | Trains RoBERTa for 200 epochs with a constant learning rate | Three complete seeds provide a clear trajectory | Best validation loss occurs by epochs 5–7; mean loss worsens from `0.402` at its best to `0.448` at epoch 200 | **Strong evidence for early stopping, not long training** |
+| **[Reduced six-label training](docs/experiments/reduced-labels.md)** | Removes rare `A` and `H` from the output layer while scoring the same retained six labels | F1 changes by `+0.006` for RoBERTa and `+0.021` for BERT | MAE and Pearson get slightly worse; F1 gains are small relative to seed variation | **No clear benefit** |
+| **[Long-run / “grokking” check](docs/experiments/long-training.md)** | Trains RoBERTa for 200 epochs with a constant learning rate | Three complete seeds provide a clear trajectory | Best validation loss occurs by epochs 5–7; mean loss worsens from `0.402` at its best to `0.448` at epoch 200 | **Strong evidence for early stopping, not long training** |
 | **Jev zero-shot decisions** | Asks eight independent probability questions; no examples or fine-tuning | LOSO F1 `0.529`, slightly higher than its five-fold F1 `0.524` | Five-fold MAE `0.242`; validation-tuned thresholds can be unstable on the small fixed split | **Promising for binary decisions and ensembles** |
 | **Kimi K3 prompt ablation** | Compares definitions, examples, binary vs. probability output, joint vs. one-label calls, and reasoning effort | Historical selected-prompt test MAE `0.126` and F1 `0.586` | Under the common one-example, low-reasoning validation condition, Kimi's MAE is `0.141`, behind Fable (`0.133`) and Opus (`0.134`) | **Useful historical test baseline, not the current validation leader** |
 | **EQ-Bench model screen and few-shot follow-up** | Screens six models zero-shot, then applies the same one-example prompt to the leading candidates | Opus leads zero-shot; Fable and Opus are statistically tied on one-example MAE, with Opus stronger overall | One-example results are still missing for Opus 5.5, GPT-5.5, and Muse Wonder; no new clean test set exists | **Opus is the balanced candidate; full six-model ranking remains incomplete** |
+| **Uniform augmentation + six outputs** | Removes A/H from augmented training; evaluates the same six retained labels | Six-output F1 0.634, versus 0.645 for eight-output training | Dropping outputs does not consistently help across seeds | **Keep eight outputs** |
+| **DeBERTa-v3-large screen** | Three learning rates on fixed validation split | MAE 0.1397 at 1e-5 | One training seed only; no test evaluated | **Confirm selected setting** |
+| **Claude high-reasoning follow-up** | Same eight demonstrations plus high API reasoning effort | Complete low-reasoning baselines; 10/91 high-reasoning rows per model | 162 successful joint requests remain; no complete high-reasoning ranking | **Incomplete** |
 | **Conventional RoBERTa + Jev blend** | Prepared analysis will choose a Jev weight inside each validation fold | An earlier BERT–Jev blend improved five-fold F1 from `0.425` to `0.543` | The earlier blend hurt LOSO relative to Jev alone; the new RoBERTa blend has not been run | **Prepared, not ranked** |
 | **Hybrid label-aware loss** | Adds an asymmetric majority-label term to the soft-vote loss | Runner and configuration are present | No completed result artifacts | **Method ready; evidence pending** |
 

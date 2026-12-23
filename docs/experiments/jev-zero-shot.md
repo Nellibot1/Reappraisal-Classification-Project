@@ -33,6 +33,19 @@ Jev's five-fold macro MAE is `0.242`, much worse than conventional RoBERTa's `0.
 
 On the fixed 91-item test set, the ordinary `0.5` threshold produced macro F1 `0.415`; validation-tuned thresholds produced only `0.357`. This counterexample shows that threshold tuning can itself be unstable when the validation set is small.
 
+## Example: useful decisions even with imperfect scores
+
+A fixed-test response suggests that a friend who did not invite someone to a gathering may have had an innocent reason (paraphrased description of an actual item). Jev produced these scores:
+
+| Strategy | Human vote fraction | Jev score | Decision at 0.5 | Validation-tuned decision |
+|---|---:|---:|---|---|
+| PR | 1.00 | 0.89 | Yes | Yes |
+| EJ | 0.60 | 0.83 | Yes | Yes |
+| N | 0.00 | 0.53 | Yes | No |
+| UC | 0.40 | 0.59 | Yes | No |
+
+For this item, the validation-tuned thresholds correct two false positives, even though the scores themselves remain too high. This illustrates why Jev can be useful for binary decisions but not necessarily accurate at estimating vote fractions. The overall fixed-split F1 still worsened after threshold tuning, so this one example is not a general performance claim.
+
 ## Best next step
 
 Complete the prepared conventional RoBERTa–Jev ensemble using the new three-seed RoBERTa OOF predictions. Select blend weights inside each validation fold and report both five-fold and LOSO results. Keep Jev as a secondary model until calibration improves.

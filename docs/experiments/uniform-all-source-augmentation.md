@@ -55,3 +55,7 @@ Build the paraphrase pool for all 606 original items, then select training-only 
 - [Per-seed paired changes](../../server-results-2026-12-15/evaluation/paired_deltas_by_seed.csv)
 - [Selected paraphrase audit](../../server-results-2026-12-15/augmentation-data/selected_paraphrase_pool.csv)
 - [Method and reproduction guide](../../Code/paraphrasing/BALANCED_AUGMENTATION.md)
+
+## December 22 follow-up
+
+Training with uniform augmentation but only six outputs reached majority F1 0.634 when evaluated on those same six labels. The eight-output augmented model reached 0.645 on the six-label comparison. Keeping all eight outputs is still preferable. See the [matched six-label results](reduced-labels.md).
